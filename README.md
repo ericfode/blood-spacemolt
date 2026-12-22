@@ -60,11 +60,33 @@ for event in std.mem.take(mut events) {
 
 `pkg/fake` (`spacemolt.fake`) is the game as a pure value: `join`, `hear` and `leave` go in with a time, `act` returns what to say. `Rules` set the tick, delays that reorder answers, and how often a frame is dropped, repeated, garbled or the connection cut, all repeatable from a seed. `answer` sets the reply of a command, and `heard`, `sign_ins` and `busiest_minute` tell a test what arrived. `pkg/fake_server` (`spacemolt.fake.server`) serves it on localhost, with TLS when given an identity. `Server.open`, `step`, `cut` and `close` are the whole of it, and its tests hold 2,000 signed-in pilots at once.
 
-A program that uses `pkg/link` or `pkg/fake_server` needs the capabilities of Blood's `http` package and this line in its `workspace.blood`:
+## Using the packages that open sockets
+
+`pkg/link` and `pkg/fake_server` pass on the capabilities of Blood's `http` package, so name them, and the grants, in your own `package.blood`:
 
 ```blood
-grants: [Grant { via: ["http", "schedule"], caps: [.Clock] }]
+Package {
+    name: "app"
+    version: "0.1.0"
+    caps: [.Clock, .Fs, .Net, .Process, .Random, .Scheduler]
+    deps: [
+        Dep { name: "http", source: .Blood, caps: [.Clock, .Fs, .Net, .Process, .Random, .Scheduler] }
+        Dep { name: "tls", source: .Blood, caps: [.Fs] }
+        Dep {
+            name: "spacemolt.link"
+            source: .Git { url: "https://github.com/ericfode/blood-spacemolt.git", rev: "<commit>", path: "pkg/link" }
+            caps: [.Clock, .Fs, .Net, .Process, .Random, .Scheduler]
+        }
+    ]
+    grants: [
+        Grant { via: ["http", "schedule"], caps: [.Clock] }
+        Grant { via: ["http", "tls.io"], caps: [.Fs, .Net] }
+        Grant { via: ["spacemolt.link", "spacemolt.pipe"], caps: [.Fs, .Net] }
+    ]
+}
 ```
+
+Then run `blood pkg lock`. It names any grant that is still missing. In a workspace the grants go in `workspace.blood`.
 
 ## Checks
 
