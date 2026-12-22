@@ -1,0 +1,195 @@
+namespace spacemolt
+
+@derive(Copy, Eq)
+priv enum Slip { None, SettlesOnAck, MissesNestedAck, WaitsOnFinalResult, KeepsSettled, ClosesSilently }
+
+@derive(Copy, Eq, Ord, Hash)
+priv enum Reply { Answer, AckTop, AckNested, Final, Done, Failed, Refused, Push }
+
+@derive(Copy, Eq, Ord, Hash)
+priv enum End { None, Answered, Done, Failed, Refused, Lost, Forgotten }
+
+@derive(Copy, Eq, Ord, Hash)
+priv struct Wire { priv who: u64, priv reply: Reply }
+
+@derive(Eq, Ord, Hash)
+priv struct Talk {
+    priv exchange: Exchange
+    priv wire: Vec<Wire>
+    priv sent: Vec<bool>
+    priv queued: Vec<bool>
+    priv truth: Vec<End>
+    priv seen: Vec<End>
+    priv repeated: bool
+    priv closed: bool
+}
+
+@derive(Copy, Eq, Ord, Hash)
+priv enum Move { Send(u64), Serve(Wire), Deliver, Repeat, Forget(u64), Close }
+
+@derive(Copy)
+priv struct Talks { priv slip: Slip }
+
+priv const PARTIES: u64 = 3
+
+priv fn mutates(who: u64) -> bool { who > 0 }
+
+priv fn request_id(who: u64) -> str { "r$who" }
+
+priv fn frame_of(w: Wire, slip: Slip) -> Frame {
+    let kind = match w.reply {
+        .Answer | .AckTop | .AckNested | .Final => "result",
+        .Done => "action_result",
+        .Failed => "action_error",
+        .Refused => "error",
+        .Push => "chat_message",
+    }
+    let ack = if slip is .SettlesOnAck { "{}" } else { "{\"pending\":true,\"command\":\"jump\"}" }
+    let nested = if slip is .MissesNestedAck { "{\"details\":{}}" } else { "{\"details\":$ack}" }
+    let last = if slip is .WaitsOnFinalResult { "{\"pending\":true}" } else { "{\"pending\":false}" }
+    let body = match w.reply {
+        .Answer => "{\"result\":\"ok\"}",
+        .AckTop => "{\"result\":\"ok\",\"structuredContent\":$ack}",
+        .AckNested => "{\"result\":\"ok\",\"structuredContent\":$nested}",
+        .Final => "{\"result\":\"ok\",\"structuredContent\":$last}",
+        .Done => "{\"command\":\"jump\",\"tick\":4,\"result\":{}}",
+        .Failed => "{\"command\":\"jump\",\"tick\":4,\"code\":\"no_fuel\",\"message\":\"\"}",
+        .Refused => "{\"code\":\"not_docked\",\"message\":\"\"}",
+        .Push => "{}",
+    }
+    let payload: Option<Json> = try Json.parse(body)
+    Frame { r#type: kind.clone(), request_id: if w.reply is .Push { .None } else { .Some(request_id(w.who)) }, payload }
+}
+
+priv fn end_of(outcome: Outcome) -> End {
+    match outcome { .Answered(_) => .Answered, .Done(_) => .Done, .Failed(_) => .Failed, .Refused(_) => .Refused, .Unreadable { .. } => .None }
+}
+
+priv fn number_of(id: str) -> u64 {
+    for i in 0..PARTIES { if request_id(i) == id { return i } }
+    PARTIES
+}
+
+priv fn finish(mut t: Talk, who: u64, end: End) {
+    if t.seen[who] is .None { t.seen[who] = end } else { t.repeated = true }
+}
+
+impl verify.Named<Move> for Talks {
+    fn action_name(m: Talks, a: Move) -> str {
+        match a { .Send(_) => "send", .Serve(_) => "serve", .Deliver => "deliver", .Repeat => "repeat", .Forget(_) => "forget", .Close => "close" }
+    }
+}
+
+impl verify.Model<Talk, Move> for Talks {
+    fn init(m: Talks, mut out: Vec<Talk>) {
+        out.push(Talk {
+            exchange: Exchange.new(), wire: [], sent: [false, false, false], queued: [false, false, false],
+            truth: [.None, .None, .None], seen: [.None, .None, .None], repeated: false, closed: false,
+        })
+    }
+
+    fn actions(m: Talks, s: Talk, mut out: Vec<Move>) {
+        if s.closed { return }
+        for who in 0..PARTIES {
+            out.push(.Send(who))
+            out.push(.Forget(who))
+            for reply in [Reply.Answer, .AckTop, .AckNested, .Final, .Done, .Failed, .Refused] { out.push(.Serve(Wire { who, reply })) }
+        }
+        out.push(.Serve(Wire { who: 0, reply: .Push }))
+        out.push(.Deliver)
+        out.push(.Repeat)
+        out.push(.Close)
+    }
+
+    fn step(m: Talks, s: Talk, a: Move) -> Option<Talk> {
+        let n = s.clone()
+        match a {
+            .Send(who) => {
+                if s.sent[who] { return .None }
+                n.sent[who] = true
+                if !n.exchange.send(request_id(who), if mutates(who) { .Mutation } else { .Query }) { return .None }
+            },
+            .Serve(w) => {
+                if s.wire.len() >= 2 { return .None }
+                if !(w.reply is .Push) {
+                    if !s.sent[w.who] || !(s.truth[w.who] is .None) { return .None }
+                    let legal = match w.reply {
+                        .Answer => !mutates(w.who),
+                        .AckTop | .AckNested | .Final => mutates(w.who) && !s.queued[w.who],
+                        .Done | .Failed => s.queued[w.who],
+                        .Refused => !s.queued[w.who],
+                        .Push => true,
+                    }
+                    if !legal { return .None }
+                    match w.reply {
+                        .AckTop | .AckNested => n.queued[w.who] = true,
+                        .Answer | .Final => n.truth[w.who] = .Answered,
+                        .Done => n.truth[w.who] = .Done,
+                        .Failed => n.truth[w.who] = .Failed,
+                        .Refused => n.truth[w.who] = .Refused,
+                        .Push => {},
+                    }
+                }
+                n.wire.push(w)
+            },
+            .Repeat => {
+                if s.wire.len() != 1 { return .None }
+                n.wire.push(s.wire[0])
+            },
+            .Deliver => {
+                if s.wire.len() == 0 { return .None }
+                let w = s.wire[0]
+                let _ = try n.wire.remove(0)
+                match n.exchange.arrive(frame_of(w, m.slip)) {
+                    .Settled { request_id: id, outcome } => {
+                        let who = number_of(id)
+                        finish(mut n, who, end_of(outcome))
+                        if m.slip is .KeepsSettled { let _ = n.exchange.send(id, if mutates(who) { .Mutation } else { .Query }) }
+                    },
+                    _ => {},
+                }
+            },
+            .Forget(who) => {
+                if n.exchange.forget(request_id(who)) is .Some(_) { finish(mut n, who, .Forgotten) } else { return .None }
+            },
+            .Close => {
+                let lost = n.exchange.close()
+                if !(m.slip is .ClosesSilently) { for w in lost { finish(mut n, number_of(w.request_id), .Lost) } }
+                n.wire.clear()
+                n.closed = true
+            },
+        }
+        .Some(n)
+    }
+
+    fn check(m: Talks, s: Talk, mut out: Vec<verify.FailureId>) {
+        if s.repeated { out.push(verify.FailureId.invariant("settles_once", .Custom("repeat"))) }
+        for who in 0..PARTIES {
+            let seen = s.seen[who]
+            if !(seen is .None || seen is .Lost || seen is .Forgotten) && seen != s.truth[who] {
+                out.push(verify.FailureId.invariant("settles_with_the_truth", .Custom("untrue")))
+            }
+            let coming = false
+            for w in s.wire { if w.who == who && !(w.reply is .Push) { coming = true } }
+            if s.sent[who] && seen is .None && !coming && (s.closed || !(s.truth[who] is .None)) {
+                out.push(verify.FailureId.invariant("nobody_waits_forever", .Custom("stuck")))
+            }
+        }
+        if s.closed && s.exchange.waiting().len() > 0 { out.push(verify.FailureId.invariant("close_empties", .Custom("left"))) }
+    }
+}
+
+priv fn talked(slip: Slip) -> verify.Proof<Move> {
+    let spec = verify.spec<Talks, Talk, Move>(Talks { slip })
+    spec.try_explore(.{ name: "exchange" }).verdict
+}
+
+test "every request settles once, with what the server decided, or is reported lost" {
+    talked(.None).assert_proved()
+}
+
+test "each unsafe way to match replies is caught" {
+    for slip in [Slip.SettlesOnAck, .MissesNestedAck, .WaitsOnFinalResult, .KeepsSettled, .ClosesSilently] {
+        assert talked(slip) is .Violated { .. }
+    }
+}

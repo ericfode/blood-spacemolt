@@ -1,0 +1,115 @@
+namespace spacemolt
+
+@derive(std.Eq, std.Ord, std.Hash, std.Show)
+pub struct Waiting {
+    pub request_id: str
+    pub mutation: bool
+    pub accepted: bool
+}
+
+@derive(std.Eq, std.Ord, std.Hash, std.Show)
+pub struct Exchange { priv waiting: Vec<Waiting> }
+
+@derive(std.Eq, std.Show)
+pub struct Ack {
+    pub command: str
+    pub message: str
+    pub auto_docked: Option<bool>
+    pub auto_undocked: Option<bool>
+}
+
+@derive(std.Eq)
+pub enum Outcome {
+    Answered(ResultBody)
+    Done(NotificationActionResult)
+    Refused(NotificationError)
+    Failed(NotificationActionError)
+    Unreadable { frame: Frame, why: std.json.Bad }
+}
+
+@derive(std.Eq)
+pub enum Arrival {
+    Accepted { request_id: str, ack: Ack }
+    Settled { request_id: str, outcome: Outcome }
+    Ignored { frame: Frame }
+    Unmatched { frame: Frame }
+}
+
+pub fn Exchange.new() -> Exchange { Exchange { waiting: [] } }
+
+pub fn Exchange.waiting(e: Exchange) -> [Waiting] { e.waiting }
+
+pub fn Exchange.send(mut e: Exchange, request_id: str, kind: Kind) -> bool {
+    if request_id.is_empty() || e.find(request_id) is .Some(_) { return false }
+    e.waiting.push(Waiting { request_id: request_id.clone(), mutation: kind is .Mutation, accepted: false })
+    true
+}
+
+pub fn Exchange.forget(mut e: Exchange, request_id: str) -> Option<Waiting> {
+    if e.find(request_id) is .Some(i) { e.take(i) } else { .None }
+}
+
+pub fn Exchange.close(mut e: Exchange) -> Vec<Waiting> {
+    std.mem.take(mut e.waiting)
+}
+
+pub fn Exchange.arrive(mut e: Exchange, frame: Frame) -> Arrival {
+    let .Some(request_id) = frame.request_id else { return .Unmatched { frame: frame.clone() } }
+    let .Some(i) = e.find(request_id) else { return .Unmatched { frame: frame.clone() } }
+    let mutation = e.waiting[i].mutation
+    match frame.r#type {
+        "result" | "action_error" | "error" => {},
+        "action_result" => if !mutation { return .Ignored { frame: frame.clone() } },
+        _ => return .Unmatched { frame: frame.clone() },
+    }
+    let read = try frame.message()
+    let outcome: Outcome = match move read {
+        .Ok(.Result(body)) => {
+            if mutation && body.ack() is .Some(ack) {
+                e.waiting[i].accepted = true
+                return .Accepted { request_id: request_id.clone(), ack }
+            }
+            .Answered(body)
+        },
+        .Ok(.ActionResult(done)) => .Done(done),
+        .Ok(.ActionError(failed)) => .Failed(failed),
+        .Ok(.Error(refused)) => .Refused(refused),
+        .Ok(_) => return .Unmatched { frame: frame.clone() },
+        .Err(why) => .Unreadable { frame: frame.clone(), why },
+    }
+    let _ = e.take(i)
+    .Settled { request_id: request_id.clone(), outcome }
+}
+
+pub fn ResultBody.ack(body: ResultBody) -> Option<Ack> {
+    let .Some(structured) = body.structured else { return .None }
+    let top = structured.cursor()
+    if pending(top) { return .Some(Ack.at(top)) }
+    let details: Option<Option<std.json.Cursor>> = try top.opt_field("details")
+    if details is .Some(.Some(inner)) && pending(inner) { .Some(Ack.at(inner)) } else { .None }
+}
+
+priv fn Ack.at(c: std.json.Cursor) -> Ack {
+    Ack { command: text_at(c, "command"), message: text_at(c, "message"), auto_docked: flag_at(c, "auto_docked"), auto_undocked: flag_at(c, "auto_undocked") }
+}
+
+priv fn pending(c: std.json.Cursor) -> bool { flag_at(c, "pending") == .Some(true) }
+
+priv fn flag_at(c: std.json.Cursor, key: str) -> Option<bool> {
+    let found: Option<Option<bool>> = try c.opt_bool(key)
+    found ?? .None
+}
+
+priv fn text_at(c: std.json.Cursor, key: str) -> str {
+    let found: Option<Option<str>> = try c.opt_str(key)
+    if found is .Some(.Some(text)) { text } else { "" }
+}
+
+priv fn Exchange.find(e: Exchange, request_id: str) -> Option<u64> {
+    for i in 0..e.waiting.len() { if e.waiting[i].request_id == request_id { return .Some(i) } }
+    .None
+}
+
+priv fn Exchange.take(mut e: Exchange, i: u64) -> Option<Waiting> {
+    try e.waiting.remove(i)
+}
