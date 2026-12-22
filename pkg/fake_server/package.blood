@@ -1,0 +1,13 @@
+Package {
+    name: "spacemolt.fake.server"
+    version: "0.3.0"
+    caps: [.Clock, .Fs, .Net, .Process, .Random, .Scheduler]
+    deps: [
+        Dep { name: "http", source: .Blood, caps: [.Clock, .Fs, .Net, .Process, .Random, .Scheduler] }
+        Dep { name: "tls", source: .Blood, caps: [.Fs] }
+        Dep { name: "spacemolt", caps: [] }
+        Dep { name: "spacemolt.fake", caps: [] }
+        Dep { name: "spacemolt.pipe", caps: [.Fs, .Net] }
+    ]
+    test_deps: [Dep { name: "spacemolt.link", caps: [.Clock, .Fs, .Net, .Process, .Random, .Scheduler] }]
+}

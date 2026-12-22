@@ -1,0 +1,282 @@
+namespace spacemolt.fake.server
+
+@derive(Copy)
+priv enum Stage {
+    Free
+    Upgrading
+    Open
+    Leaving
+}
+
+priv struct Seat {
+    priv turn: u32
+    priv stage: Stage
+    priv conn: u64
+    priv pipe: spacemolt.pipe.Pipe
+    priv inbox: std.bytes.Bytes
+    priv words: std.bytes.Bytes
+    priv outbox: std.bytes.Bytes
+    priv watched: std.sys.Interest
+}
+
+pub struct Server {
+    pub game: spacemolt.fake.Game
+    priv poller: std.sys.Poller
+    priv listener: std.os.Fd
+    priv port: u16
+    priv identity: Option<tls.TlsServer>
+    priv seats: Vec<Seat>
+    priv free: Vec<u64>
+    priv places: Map<u64, u64>
+    priv conns: u64
+    priv ready: Vec<std.sys.PollEvent>
+}
+
+priv const DOOR: u64 = 18446744073709551000
+priv const LARGEST: u64 = 1048576
+
+pub fn Server.open(move game: spacemolt.fake.Game, port: u16, move identity: Option<tls.TlsServer>) -> Server needs { std.sys.Net, std.sys.Poll } fails { std.sys.IoError } {
+    let opened: Result<(std.os.Fd, std.sys.Poller, u16), std.sys.IoError> = try door(port)
+    match move opened {
+        .Ok((listener, poller, taken)) => Server {
+            game, poller, listener, port: taken, identity, seats: Vec.new_linear<Seat>(), free: [], places: Map.new(), conns: 0, ready: [],
+        },
+        .Err(why) => {
+            if move identity is .Some(known) { known.close() }
+            fail why
+        },
+    }
+}
+
+pub fn Server.addr(s: Server) -> std.sys.SocketAddr { std.sys.SocketAddr.localhost(s.port) }
+
+pub fn Server.step(mut s: Server, wait_ms: u64) needs { std.sys.Net, std.sys.Poll, std.sys.Clock, std.sys.Random } fails { std.sys.IoError } {
+    let before = now_ms()
+    let wait = if s.game.next_ms() is .Some(at) { if at <= before { 0 } else if at - before < wait_ms { at - before } else { wait_ms } } else { wait_ms }
+    let ready = std.mem.take(mut s.ready)
+    ready.clear()
+    let _ = std.sys.Poll.wait(mut s.poller, mut ready, .Some(wait * 1000000))?
+    for event in ready {
+        if event.token.raw == DOOR { s.greet() } else {
+            let i = event.token.raw >> 32
+            if i < s.seats.len() && s.seats[i].turn.to_u64() == (event.token.raw & 4294967295) { s.attend(i) }
+        }
+    }
+    s.ready = ready
+    s.speak()
+}
+
+pub fn Server.cut(mut s: Server, conn: u64) needs { std.sys.Net, std.sys.Poll } {
+    let place: Option<u64> = try s.places.get(conn)
+    if place is .Some(i) { s.leave(i) }
+}
+
+pub fn Server.close(move s: Server) needs { std.sys.Net, std.sys.Poll } {
+    let Server { poller, listener, identity, seats, .. } = move s
+    seats.drain_with() { move seat =>
+        let Seat { pipe, .. } = move seat
+        pipe.close()
+    }
+    if move identity is .Some(known) { known.close() }
+    std.sys.Net.close_quiet(move listener)
+    std.sys.Poll.close(mut poller) ?? ()
+}
+
+priv fn door(port: u16) -> (std.os.Fd, std.sys.Poller, u16) needs { std.sys.Net, std.sys.Poll } fails { std.sys.IoError } {
+    let listener = std.sys.Net.listen(std.sys.SocketAddr.localhost(port), std.sys.ListenOptions { backlog: 1024 })?
+    errdefer std.sys.Net.close_quiet(move listener)
+    std.sys.Net.set_nonblocking(listener, true)?
+    let taken = std.sys.Net.local_port(listener)?
+    let poller = std.sys.Poll.open()?
+    std.sys.Poll.register_fd(mut poller, listener.borrow(), std.sys.Token { raw: DOOR }, std.sys.Interest.of(.Readable))?
+    (listener, poller, taken)
+}
+
+priv fn now_ms() -> u64 needs { std.sys.Clock } { std.sys.Clock.now() / 1000000 }
+
+priv fn Server.greet(mut s: Server) needs { std.sys.Net, std.sys.Poll, std.sys.Random } {
+    loop {
+        let accepted: Result<std.os.Fd, std.sys.IoError> = try std.sys.Net.accept_nonblocking(s.listener)
+        match move accepted {
+            .Ok(fd) => s.seat(move fd),
+            .Err(_) => break,
+        }
+    }
+}
+
+priv fn Server.seat(mut s: Server, move fd: std.os.Fd) needs { std.sys.Net, std.sys.Poll, std.sys.Random } {
+    let pipe: spacemolt.pipe.Pipe = if s.identity is .Some(identity) {
+        let seed: [u8; 32] = [0; 32]
+        let drawn: Vec<u8> = std.sys.Random.bytes(32) ?? []
+        for k in 0..drawn.len() { seed[k] = drawn[k] }
+        spacemolt.pipe.Pipe.accepted_secure(move fd, identity, seed)
+    } else {
+        spacemolt.pipe.Pipe.accepted(move fd)
+    }
+    s.conns += 1
+    let i = s.vacant()
+    s.seats[i].pipe.put(move pipe)
+    s.seats[i].stage = .Upgrading
+    s.seats[i].conn = s.conns
+    let _ = s.places.insert(s.conns, i)
+    s.watch(i)
+}
+
+priv fn Server.vacant(mut s: Server) -> u64 {
+    let last: Option<u64> = try s.free.pop()
+    if last is .Some(i) { return i }
+    s.seats.push_linear(Seat {
+        turn: 1, stage: .Free, conn: 0, pipe: .Gone, inbox: std.bytes.Bytes.new(), words: std.bytes.Bytes.new(), outbox: std.bytes.Bytes.new(),
+        watched: std.sys.Interest.empty(),
+    })
+    s.seats.len() - 1
+}
+
+priv fn Server.watch(mut s: Server, i: u64) needs { std.sys.Poll } {
+    let token = std.sys.Token { raw: (i << 32) | s.seats[i].turn.to_u64() }
+    let wants = s.seats[i].pipe.wants_write() || s.seats[i].outbox.len() > 0
+    let wanted = if wants { std.sys.Interest.of(.Readable).with(.Writable) } else { std.sys.Interest.of(.Readable) }
+    let watched: Result<(), std.sys.IoError> = try s.seats[i].pipe.watch(mut s.poller, token, s.seats[i].watched, wanted)
+    if watched is .Ok(_) { s.seats[i].watched = wanted }
+}
+
+priv fn Server.leave(mut s: Server, i: u64) needs { std.sys.Net, std.sys.Poll } {
+    if s.seats[i].stage is .Free { return }
+    s.game.leave(s.seats[i].conn)
+    let _ = s.places.remove(s.seats[i].conn)
+    s.seats[i].pipe.watch(mut s.poller, std.sys.Token { raw: 0 }, s.seats[i].watched, std.sys.Interest.empty()) ?? ()
+    s.seats[i].watched = std.sys.Interest.empty()
+    s.seats[i].pipe.put(.Gone)
+    s.seats[i].stage = .Free
+    s.seats[i].inbox.clear()
+    s.seats[i].words.clear()
+    s.seats[i].outbox.clear()
+    s.seats[i].turn += 1
+    s.free.push(i)
+}
+
+priv fn Server.attend(mut s: Server, i: u64) needs { std.sys.Net, std.sys.Poll, std.sys.Clock } {
+    if s.seats[i].stage is .Free { return }
+    if !s.seats[i].pipe.is_open() {
+        s.seats[i].pipe.watch(mut s.poller, std.sys.Token { raw: 0 }, s.seats[i].watched, std.sys.Interest.empty()) ?? ()
+        s.seats[i].watched = std.sys.Interest.empty()
+        match s.seats[i].pipe.open() {
+            .Moved(_) => {},
+            .Failed(_) => return s.leave(i),
+            _ => return s.watch(i),
+        }
+    }
+    let gone = false
+    loop {
+        match s.seats[i].pipe.read(mut s.seats[i].inbox) {
+            .Moved(_) => {},
+            .Later => break,
+            _ => {
+                gone = true
+                break
+            },
+        }
+    }
+    if s.seats[i].stage is .Upgrading { s.upgrade(i) }
+    while s.seats[i].stage is .Open && s.read_frame(i) {}
+    if gone { s.leave(i) } else { s.flush(i) }
+}
+
+priv fn Server.upgrade(mut s: Server, i: u64) needs { std.sys.Clock } {
+    let head: str = std.bytes.to_str(s.seats[i].inbox) ?? { return }
+    let end: Option<u64> = try std.text.find(head, "\r\n\r\n")
+    let .Some(at) = end else { return }
+    let key = ""
+    for line in head.split("\r\n") {
+        if std.text.lower(line).starts_with("sec-websocket-key:") { key = std.text.trim(line[18..line.len()]) }
+    }
+    s.seats[i].inbox.consume(at + 4)
+    if key.is_empty() || !head.starts_with("GET /ws/v2 ") {
+        s.seats[i].outbox.push_bytes("HTTP/1.1 404 Not Found\r\nContent-Length: 0\r\nConnection: close\r\n\r\n")
+        s.seats[i].stage = .Leaving
+        return
+    }
+    s.seats[i].outbox.push_bytes("HTTP/1.1 101 Switching Protocols\r\nUpgrade: websocket\r\nConnection: Upgrade\r\nSec-WebSocket-Accept: ${http.websocket_accept_key(key)}\r\n\r\n")
+    s.seats[i].stage = .Open
+    s.game.join(s.seats[i].conn, now_ms())
+}
+
+priv fn Server.read_frame(mut s: Server, i: u64) -> bool needs { std.sys.Clock } {
+    match http.ws_decode_frame(s.seats[i].inbox.view_of(), LARGEST) {
+        .Incomplete => false,
+        .Frame { frame, consumed } => {
+            s.seats[i].inbox.consume(consumed)
+            if !frame.masked {
+                s.hang(i, 1002, "unmasked")
+                return false
+            }
+            match frame.opcode {
+                0 | 1 => {
+                    s.seats[i].words.push_bytes(frame.payload.view_of())
+                    if frame.fin {
+                        let said: str = std.bytes.to_str(s.seats[i].words) ?? ""
+                        s.seats[i].words.clear()
+                        s.game.hear(s.seats[i].conn, said, now_ms())
+                    }
+                },
+                8 => {
+                    http.ws_encode_frame_into(mut s.seats[i].outbox, true, 8, frame.payload.view_of(), .None)
+                    s.seats[i].stage = .Leaving
+                },
+                9 => http.ws_encode_frame_into(mut s.seats[i].outbox, true, 10, frame.payload.view_of(), .None),
+                _ => {},
+            }
+            true
+        },
+        _ => {
+            s.hang(i, 1002, "malformed")
+            false
+        },
+    }
+}
+
+priv fn Server.hang(mut s: Server, i: u64, code: u16, reason: str) {
+    let body = std.bytes.Bytes.new()
+    body.push_byte((code >> 8).to_u8())
+    body.push_byte((code & 255).to_u8())
+    body.push_bytes(reason)
+    http.ws_encode_frame_into(mut s.seats[i].outbox, true, 8, body.view_of(), .None)
+    s.seats[i].stage = .Leaving
+}
+
+priv fn Server.speak(mut s: Server) needs { std.sys.Net, std.sys.Poll, std.sys.Clock } {
+    for act in s.game.act(now_ms()) {
+        match act {
+            .Say { conn, text } => {
+                let place: Option<u64> = try s.places.get(conn)
+                if place is .Some(i) && s.seats[i].stage is .Open {
+                    http.ws_encode_frame_into(mut s.seats[i].outbox, true, 1, text, .None)
+                    s.flush(i)
+                }
+            },
+            .Hang { conn, code, reason } => {
+                let place: Option<u64> = try s.places.get(conn)
+                if place is .Some(i) && s.seats[i].stage is .Open {
+                    s.hang(i, code, reason)
+                    s.flush(i)
+                }
+            },
+            .Cut { conn } => s.cut(conn),
+        }
+    }
+}
+
+priv fn Server.flush(mut s: Server, i: u64) needs { std.sys.Net, std.sys.Poll } {
+    loop {
+        let left = s.seats[i].outbox.len()
+        let step = if left > 0 { s.seats[i].pipe.write(s.seats[i].outbox.view_of()) } else { s.seats[i].pipe.flush() }
+        match step {
+            .Moved(n) => {
+                if n > 0 { s.seats[i].outbox.consume(n) } else if s.seats[i].stage is .Leaving { return s.leave(i) } else { break }
+            },
+            .Later => break,
+            _ => return s.leave(i),
+        }
+    }
+    s.watch(i)
+}

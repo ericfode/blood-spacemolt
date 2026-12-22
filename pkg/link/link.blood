@@ -1,0 +1,384 @@
+namespace spacemolt.link
+
+@derive(std.Eq, std.Ord, std.Hash, std.Show, Copy)
+pub struct LinkId {
+    priv slot: u32
+    priv turn: u32
+}
+
+pub struct Route {
+    priv addr: std.sys.SocketAddr
+    priv host: str
+    priv target: str
+    priv name: Option<tls.ServerName>
+}
+
+pub struct Terms {
+    pub open_within_ms: u64 = 15000
+    pub close_within_ms: u64 = 3000
+    pub ping_after_ms: u64 = 20000
+    pub answer_ping_within_ms: u64 = 20000
+    pub max_unsent_bytes: u64 = 1048576
+    pub max_message_bytes: u64 = 16777216
+}
+
+@derive(std.Eq, std.Show)
+pub enum Ending {
+    ByServer { code: u16, reason: str }
+    ByUs
+    Cut
+    Refused { status: u16 }
+    Broken { why: str }
+    Unreadable { why: str }
+    OpenedTooSlowly
+    Silent
+}
+
+@derive(std.Eq, std.Show)
+pub enum Happened {
+    Opened
+    Heard(str)
+    Ended(Ending)
+}
+
+@derive(std.Eq, std.Show)
+pub struct Event {
+    pub link: LinkId
+    pub happened: Happened
+}
+
+@derive(std.Eq, std.Show, Copy)
+pub enum Sent {
+    Queued
+    NotOpen
+    Full
+}
+
+@derive(std.Eq, Copy)
+priv enum Stage {
+    Free
+    Opening
+    Open
+    Closing
+}
+
+priv struct Slot {
+    priv turn: u32
+    priv stage: Stage
+    priv pipe: spacemolt.pipe.Pipe
+    priv ws: http.WsClient
+    priv ending: Option<Ending>
+    priv due_ms: u64
+    priv pinged: bool
+    priv watched: std.sys.Interest
+}
+
+pub struct Links {
+    priv poller: std.sys.Poller
+    priv roots: tls.TrustStore
+    priv terms: Terms
+    priv slots: Vec<Slot>
+    priv free: Vec<u64>
+    priv again: Vec<u64>
+    priv due_ms: u64
+    priv ready: Vec<std.sys.PollEvent>
+    priv heard: Vec<http.WsEvent>
+    priv buffer: std.bytes.Bytes
+    priv dice: Vec<u8>
+}
+
+priv const READS_IN_A_ROW: u64 = 8
+priv const NEVER: u64 = 18446744073709551615
+
+pub fn Route.new(url: str, addr: std.sys.SocketAddr) -> Route fails { http.WsError } {
+    let parsed = http.ws_parse_url(url)?
+    let secure = parsed.scheme is .Https
+    let usual: u16 = if secure { 443 } else { 80 }
+    let host = if parsed.port == usual { parsed.host.clone() } else { "${parsed.host}:${parsed.port}" }
+    let name: Option<tls.ServerName> = if secure { .Some(tls.ServerName.parse(parsed.host) ?? fail http.WsError.BadUrl { url: url.clone() }) } else { .None }
+    Route { addr, host, target: parsed.target.clone(), name }
+}
+
+pub fn Links.open(terms: Terms, roots: tls.TrustStore) -> Links needs { std.sys.Poll } fails { std.sys.IoError } {
+    Links {
+        poller: std.sys.Poll.open()?, roots: roots.clone(), terms: terms.clone(), slots: Vec.new_linear<Slot>(), free: [], again: [],
+        due_ms: NEVER, ready: [], heard: [], buffer: std.bytes.Bytes.new(), dice: [],
+    }
+}
+
+pub fn Links.count(l: Links) -> u64 { l.slots.len() - l.free.len() }
+
+pub fn Links.is_open(l: Links, id: LinkId) -> bool {
+    if l.find(id) is .Some(i) { l.slots[i].stage is .Open } else { false }
+}
+
+pub fn Links.dial(mut l: Links, route: Route) -> LinkId needs { std.sys.Net, std.sys.Poll, std.sys.Clock, std.sys.Random } {
+    let i = l.vacant()
+    let begun: Result<(), std.sys.IoError> = try l.begin(i, route)
+    if begun is .Err(why) { l.end(i, .Broken { why: "$why" }) }
+    l.slots[i].stage = .Opening
+    l.set_due(i, now_ms() + l.terms.open_within_ms)
+    l.id_of(i)
+}
+
+pub fn Links.send(mut l: Links, id: LinkId, text: str) -> Sent needs { std.sys.Net, std.sys.Poll, std.sys.Random } {
+    let .Some(i) = l.find(id) else { return .NotOpen }
+    if !(l.slots[i].stage is .Open) || l.slots[i].ending is .Some(_) { return .NotOpen }
+    if l.slots[i].ws.tx_view().len() + text.len() > l.terms.max_unsent_bytes { return .Full }
+    let drawn: Option<[u8; 4]> = try l.mask()
+    let .Some(mask) = drawn else { return .NotOpen }
+    let queued: Result<(), http.WsError> = try l.slots[i].ws.send_text(text, mask)
+    if queued is .Err(_) { return .NotOpen }
+    l.pump(i)
+    .Queued
+}
+
+pub fn Links.hang_up(mut l: Links, id: LinkId, code: u16, reason: str) needs { std.sys.Net, std.sys.Poll, std.sys.Clock, std.sys.Random } {
+    let .Some(i) = l.find(id) else { return }
+    if l.slots[i].stage is .Closing { return }
+    let asked: Option<()> = try l.ask_to_close(i, code, reason)
+    if asked is .None { l.end(i, .ByUs) }
+}
+
+pub fn Links.poll(mut l: Links, wait_ms: u64, mut out: Vec<Event>) needs { std.sys.Net, std.sys.Poll, std.sys.Clock, std.sys.Random } fails { std.sys.IoError } {
+    let before = now_ms()
+    let until = if l.due_ms > before { l.due_ms - before } else { 0 }
+    let wait = if !l.again.is_empty() { 0 } else if until < wait_ms { until } else { wait_ms }
+    let ready = std.mem.take(mut l.ready)
+    ready.clear()
+    let _ = std.sys.Poll.wait(mut l.poller, mut ready, .Some(wait * 1000000))?
+    let now = now_ms()
+    for i in std.mem.take(mut l.again) { l.visit(i, now, mut out) }
+    for event in ready {
+        let id = LinkId { slot: (event.token.raw >> 32).to_u32(), turn: (event.token.raw & 4294967295).to_u32() }
+        if l.find(id) is .Some(i) { l.visit(i, now, mut out) }
+    }
+    l.ready = ready
+    if now >= l.due_ms { l.keep_time(now, mut out) }
+}
+
+pub fn Links.close(move l: Links) needs { std.sys.Net, std.sys.Poll } {
+    let Links { poller, slots, .. } = move l
+    slots.drain_with() { move slot =>
+        let Slot { pipe, .. } = move slot
+        pipe.close()
+    }
+    std.sys.Poll.close(mut poller) ?? ()
+}
+
+priv fn now_ms() -> u64 needs { std.sys.Clock } { std.sys.Clock.now() / 1000000 }
+
+priv fn Links.find(l: Links, id: LinkId) -> Option<u64> {
+    let i = id.slot.to_u64()
+    if i < l.slots.len() && l.slots[i].turn == id.turn && !(l.slots[i].stage is .Free) { .Some(i) } else { .None }
+}
+
+priv fn Links.vacant(mut l: Links) -> u64 {
+    let last: Option<u64> = try l.free.pop()
+    if last is .Some(i) { return i }
+    l.slots.push_linear(Slot {
+        turn: 1, stage: .Free, pipe: .Gone, ws: http.WsClient.closed(), ending: .None, due_ms: NEVER, pinged: false, watched: std.sys.Interest.empty(),
+    })
+    l.slots.len() - 1
+}
+
+priv fn Links.begin(mut l: Links, i: u64, route: Route) needs { std.sys.Net, std.sys.Poll, std.sys.Clock, std.sys.Random } fails { std.sys.IoError } {
+    let nonce: [u8; 16] = [0; 16]
+    for k in 0..16 { nonce[k] = l.draw()? }
+    let secret: Option<spacemolt.pipe.Secret> = if route.name is .Some(name) {
+        let config = tls.ClientConfig { server_name: name.clone(), roots: l.roots.clone(), alpn: ["http/1.1"] }
+        let seed: [u8; 32] = [0; 32]
+        for k in 0..32 { seed[k] = l.draw()? }
+        .Some(spacemolt.pipe.Secret { config, seed, now: std.sys.Clock.wall() })
+    } else { .None }
+    let started: Result<http.WsClient, http.WsError> = try http.WsClient.connect(route.host, route.target, nonce, [], .None, http.WsClientConfig { max_frame_bytes: l.terms.max_message_bytes, max_message_bytes: l.terms.max_message_bytes })
+    match move started {
+        .Ok(ws) => l.slots[i].ws = ws,
+        .Err(_) => fail std.sys.io(.Invalid, route.target),
+    }
+    l.slots[i].pipe.put(spacemolt.pipe.Pipe.dial(route.addr, move secret)?)
+    l.watch(i)
+}
+
+priv fn Links.ask_to_close(mut l: Links, i: u64, code: u16, reason: str) needs { std.sys.Net, std.sys.Poll, std.sys.Clock, std.sys.Random } fails { http.WsError, std.sys.IoError } {
+    let mask = l.mask()?
+    l.slots[i].ws.close(http.WsClose.try_new(code, reason)?, mask)?
+    l.slots[i].stage = .Closing
+    l.set_due(i, now_ms() + l.terms.close_within_ms)
+    l.pump(i)
+}
+
+priv fn Links.end(mut l: Links, i: u64, ending: Ending) {
+    if l.slots[i].ending is .None { l.slots[i].ending = .Some(ending.clone()) }
+    l.again.push(i)
+}
+
+priv fn Links.set_due(mut l: Links, i: u64, due_ms: u64) {
+    l.slots[i].due_ms = due_ms
+    if due_ms < l.due_ms { l.due_ms = due_ms }
+}
+
+priv fn Links.draw(mut l: Links) -> u8 needs { std.sys.Random } fails { std.sys.IoError } {
+    if l.dice.is_empty() {
+        let drawn: Result<Vec<u8>, std.os.Errno> = try std.sys.Random.bytes(256)
+        match move drawn {
+            .Ok(bytes) => l.dice = bytes,
+            .Err(why) => fail std.sys.io_of(why.code, "random"),
+        }
+    }
+    l.dice.pop() ?? fail std.sys.io(.Invalid, "random")
+}
+
+priv fn Links.mask(mut l: Links) -> [u8; 4] needs { std.sys.Random } fails { std.sys.IoError } {
+    let out: [u8; 4] = [0; 4]
+    for k in 0..4 { out[k] = l.draw()? }
+    out
+}
+
+priv fn Links.watch(mut l: Links, i: u64) needs { std.sys.Poll } {
+    let id = l.id_of(i)
+    let token = std.sys.Token { raw: (id.slot.to_u64() << 32) | id.turn.to_u64() }
+    let wanted = if l.slots[i].pipe.wants_write() || (l.slots[i].pipe.is_open() && l.slots[i].ws.has_tx()) { std.sys.Interest.of(.Readable).with(.Writable) } else { std.sys.Interest.of(.Readable) }
+    let watched: Result<(), std.sys.IoError> = try l.slots[i].pipe.watch(mut l.poller, token, l.slots[i].watched, wanted)
+    if watched is .Err(why) { l.end(i, .Broken { why: "$why" }) } else { l.slots[i].watched = wanted }
+}
+
+priv fn Links.pump(mut l: Links, i: u64) needs { std.sys.Net, std.sys.Poll, std.sys.Random } {
+    while l.slots[i].ws.has_pending_reply() {
+        let mask: Option<[u8; 4]> = try l.mask()
+        let .Some(m) = mask else { return l.end(i, .Broken { why: "no random bytes" }) }
+        let _ = l.slots[i].ws.encode_next_reply(m)
+    }
+    if !l.slots[i].pipe.is_open() { return }
+    loop {
+        let step = if l.slots[i].ws.has_tx() { l.slots[i].pipe.write(l.slots[i].ws.tx_view()) } else { l.slots[i].pipe.flush() }
+        match step {
+            .Moved(n) => {
+                l.slots[i].ws.consume_tx(n)
+                if n == 0 { break }
+            },
+            .Failed(why) => {
+                l.end(i, .Broken { why })
+                return
+            },
+            _ => break,
+        }
+    }
+    l.watch(i)
+}
+
+priv fn Links.visit(mut l: Links, i: u64, now: u64, mut out: Vec<Event>) needs { std.sys.Net, std.sys.Poll, std.sys.Random } {
+    if l.slots[i].stage is .Free { return }
+    if l.slots[i].ending is .None && (l.slots[i].pipe.is_open() || l.advance(i)) { l.listen(i, now, mut out) }
+    if l.slots[i].ending is .Some(_) { l.finish(i, mut out) }
+}
+
+priv fn Links.advance(mut l: Links, i: u64) -> bool needs { std.sys.Net, std.sys.Poll } {
+    l.unwatch(i)
+    let step = l.slots[i].pipe.open()
+    if step is .Failed(why) {
+        l.end(i, .Broken { why: why.clone() })
+        return false
+    }
+    l.watch(i)
+    step is .Moved(_)
+}
+
+priv fn Links.listen(mut l: Links, i: u64, now: u64, mut out: Vec<Event>) needs { std.sys.Net, std.sys.Poll, std.sys.Random } {
+    let reads: u64 = 0
+    while l.slots[i].ending is .None {
+        if reads == READS_IN_A_ROW {
+            l.again.push(i)
+            break
+        }
+        reads += 1
+        l.buffer.clear()
+        match l.slots[i].pipe.read(mut l.buffer) {
+            .Moved(_) => l.hear(i, now, mut out),
+            .Later => break,
+            .Ended => l.slots[i].ending = .Some(if l.slots[i].stage is .Closing { .ByUs } else { .Cut }),
+            .Failed(why) => l.slots[i].ending = .Some(.Broken { why }),
+        }
+    }
+    l.pump(i)
+}
+
+priv fn Links.hear(mut l: Links, i: u64, now: u64, mut out: Vec<Event>) {
+    let id = l.id_of(i)
+    l.slots[i].pinged = false
+    if l.slots[i].stage is .Open { l.set_due(i, now + l.terms.ping_after_ms) }
+    let heard = std.mem.take(mut l.heard)
+    let read: Result<(), http.WsError> = try l.slots[i].ws.receive(l.buffer.view_of(), mut heard)
+    for event in heard {
+        match event {
+            .Opened { .. } => {
+                l.slots[i].stage = .Open
+                l.set_due(i, now + l.terms.ping_after_ms)
+                out.push(Event { link: id, happened: .Opened })
+            },
+            .Message(.Text(text)) => out.push(Event { link: id, happened: .Heard(text.clone()) }),
+            .Message(.Binary(_)) => l.slots[i].ending = .Some(.Unreadable { why: "a binary message" }),
+            .Closed(closed) => l.slots[i].ending = .Some(if l.slots[i].stage is .Closing { .ByUs } else { ending_of(closed) }),
+            _ => {},
+        }
+    }
+    heard.clear()
+    l.heard = heard
+    if read is .Err(why) && l.slots[i].ending is .None {
+        l.slots[i].ending = .Some(if why is .BadUpgrade { status, .. } { .Refused { status } } else { .Unreadable { why: "$why" } })
+    }
+}
+
+priv fn ending_of(closed: http.WsClosed) -> Ending {
+    match closed {
+        .Clean(.Status { code, reason }) => .ByServer { code, reason: reason.clone() },
+        .Clean(.NoStatus) => .ByServer { code: 1005, reason: "" },
+        .Abnormal => .Cut,
+    }
+}
+
+priv fn Links.id_of(l: Links, i: u64) -> LinkId { LinkId { slot: i.to_u32(), turn: l.slots[i].turn } }
+
+priv fn Links.unwatch(mut l: Links, i: u64) needs { std.sys.Poll } {
+    let token = std.sys.Token { raw: 0 }
+    l.slots[i].pipe.watch(mut l.poller, token, l.slots[i].watched, std.sys.Interest.empty()) ?? ()
+    l.slots[i].watched = std.sys.Interest.empty()
+}
+
+priv fn Links.finish(mut l: Links, i: u64, mut out: Vec<Event>) needs { std.sys.Net, std.sys.Poll } {
+    let ending = l.slots[i].ending.take()
+    out.push(Event { link: l.id_of(i), happened: .Ended(ending ?? .Cut) })
+    l.unwatch(i)
+    l.slots[i].pipe.put(.Gone)
+    l.slots[i].ws = http.WsClient.closed()
+    l.slots[i].stage = .Free
+    l.slots[i].due_ms = NEVER
+    l.slots[i].pinged = false
+    l.slots[i].turn = if l.slots[i].turn == 4294967295 { 1 } else { l.slots[i].turn + 1 }
+    l.free.push(i)
+}
+
+priv fn Links.keep_time(mut l: Links, now: u64, mut out: Vec<Event>) needs { std.sys.Net, std.sys.Poll, std.sys.Random } {
+    l.due_ms = NEVER
+    for i in 0..l.slots.len() {
+        if now >= l.slots[i].due_ms { l.overdue(i, now) }
+        if l.slots[i].ending is .Some(_) { l.finish(i, mut out) }
+        if l.slots[i].due_ms < l.due_ms { l.due_ms = l.slots[i].due_ms }
+    }
+}
+
+priv fn Links.overdue(mut l: Links, i: u64, now: u64) needs { std.sys.Net, std.sys.Poll, std.sys.Random } {
+    match l.slots[i].stage {
+        .Free => {},
+        .Opening => l.end(i, .OpenedTooSlowly),
+        .Closing => l.end(i, .ByUs),
+        .Open => {
+            if l.slots[i].pinged { return l.end(i, .Silent) }
+            let drawn: Option<[u8; 4]> = try l.mask()
+            if drawn is .Some(mask) { l.slots[i].ws.send_ping([], mask) ?? () }
+            l.slots[i].pinged = true
+            l.slots[i].due_ms = now + l.terms.answer_ping_within_ms
+            l.pump(i)
+        },
+    }
+}

@@ -1,0 +1,10 @@
+namespace spacemolt
+
+test "close codes of the game are named, with the seconds to wait" {
+    assert Farewell.of(4001, "session_replaced") == .Replaced
+    assert Farewell.of(4002, "auth_timeout") == .SignInTimedOut
+    assert Farewell.of(4003, "connection_rate_limited retry_after=30") == .TooManyConnections { retry_after_s: .Some(30) }
+    assert Farewell.of(4003, "retry_after= retry_after=12s") == .TooManyConnections { retry_after_s: .Some(12) }
+    assert Farewell.of(4003, "slow down") == .TooManyConnections { retry_after_s: .None }
+    assert Farewell.of(1006, "") == .Other(1006)
+}
