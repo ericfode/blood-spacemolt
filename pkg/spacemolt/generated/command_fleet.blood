@@ -1,0 +1,118 @@
+namespace spacemolt.fleet
+
+@derive(std.Eq)
+pub enum Command {
+    Accept(Accept)
+    Board(Board)
+    Create(Create)
+    Decline(Decline)
+    Disband(Disband)
+    Disembark(Disembark)
+    Invite(Invite)
+    Kick(Kick)
+    Leave(Leave)
+    Status(Status)
+}
+
+pub fn Command.action(c: Command) -> str {
+    match c {
+        .Accept(_) => "accept",
+        .Board(_) => "board",
+        .Create(_) => "create",
+        .Decline(_) => "decline",
+        .Disband(_) => "disband",
+        .Disembark(_) => "disembark",
+        .Invite(_) => "invite",
+        .Kick(_) => "kick",
+        .Leave(_) => "leave",
+        .Status(_) => "status",
+    }
+}
+
+pub fn Command.payload(c: Command) -> spacemolt.Json {
+    match c {
+        .Accept(x) => spacemolt.Json.of(x),
+        .Board(x) => spacemolt.Json.of(x),
+        .Create(x) => spacemolt.Json.of(x),
+        .Decline(x) => spacemolt.Json.of(x),
+        .Disband(x) => spacemolt.Json.of(x),
+        .Disembark(x) => spacemolt.Json.of(x),
+        .Invite(x) => spacemolt.Json.of(x),
+        .Kick(x) => spacemolt.Json.of(x),
+        .Leave(x) => spacemolt.Json.of(x),
+        .Status(x) => spacemolt.Json.of(x),
+    }
+}
+
+pub fn Command.read(action: str, payload: spacemolt.Json) -> Option<Command> fails { std.json.Bad } {
+    match action {
+        "accept" => .Some(.Accept(payload.read<Accept>()?)),
+        "board" => .Some(.Board(payload.read<Board>()?)),
+        "create" => .Some(.Create(payload.read<Create>()?)),
+        "decline" => .Some(.Decline(payload.read<Decline>()?)),
+        "disband" => .Some(.Disband(payload.read<Disband>()?)),
+        "disembark" => .Some(.Disembark(payload.read<Disembark>()?)),
+        "invite" => .Some(.Invite(payload.read<Invite>()?)),
+        "kick" => .Some(.Kick(payload.read<Kick>()?)),
+        "leave" => .Some(.Leave(payload.read<Leave>()?)),
+        "status" => .Some(.Status(payload.read<Status>()?)),
+        _ => .None,
+    }
+}
+
+@derive(std.Eq, std.Json, Copy)
+pub struct Accept {}
+
+pub fn Accept.reply(body: spacemolt.Json) -> spacemolt.FleetAcceptResponse fails { std.json.Bad } { body.read<spacemolt.FleetAcceptResponse>()? }
+
+@derive(std.Eq, std.Json)
+pub struct Board {
+    @std.Json(omit_empty: true) pub garage: Option<bool> = .None
+    pub id: str
+}
+
+pub fn Board.reply(body: spacemolt.Json) -> spacemolt.FleetBoardResponse fails { std.json.Bad } { body.read<spacemolt.FleetBoardResponse>()? }
+
+@derive(std.Eq, std.Json, Copy)
+pub struct Create {}
+
+pub fn Create.reply(body: spacemolt.Json) -> spacemolt.FleetCreateResponse fails { std.json.Bad } { body.read<spacemolt.FleetCreateResponse>()? }
+
+@derive(std.Eq, std.Json, Copy)
+pub struct Decline {}
+
+pub fn Decline.reply(body: spacemolt.Json) -> spacemolt.FleetDeclineResponse fails { std.json.Bad } { body.read<spacemolt.FleetDeclineResponse>()? }
+
+@derive(std.Eq, std.Json, Copy)
+pub struct Disband {}
+
+pub fn Disband.reply(body: spacemolt.Json) -> spacemolt.FleetActionResponse fails { std.json.Bad } { body.read<spacemolt.FleetActionResponse>()? }
+
+@derive(std.Eq, std.Json, Copy)
+pub struct Disembark {}
+
+pub fn Disembark.reply(body: spacemolt.Json) -> spacemolt.FleetActionResponse fails { std.json.Bad } { body.read<spacemolt.FleetActionResponse>()? }
+
+@derive(std.Eq, std.Json)
+pub struct Invite {
+    pub id: str
+}
+
+pub fn Invite.reply(body: spacemolt.Json) -> spacemolt.FleetActionResponse fails { std.json.Bad } { body.read<spacemolt.FleetActionResponse>()? }
+
+@derive(std.Eq, std.Json)
+pub struct Kick {
+    pub id: str
+}
+
+pub fn Kick.reply(body: spacemolt.Json) -> spacemolt.FleetActionResponse fails { std.json.Bad } { body.read<spacemolt.FleetActionResponse>()? }
+
+@derive(std.Eq, std.Json, Copy)
+pub struct Leave {}
+
+pub fn Leave.reply(body: spacemolt.Json) -> spacemolt.FleetActionResponse fails { std.json.Bad } { body.read<spacemolt.FleetActionResponse>()? }
+
+@derive(std.Eq, std.Json, Copy)
+pub struct Status {}
+
+pub fn Status.reply(body: spacemolt.Json) -> spacemolt.FleetStatusResponse fails { std.json.Bad } { body.read<spacemolt.FleetStatusResponse>()? }

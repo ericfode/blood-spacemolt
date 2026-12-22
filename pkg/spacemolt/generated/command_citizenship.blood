@@ -1,0 +1,180 @@
+namespace spacemolt.citizenship
+
+@derive(std.Eq)
+pub enum Command {
+    Apply(Apply)
+    List(List)
+    Renounce(Renounce)
+    Withdraw(Withdraw)
+}
+
+pub fn Command.action(c: Command) -> str {
+    match c {
+        .Apply(_) => "apply",
+        .List(_) => "list",
+        .Renounce(_) => "renounce",
+        .Withdraw(_) => "withdraw",
+    }
+}
+
+pub fn Command.payload(c: Command) -> spacemolt.Json {
+    match c {
+        .Apply(x) => spacemolt.Json.of(x),
+        .List(x) => spacemolt.Json.of(x),
+        .Renounce(x) => spacemolt.Json.of(x),
+        .Withdraw(x) => spacemolt.Json.of(x),
+    }
+}
+
+pub fn Command.read(action: str, payload: spacemolt.Json) -> Option<Command> fails { std.json.Bad } {
+    match action {
+        "apply" => .Some(.Apply(payload.read<Apply>()?)),
+        "list" => .Some(.List(payload.read<List>()?)),
+        "renounce" => .Some(.Renounce(payload.read<Renounce>()?)),
+        "withdraw" => .Some(.Withdraw(payload.read<Withdraw>()?)),
+        _ => .None,
+    }
+}
+
+@derive(std.Eq, std.Json)
+pub struct Apply {
+    pub target: Apply.Target
+}
+
+@derive(std.Eq, std.Show)
+pub enum Apply.Target {
+    Solarian
+    Voidborn
+    Crimson
+    Nebula
+    Outerrim
+    Unlisted(str)
+}
+
+pub fn Apply.Target.of(word: str) -> Apply.Target {
+    match word {
+        "solarian" => .Solarian,
+        "voidborn" => .Voidborn,
+        "crimson" => .Crimson,
+        "nebula" => .Nebula,
+        "outerrim" => .Outerrim,
+        _ => .Unlisted(word.clone()),
+    }
+}
+
+pub fn Apply.Target.word(x: Apply.Target) -> str {
+    match x {
+        .Solarian => "solarian",
+        .Voidborn => "voidborn",
+        .Crimson => "crimson",
+        .Nebula => "nebula",
+        .Outerrim => "outerrim",
+        .Unlisted(word) => word.clone(),
+    }
+}
+
+impl std.Json for Apply.Target {
+    fn to_json(x: Self, mut out: [u8], mut at: u64) { x.word().to_json(mut out, mut at) }
+    fn from_json(bytes: [u8], mut at: u64) -> Apply.Target fails { std.json.Bad } { Apply.Target.from_json_at(bytes, mut at, 0)? }
+    fn from_json_at(bytes: [u8], mut at: u64, _depth: u64) -> Apply.Target fails { std.json.Bad } { Apply.Target.of(std.json.get_str(bytes, mut at)?) }
+    fn absent() -> Apply.Target fails { std.json.Bad } { fail std.json.Bad { at: 0, expected: "Apply.Target", found: .Missing } }
+}
+
+pub fn Apply.reply(body: spacemolt.Json) -> spacemolt.CitizenshipResponse fails { std.json.Bad } { body.read<spacemolt.CitizenshipResponse>()? }
+
+@derive(std.Eq, std.Json, Copy)
+pub struct List {}
+
+pub fn List.reply(body: spacemolt.Json) -> spacemolt.CitizenshipResponse fails { std.json.Bad } { body.read<spacemolt.CitizenshipResponse>()? }
+
+@derive(std.Eq, std.Json)
+pub struct Renounce {
+    pub target: Renounce.Target
+}
+
+@derive(std.Eq, std.Show)
+pub enum Renounce.Target {
+    Solarian
+    Voidborn
+    Crimson
+    Nebula
+    Outerrim
+    Unlisted(str)
+}
+
+pub fn Renounce.Target.of(word: str) -> Renounce.Target {
+    match word {
+        "solarian" => .Solarian,
+        "voidborn" => .Voidborn,
+        "crimson" => .Crimson,
+        "nebula" => .Nebula,
+        "outerrim" => .Outerrim,
+        _ => .Unlisted(word.clone()),
+    }
+}
+
+pub fn Renounce.Target.word(x: Renounce.Target) -> str {
+    match x {
+        .Solarian => "solarian",
+        .Voidborn => "voidborn",
+        .Crimson => "crimson",
+        .Nebula => "nebula",
+        .Outerrim => "outerrim",
+        .Unlisted(word) => word.clone(),
+    }
+}
+
+impl std.Json for Renounce.Target {
+    fn to_json(x: Self, mut out: [u8], mut at: u64) { x.word().to_json(mut out, mut at) }
+    fn from_json(bytes: [u8], mut at: u64) -> Renounce.Target fails { std.json.Bad } { Renounce.Target.from_json_at(bytes, mut at, 0)? }
+    fn from_json_at(bytes: [u8], mut at: u64, _depth: u64) -> Renounce.Target fails { std.json.Bad } { Renounce.Target.of(std.json.get_str(bytes, mut at)?) }
+    fn absent() -> Renounce.Target fails { std.json.Bad } { fail std.json.Bad { at: 0, expected: "Renounce.Target", found: .Missing } }
+}
+
+pub fn Renounce.reply(body: spacemolt.Json) -> spacemolt.CitizenshipResponse fails { std.json.Bad } { body.read<spacemolt.CitizenshipResponse>()? }
+
+@derive(std.Eq, std.Json)
+pub struct Withdraw {
+    pub target: Withdraw.Target
+}
+
+@derive(std.Eq, std.Show)
+pub enum Withdraw.Target {
+    Solarian
+    Voidborn
+    Crimson
+    Nebula
+    Outerrim
+    Unlisted(str)
+}
+
+pub fn Withdraw.Target.of(word: str) -> Withdraw.Target {
+    match word {
+        "solarian" => .Solarian,
+        "voidborn" => .Voidborn,
+        "crimson" => .Crimson,
+        "nebula" => .Nebula,
+        "outerrim" => .Outerrim,
+        _ => .Unlisted(word.clone()),
+    }
+}
+
+pub fn Withdraw.Target.word(x: Withdraw.Target) -> str {
+    match x {
+        .Solarian => "solarian",
+        .Voidborn => "voidborn",
+        .Crimson => "crimson",
+        .Nebula => "nebula",
+        .Outerrim => "outerrim",
+        .Unlisted(word) => word.clone(),
+    }
+}
+
+impl std.Json for Withdraw.Target {
+    fn to_json(x: Self, mut out: [u8], mut at: u64) { x.word().to_json(mut out, mut at) }
+    fn from_json(bytes: [u8], mut at: u64) -> Withdraw.Target fails { std.json.Bad } { Withdraw.Target.from_json_at(bytes, mut at, 0)? }
+    fn from_json_at(bytes: [u8], mut at: u64, _depth: u64) -> Withdraw.Target fails { std.json.Bad } { Withdraw.Target.of(std.json.get_str(bytes, mut at)?) }
+    fn absent() -> Withdraw.Target fails { std.json.Bad } { fail std.json.Bad { at: 0, expected: "Withdraw.Target", found: .Missing } }
+}
+
+pub fn Withdraw.reply(body: spacemolt.Json) -> spacemolt.CitizenshipResponse fails { std.json.Bad } { body.read<spacemolt.CitizenshipResponse>()? }

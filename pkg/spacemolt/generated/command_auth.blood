@@ -1,0 +1,136 @@
+namespace spacemolt.auth
+
+@derive(std.Eq)
+pub enum Command {
+    Claim(Claim)
+    Login(Login)
+    LoginLink(LoginLink)
+    LoginLinkPoll(LoginLinkPoll)
+    LoginToken(LoginToken)
+    Logout(Logout)
+    Register(Register)
+}
+
+pub fn Command.action(c: Command) -> str {
+    match c {
+        .Claim(_) => "claim",
+        .Login(_) => "login",
+        .LoginLink(_) => "login_link",
+        .LoginLinkPoll(_) => "login_link_poll",
+        .LoginToken(_) => "login_token",
+        .Logout(_) => "logout",
+        .Register(_) => "register",
+    }
+}
+
+pub fn Command.payload(c: Command) -> spacemolt.Json {
+    match c {
+        .Claim(x) => spacemolt.Json.of(x),
+        .Login(x) => spacemolt.Json.of(x),
+        .LoginLink(x) => spacemolt.Json.of(x),
+        .LoginLinkPoll(x) => spacemolt.Json.of(x),
+        .LoginToken(x) => spacemolt.Json.of(x),
+        .Logout(x) => spacemolt.Json.of(x),
+        .Register(x) => spacemolt.Json.of(x),
+    }
+}
+
+pub fn Command.read(action: str, payload: spacemolt.Json) -> Option<Command> fails { std.json.Bad } {
+    match action {
+        "claim" => .Some(.Claim(payload.read<Claim>()?)),
+        "login" => .Some(.Login(payload.read<Login>()?)),
+        "login_link" => .Some(.LoginLink(payload.read<LoginLink>()?)),
+        "login_link_poll" => .Some(.LoginLinkPoll(payload.read<LoginLinkPoll>()?)),
+        "login_token" => .Some(.LoginToken(payload.read<LoginToken>()?)),
+        "logout" => .Some(.Logout(payload.read<Logout>()?)),
+        "register" => .Some(.Register(payload.read<Register>()?)),
+        _ => .None,
+    }
+}
+
+@derive(std.Eq, std.Json)
+pub struct Claim {
+    pub registration_code: str
+}
+
+pub fn Claim.reply(body: spacemolt.Json) -> spacemolt.MessageResponse fails { std.json.Bad } { body.read<spacemolt.MessageResponse>()? }
+
+@derive(std.Eq, std.Json)
+pub struct Login {
+    pub password: str
+    pub username: str
+}
+
+pub fn Login.reply(body: spacemolt.Json) -> spacemolt.LoginResponse fails { std.json.Bad } { body.read<spacemolt.LoginResponse>()? }
+
+@derive(std.Eq, std.Json, Copy)
+pub struct LoginLink {}
+
+pub fn LoginLink.reply(body: spacemolt.Json) -> spacemolt.LoginLinkResponse fails { std.json.Bad } { body.read<spacemolt.LoginLinkResponse>()? }
+
+@derive(std.Eq, std.Json)
+pub struct LoginLinkPoll {
+    pub device_code: str
+}
+
+pub fn LoginLinkPoll.reply(body: spacemolt.Json) -> spacemolt.LoginLinkPollCommandResponse fails { std.json.Bad } { body.read<spacemolt.LoginLinkPollCommandResponse>()? }
+
+@derive(std.Eq, std.Json)
+pub struct LoginToken {
+    pub token: str
+}
+
+pub fn LoginToken.reply(body: spacemolt.Json) -> spacemolt.LoginResponse fails { std.json.Bad } { body.read<spacemolt.LoginResponse>()? }
+
+@derive(std.Eq, std.Json, Copy)
+pub struct Logout {}
+
+pub fn Logout.reply(body: spacemolt.Json) -> spacemolt.MessageResponse fails { std.json.Bad } { body.read<spacemolt.MessageResponse>()? }
+
+@derive(std.Eq, std.Json)
+pub struct Register {
+    pub empire: Register.Empire
+    pub registration_code: str
+    pub username: str
+}
+
+@derive(std.Eq, std.Show)
+pub enum Register.Empire {
+    Solarian
+    Voidborn
+    Crimson
+    Nebula
+    Outerrim
+    Unlisted(str)
+}
+
+pub fn Register.Empire.of(word: str) -> Register.Empire {
+    match word {
+        "solarian" => .Solarian,
+        "voidborn" => .Voidborn,
+        "crimson" => .Crimson,
+        "nebula" => .Nebula,
+        "outerrim" => .Outerrim,
+        _ => .Unlisted(word.clone()),
+    }
+}
+
+pub fn Register.Empire.word(x: Register.Empire) -> str {
+    match x {
+        .Solarian => "solarian",
+        .Voidborn => "voidborn",
+        .Crimson => "crimson",
+        .Nebula => "nebula",
+        .Outerrim => "outerrim",
+        .Unlisted(word) => word.clone(),
+    }
+}
+
+impl std.Json for Register.Empire {
+    fn to_json(x: Self, mut out: [u8], mut at: u64) { x.word().to_json(mut out, mut at) }
+    fn from_json(bytes: [u8], mut at: u64) -> Register.Empire fails { std.json.Bad } { Register.Empire.from_json_at(bytes, mut at, 0)? }
+    fn from_json_at(bytes: [u8], mut at: u64, _depth: u64) -> Register.Empire fails { std.json.Bad } { Register.Empire.of(std.json.get_str(bytes, mut at)?) }
+    fn absent() -> Register.Empire fails { std.json.Bad } { fail std.json.Bad { at: 0, expected: "Register.Empire", found: .Missing } }
+}
+
+pub fn Register.reply(body: spacemolt.Json) -> spacemolt.RegisterResponse fails { std.json.Bad } { body.read<spacemolt.RegisterResponse>()? }

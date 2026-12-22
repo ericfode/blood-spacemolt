@@ -1,0 +1,12 @@
+namespace spacemolt
+
+test "generated types 1741 to 1748 read and write back" {
+    let _ = kept<WildlifeSurvey>("{\"abundance\":\"with \\\"quotes\\\"\",\"estimate\":2.5,\"name\":\"back\\\\slash\",\"ranched\":1700000000000,\"ranched_by\":[\"\"],\"role\":\"plain\",\"species\":\"with \\\"quotes\\\"\"}")?
+    let _ = kept<WildlifeSurvey>("{\"abundance\":\"two\\nlines\",\"estimate\":0,\"name\":\"café\",\"role\":\"\",\"species\":\"plain\"}")?
+    let _ = kept<WithdrawItemsResponse>("{\"action\":\"withdraw_items\",\"auto_docked\":true,\"auto_undocked\":false,\"cargo_space\":1700000000000,\"cargo_total\":0.125,\"item_id\":\"plain\",\"message\":\"with \\\"quotes\\\"\",\"quantity\":2.5,\"storage_remaining\":0}")?
+    let _ = kept<WithdrawItemsResponse>("{\"action\":\"withdraw_items\",\"cargo_space\":0.125,\"cargo_total\":7,\"item_id\":\"with \\\"quotes\\\"\",\"quantity\":2.5,\"storage_remaining\":0}")?
+    let _ = kept<WriteNoteResponse>("{\"content_length\":-3,\"message\":\"two\\nlines\",\"note_id\":\"back\\\\slash\"}")?
+    let _ = kept<WriteNoteResponse>("{\"content_length\":1700000000000,\"message\":\"\",\"note_id\":\"plain\"}")?
+    let _ = kept<ZoneMoveLogEntry>("{\"new_zone\":\"with \\\"quotes\\\"\",\"old_zone\":\"two\\nlines\",\"player_id\":\"back\\\\slash\",\"reason\":\"café\"}")?
+    let _ = kept<ZoneMoveLogEntry>("{\"new_zone\":\"\",\"old_zone\":\"plain\",\"player_id\":\"with \\\"quotes\\\"\",\"reason\":\"two\\nlines\"}")?
+}

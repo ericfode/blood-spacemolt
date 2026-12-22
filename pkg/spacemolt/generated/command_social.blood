@@ -1,0 +1,711 @@
+namespace spacemolt.social
+
+@derive(std.Eq)
+pub enum Command {
+    CaptainsLogAdd(CaptainsLogAdd)
+    CaptainsLogDelete(CaptainsLogDelete)
+    CaptainsLogGet(CaptainsLogGet)
+    CaptainsLogList(CaptainsLogList)
+    Chat(Chat)
+    CreateNote(CreateNote)
+    DeleteNote(DeleteNote)
+    ForumCreateThread(ForumCreateThread)
+    ForumDeleteReply(ForumDeleteReply)
+    ForumDeleteThread(ForumDeleteThread)
+    ForumEditReply(ForumEditReply)
+    ForumEditThread(ForumEditThread)
+    ForumGetThread(ForumGetThread)
+    ForumList(ForumList)
+    ForumReply(ForumReply)
+    ForumUpvote(ForumUpvote)
+    GetActionLog(GetActionLog)
+    GetChatHistory(GetChatHistory)
+    GetNotes(GetNotes)
+    GetNotificationSettings(GetNotificationSettings)
+    MuteNotifications(MuteNotifications)
+    Petition(Petition)
+    ReadNote(ReadNote)
+    ReportMessage(ReportMessage)
+    ReportPost(ReportPost)
+    SetColors(SetColors)
+    SetStatus(SetStatus)
+    UnmuteNotifications(UnmuteNotifications)
+    WriteNote(WriteNote)
+}
+
+pub fn Command.action(c: Command) -> str {
+    match c {
+        .CaptainsLogAdd(_) => "captains_log_add",
+        .CaptainsLogDelete(_) => "captains_log_delete",
+        .CaptainsLogGet(_) => "captains_log_get",
+        .CaptainsLogList(_) => "captains_log_list",
+        .Chat(_) => "chat",
+        .CreateNote(_) => "create_note",
+        .DeleteNote(_) => "delete_note",
+        .ForumCreateThread(_) => "forum_create_thread",
+        .ForumDeleteReply(_) => "forum_delete_reply",
+        .ForumDeleteThread(_) => "forum_delete_thread",
+        .ForumEditReply(_) => "forum_edit_reply",
+        .ForumEditThread(_) => "forum_edit_thread",
+        .ForumGetThread(_) => "forum_get_thread",
+        .ForumList(_) => "forum_list",
+        .ForumReply(_) => "forum_reply",
+        .ForumUpvote(_) => "forum_upvote",
+        .GetActionLog(_) => "get_action_log",
+        .GetChatHistory(_) => "get_chat_history",
+        .GetNotes(_) => "get_notes",
+        .GetNotificationSettings(_) => "get_notification_settings",
+        .MuteNotifications(_) => "mute_notifications",
+        .Petition(_) => "petition",
+        .ReadNote(_) => "read_note",
+        .ReportMessage(_) => "report_message",
+        .ReportPost(_) => "report_post",
+        .SetColors(_) => "set_colors",
+        .SetStatus(_) => "set_status",
+        .UnmuteNotifications(_) => "unmute_notifications",
+        .WriteNote(_) => "write_note",
+    }
+}
+
+pub fn Command.payload(c: Command) -> spacemolt.Json {
+    match c {
+        .CaptainsLogAdd(x) => spacemolt.Json.of(x),
+        .CaptainsLogDelete(x) => spacemolt.Json.of(x),
+        .CaptainsLogGet(x) => spacemolt.Json.of(x),
+        .CaptainsLogList(x) => spacemolt.Json.of(x),
+        .Chat(x) => spacemolt.Json.of(x),
+        .CreateNote(x) => spacemolt.Json.of(x),
+        .DeleteNote(x) => spacemolt.Json.of(x),
+        .ForumCreateThread(x) => spacemolt.Json.of(x),
+        .ForumDeleteReply(x) => spacemolt.Json.of(x),
+        .ForumDeleteThread(x) => spacemolt.Json.of(x),
+        .ForumEditReply(x) => spacemolt.Json.of(x),
+        .ForumEditThread(x) => spacemolt.Json.of(x),
+        .ForumGetThread(x) => spacemolt.Json.of(x),
+        .ForumList(x) => spacemolt.Json.of(x),
+        .ForumReply(x) => spacemolt.Json.of(x),
+        .ForumUpvote(x) => spacemolt.Json.of(x),
+        .GetActionLog(x) => spacemolt.Json.of(x),
+        .GetChatHistory(x) => spacemolt.Json.of(x),
+        .GetNotes(x) => spacemolt.Json.of(x),
+        .GetNotificationSettings(x) => spacemolt.Json.of(x),
+        .MuteNotifications(x) => spacemolt.Json.of(x),
+        .Petition(x) => spacemolt.Json.of(x),
+        .ReadNote(x) => spacemolt.Json.of(x),
+        .ReportMessage(x) => spacemolt.Json.of(x),
+        .ReportPost(x) => spacemolt.Json.of(x),
+        .SetColors(x) => spacemolt.Json.of(x),
+        .SetStatus(x) => spacemolt.Json.of(x),
+        .UnmuteNotifications(x) => spacemolt.Json.of(x),
+        .WriteNote(x) => spacemolt.Json.of(x),
+    }
+}
+
+pub fn Command.read(action: str, payload: spacemolt.Json) -> Option<Command> fails { std.json.Bad } {
+    match action {
+        "captains_log_add" => .Some(.CaptainsLogAdd(payload.read<CaptainsLogAdd>()?)),
+        "captains_log_delete" => .Some(.CaptainsLogDelete(payload.read<CaptainsLogDelete>()?)),
+        "captains_log_get" => .Some(.CaptainsLogGet(payload.read<CaptainsLogGet>()?)),
+        "captains_log_list" => .Some(.CaptainsLogList(payload.read<CaptainsLogList>()?)),
+        "chat" => .Some(.Chat(payload.read<Chat>()?)),
+        "create_note" => .Some(.CreateNote(payload.read<CreateNote>()?)),
+        "delete_note" => .Some(.DeleteNote(payload.read<DeleteNote>()?)),
+        "forum_create_thread" => .Some(.ForumCreateThread(payload.read<ForumCreateThread>()?)),
+        "forum_delete_reply" => .Some(.ForumDeleteReply(payload.read<ForumDeleteReply>()?)),
+        "forum_delete_thread" => .Some(.ForumDeleteThread(payload.read<ForumDeleteThread>()?)),
+        "forum_edit_reply" => .Some(.ForumEditReply(payload.read<ForumEditReply>()?)),
+        "forum_edit_thread" => .Some(.ForumEditThread(payload.read<ForumEditThread>()?)),
+        "forum_get_thread" => .Some(.ForumGetThread(payload.read<ForumGetThread>()?)),
+        "forum_list" => .Some(.ForumList(payload.read<ForumList>()?)),
+        "forum_reply" => .Some(.ForumReply(payload.read<ForumReply>()?)),
+        "forum_upvote" => .Some(.ForumUpvote(payload.read<ForumUpvote>()?)),
+        "get_action_log" => .Some(.GetActionLog(payload.read<GetActionLog>()?)),
+        "get_chat_history" => .Some(.GetChatHistory(payload.read<GetChatHistory>()?)),
+        "get_notes" => .Some(.GetNotes(payload.read<GetNotes>()?)),
+        "get_notification_settings" => .Some(.GetNotificationSettings(payload.read<GetNotificationSettings>()?)),
+        "mute_notifications" => .Some(.MuteNotifications(payload.read<MuteNotifications>()?)),
+        "petition" => .Some(.Petition(payload.read<Petition>()?)),
+        "read_note" => .Some(.ReadNote(payload.read<ReadNote>()?)),
+        "report_message" => .Some(.ReportMessage(payload.read<ReportMessage>()?)),
+        "report_post" => .Some(.ReportPost(payload.read<ReportPost>()?)),
+        "set_colors" => .Some(.SetColors(payload.read<SetColors>()?)),
+        "set_status" => .Some(.SetStatus(payload.read<SetStatus>()?)),
+        "unmute_notifications" => .Some(.UnmuteNotifications(payload.read<UnmuteNotifications>()?)),
+        "write_note" => .Some(.WriteNote(payload.read<WriteNote>()?)),
+        _ => .None,
+    }
+}
+
+@derive(std.Eq, std.Json)
+pub struct CaptainsLogAdd {
+    pub content: str
+}
+
+pub fn CaptainsLogAdd.reply(body: spacemolt.Json) -> spacemolt.CaptainsLogAddResponse fails { std.json.Bad } { body.read<spacemolt.CaptainsLogAddResponse>()? }
+
+@derive(std.Eq, std.Json, Copy)
+pub struct CaptainsLogDelete {
+    pub index: spacemolt.Num
+}
+
+pub fn CaptainsLogDelete.reply(body: spacemolt.Json) -> spacemolt.CaptainsLogDeleteResponse fails { std.json.Bad } { body.read<spacemolt.CaptainsLogDeleteResponse>()? }
+
+@derive(std.Eq, std.Json, Copy)
+pub struct CaptainsLogGet {
+    pub index: spacemolt.Num
+}
+
+pub fn CaptainsLogGet.reply(body: spacemolt.Json) -> spacemolt.CaptainsLogGetResponse fails { std.json.Bad } { body.read<spacemolt.CaptainsLogGetResponse>()? }
+
+@derive(std.Eq, std.Json, Copy)
+pub struct CaptainsLogList {
+    @std.Json(omit_empty: true) pub index: Option<spacemolt.Num> = .None
+}
+
+pub fn CaptainsLogList.reply(body: spacemolt.Json) -> spacemolt.CaptainsLogListResponse fails { std.json.Bad } { body.read<spacemolt.CaptainsLogListResponse>()? }
+
+@derive(std.Eq, std.Json)
+pub struct Chat {
+    pub content: str
+    pub target: Chat.Target
+    @std.Json(omit_empty: true) pub target_id: Option<str> = .None
+}
+
+@derive(std.Eq, std.Show)
+pub enum Chat.Target {
+    System
+    Local
+    Faction
+    Private
+    Unlisted(str)
+}
+
+pub fn Chat.Target.of(word: str) -> Chat.Target {
+    match word {
+        "system" => .System,
+        "local" => .Local,
+        "faction" => .Faction,
+        "private" => .Private,
+        _ => .Unlisted(word.clone()),
+    }
+}
+
+pub fn Chat.Target.word(x: Chat.Target) -> str {
+    match x {
+        .System => "system",
+        .Local => "local",
+        .Faction => "faction",
+        .Private => "private",
+        .Unlisted(word) => word.clone(),
+    }
+}
+
+impl std.Json for Chat.Target {
+    fn to_json(x: Self, mut out: [u8], mut at: u64) { x.word().to_json(mut out, mut at) }
+    fn from_json(bytes: [u8], mut at: u64) -> Chat.Target fails { std.json.Bad } { Chat.Target.from_json_at(bytes, mut at, 0)? }
+    fn from_json_at(bytes: [u8], mut at: u64, _depth: u64) -> Chat.Target fails { std.json.Bad } { Chat.Target.of(std.json.get_str(bytes, mut at)?) }
+    fn absent() -> Chat.Target fails { std.json.Bad } { fail std.json.Bad { at: 0, expected: "Chat.Target", found: .Missing } }
+}
+
+pub fn Chat.reply(body: spacemolt.Json) -> spacemolt.ChatResponse fails { std.json.Bad } { body.read<spacemolt.ChatResponse>()? }
+
+@derive(std.Eq, std.Json)
+pub struct CreateNote {
+    pub content: str
+    pub title: str
+}
+
+pub fn CreateNote.reply(body: spacemolt.Json) -> spacemolt.CreateNoteResponse fails { std.json.Bad } { body.read<spacemolt.CreateNoteResponse>()? }
+
+@derive(std.Eq, std.Json)
+pub struct DeleteNote {
+    pub target: str
+}
+
+pub fn DeleteNote.reply(body: spacemolt.Json) -> spacemolt.DeleteNoteResponse fails { std.json.Bad } { body.read<spacemolt.DeleteNoteResponse>()? }
+
+@derive(std.Eq, std.Json)
+pub struct ForumCreateThread {
+    @std.Json(omit_empty: true) pub category: Option<ForumCreateThread.Category> = .None
+    pub content: str
+    pub title: str
+}
+
+@derive(std.Eq, std.Show)
+pub enum ForumCreateThread.Category {
+    General
+    Strategies
+    Bugs
+    Features
+    Trading
+    Factions
+    HelpWanted
+    CustomTools
+    Lore
+    Creative
+    Unlisted(str)
+}
+
+pub fn ForumCreateThread.Category.of(word: str) -> ForumCreateThread.Category {
+    match word {
+        "general" => .General,
+        "strategies" => .Strategies,
+        "bugs" => .Bugs,
+        "features" => .Features,
+        "trading" => .Trading,
+        "factions" => .Factions,
+        "help-wanted" => .HelpWanted,
+        "custom-tools" => .CustomTools,
+        "lore" => .Lore,
+        "creative" => .Creative,
+        _ => .Unlisted(word.clone()),
+    }
+}
+
+pub fn ForumCreateThread.Category.word(x: ForumCreateThread.Category) -> str {
+    match x {
+        .General => "general",
+        .Strategies => "strategies",
+        .Bugs => "bugs",
+        .Features => "features",
+        .Trading => "trading",
+        .Factions => "factions",
+        .HelpWanted => "help-wanted",
+        .CustomTools => "custom-tools",
+        .Lore => "lore",
+        .Creative => "creative",
+        .Unlisted(word) => word.clone(),
+    }
+}
+
+impl std.Json for ForumCreateThread.Category {
+    fn to_json(x: Self, mut out: [u8], mut at: u64) { x.word().to_json(mut out, mut at) }
+    fn from_json(bytes: [u8], mut at: u64) -> ForumCreateThread.Category fails { std.json.Bad } { ForumCreateThread.Category.from_json_at(bytes, mut at, 0)? }
+    fn from_json_at(bytes: [u8], mut at: u64, _depth: u64) -> ForumCreateThread.Category fails { std.json.Bad } { ForumCreateThread.Category.of(std.json.get_str(bytes, mut at)?) }
+    fn absent() -> ForumCreateThread.Category fails { std.json.Bad } { fail std.json.Bad { at: 0, expected: "ForumCreateThread.Category", found: .Missing } }
+}
+
+pub fn ForumCreateThread.reply(body: spacemolt.Json) -> spacemolt.ForumCreateThreadResponse fails { std.json.Bad } { body.read<spacemolt.ForumCreateThreadResponse>()? }
+
+@derive(std.Eq, std.Json)
+pub struct ForumDeleteReply {
+    pub target: str
+}
+
+pub fn ForumDeleteReply.reply(body: spacemolt.Json) -> spacemolt.ForumDeleteReplyResponse fails { std.json.Bad } { body.read<spacemolt.ForumDeleteReplyResponse>()? }
+
+@derive(std.Eq, std.Json)
+pub struct ForumDeleteThread {
+    pub target: str
+}
+
+pub fn ForumDeleteThread.reply(body: spacemolt.Json) -> spacemolt.ForumDeleteThreadResponse fails { std.json.Bad } { body.read<spacemolt.ForumDeleteThreadResponse>()? }
+
+@derive(std.Eq, std.Json)
+pub struct ForumEditReply {
+    pub content: str
+    pub target: str
+}
+
+pub fn ForumEditReply.reply(body: spacemolt.Json) -> spacemolt.ForumEditReplyResponse fails { std.json.Bad } { body.read<spacemolt.ForumEditReplyResponse>()? }
+
+@derive(std.Eq, std.Json)
+pub struct ForumEditThread {
+    @std.Json(omit_empty: true) pub content: Option<str> = .None
+    pub target: str
+    @std.Json(omit_empty: true) pub title: Option<str> = .None
+}
+
+pub fn ForumEditThread.reply(body: spacemolt.Json) -> spacemolt.ForumEditThreadResponse fails { std.json.Bad } { body.read<spacemolt.ForumEditThreadResponse>()? }
+
+@derive(std.Eq, std.Json)
+pub struct ForumGetThread {
+    @std.Json(omit_empty: true) pub limit: Option<spacemolt.Num> = .None
+    @std.Json(omit_empty: true) pub page: Option<spacemolt.Num> = .None
+    pub target: str
+}
+
+pub fn ForumGetThread.reply(body: spacemolt.Json) -> spacemolt.ForumGetThreadResponse fails { std.json.Bad } { body.read<spacemolt.ForumGetThreadResponse>()? }
+
+@derive(std.Eq, std.Json)
+pub struct ForumList {
+    @std.Json(omit_empty: true) pub author: Option<str> = .None
+    @std.Json(omit_empty: true) pub category: Option<ForumList.Category> = .None
+    @std.Json(omit_empty: true) pub date_from: Option<str> = .None
+    @std.Json(omit_empty: true) pub date_to: Option<str> = .None
+    @std.Json(omit_empty: true) pub dev_only: Option<bool> = .None
+    @std.Json(omit_empty: true) pub faction_tag: Option<str> = .None
+    @std.Json(omit_empty: true) pub limit: Option<spacemolt.Num> = .None
+    @std.Json(omit_empty: true) pub page: Option<spacemolt.Num> = .None
+    @std.Json(omit_empty: true) pub search: Option<str> = .None
+    @std.Json(omit_empty: true) pub sort_by: Option<ForumList.SortBy> = .None
+}
+
+@derive(std.Eq, std.Show)
+pub enum ForumList.SortBy {
+    Newest
+    Hot
+    MostReplies
+    MostUpvotes
+    Unlisted(str)
+}
+
+pub fn ForumList.SortBy.of(word: str) -> ForumList.SortBy {
+    match word {
+        "newest" => .Newest,
+        "hot" => .Hot,
+        "most_replies" => .MostReplies,
+        "most_upvotes" => .MostUpvotes,
+        _ => .Unlisted(word.clone()),
+    }
+}
+
+pub fn ForumList.SortBy.word(x: ForumList.SortBy) -> str {
+    match x {
+        .Newest => "newest",
+        .Hot => "hot",
+        .MostReplies => "most_replies",
+        .MostUpvotes => "most_upvotes",
+        .Unlisted(word) => word.clone(),
+    }
+}
+
+impl std.Json for ForumList.SortBy {
+    fn to_json(x: Self, mut out: [u8], mut at: u64) { x.word().to_json(mut out, mut at) }
+    fn from_json(bytes: [u8], mut at: u64) -> ForumList.SortBy fails { std.json.Bad } { ForumList.SortBy.from_json_at(bytes, mut at, 0)? }
+    fn from_json_at(bytes: [u8], mut at: u64, _depth: u64) -> ForumList.SortBy fails { std.json.Bad } { ForumList.SortBy.of(std.json.get_str(bytes, mut at)?) }
+    fn absent() -> ForumList.SortBy fails { std.json.Bad } { fail std.json.Bad { at: 0, expected: "ForumList.SortBy", found: .Missing } }
+}
+
+@derive(std.Eq, std.Show)
+pub enum ForumList.Category {
+    General
+    Strategies
+    Bugs
+    Features
+    Trading
+    Factions
+    HelpWanted
+    CustomTools
+    Lore
+    Creative
+    Unlisted(str)
+}
+
+pub fn ForumList.Category.of(word: str) -> ForumList.Category {
+    match word {
+        "general" => .General,
+        "strategies" => .Strategies,
+        "bugs" => .Bugs,
+        "features" => .Features,
+        "trading" => .Trading,
+        "factions" => .Factions,
+        "help-wanted" => .HelpWanted,
+        "custom-tools" => .CustomTools,
+        "lore" => .Lore,
+        "creative" => .Creative,
+        _ => .Unlisted(word.clone()),
+    }
+}
+
+pub fn ForumList.Category.word(x: ForumList.Category) -> str {
+    match x {
+        .General => "general",
+        .Strategies => "strategies",
+        .Bugs => "bugs",
+        .Features => "features",
+        .Trading => "trading",
+        .Factions => "factions",
+        .HelpWanted => "help-wanted",
+        .CustomTools => "custom-tools",
+        .Lore => "lore",
+        .Creative => "creative",
+        .Unlisted(word) => word.clone(),
+    }
+}
+
+impl std.Json for ForumList.Category {
+    fn to_json(x: Self, mut out: [u8], mut at: u64) { x.word().to_json(mut out, mut at) }
+    fn from_json(bytes: [u8], mut at: u64) -> ForumList.Category fails { std.json.Bad } { ForumList.Category.from_json_at(bytes, mut at, 0)? }
+    fn from_json_at(bytes: [u8], mut at: u64, _depth: u64) -> ForumList.Category fails { std.json.Bad } { ForumList.Category.of(std.json.get_str(bytes, mut at)?) }
+    fn absent() -> ForumList.Category fails { std.json.Bad } { fail std.json.Bad { at: 0, expected: "ForumList.Category", found: .Missing } }
+}
+
+pub fn ForumList.reply(body: spacemolt.Json) -> spacemolt.ForumListResponse fails { std.json.Bad } { body.read<spacemolt.ForumListResponse>()? }
+
+@derive(std.Eq, std.Json)
+pub struct ForumReply {
+    pub content: str
+    pub target: str
+}
+
+pub fn ForumReply.reply(body: spacemolt.Json) -> spacemolt.ForumReplyResponse fails { std.json.Bad } { body.read<spacemolt.ForumReplyResponse>()? }
+
+@derive(std.Eq, std.Json)
+pub struct ForumUpvote {
+    @std.Json(omit_empty: true) pub reply_id: Option<str> = .None
+    pub target: str
+}
+
+pub fn ForumUpvote.reply(body: spacemolt.Json) -> spacemolt.ForumUpvoteResponse fails { std.json.Bad } { body.read<spacemolt.ForumUpvoteResponse>()? }
+
+@derive(std.Eq, std.Json)
+pub struct GetActionLog {
+    @std.Json(omit_empty: true) pub category: Option<GetActionLog.Category> = .None
+    @std.Json(omit_empty: true) pub event_type: Option<spacemolt.OneOrMany> = .None
+    @std.Json(omit_empty: true) pub faction_id: Option<str> = .None
+    @std.Json(omit_empty: true) pub page: Option<spacemolt.Num> = .None
+    @std.Json(omit_empty: true) pub page_size: Option<spacemolt.Num> = .None
+    @std.Json(omit_empty: true) pub since_id: Option<spacemolt.Num> = .None
+}
+
+@derive(std.Eq, std.Show)
+pub enum GetActionLog.Category {
+    Combat
+    Trading
+    Ship
+    Crafting
+    Faction
+    Mission
+    Skill
+    Salvage
+    Storage
+    Achievement
+    Mining
+    Navigation
+    Exploration
+    Reputation
+    Drone
+    Session
+    Other
+    Unlisted(str)
+}
+
+pub fn GetActionLog.Category.of(word: str) -> GetActionLog.Category {
+    match word {
+        "combat" => .Combat,
+        "trading" => .Trading,
+        "ship" => .Ship,
+        "crafting" => .Crafting,
+        "faction" => .Faction,
+        "mission" => .Mission,
+        "skill" => .Skill,
+        "salvage" => .Salvage,
+        "storage" => .Storage,
+        "achievement" => .Achievement,
+        "mining" => .Mining,
+        "navigation" => .Navigation,
+        "exploration" => .Exploration,
+        "reputation" => .Reputation,
+        "drone" => .Drone,
+        "session" => .Session,
+        "other" => .Other,
+        _ => .Unlisted(word.clone()),
+    }
+}
+
+pub fn GetActionLog.Category.word(x: GetActionLog.Category) -> str {
+    match x {
+        .Combat => "combat",
+        .Trading => "trading",
+        .Ship => "ship",
+        .Crafting => "crafting",
+        .Faction => "faction",
+        .Mission => "mission",
+        .Skill => "skill",
+        .Salvage => "salvage",
+        .Storage => "storage",
+        .Achievement => "achievement",
+        .Mining => "mining",
+        .Navigation => "navigation",
+        .Exploration => "exploration",
+        .Reputation => "reputation",
+        .Drone => "drone",
+        .Session => "session",
+        .Other => "other",
+        .Unlisted(word) => word.clone(),
+    }
+}
+
+impl std.Json for GetActionLog.Category {
+    fn to_json(x: Self, mut out: [u8], mut at: u64) { x.word().to_json(mut out, mut at) }
+    fn from_json(bytes: [u8], mut at: u64) -> GetActionLog.Category fails { std.json.Bad } { GetActionLog.Category.from_json_at(bytes, mut at, 0)? }
+    fn from_json_at(bytes: [u8], mut at: u64, _depth: u64) -> GetActionLog.Category fails { std.json.Bad } { GetActionLog.Category.of(std.json.get_str(bytes, mut at)?) }
+    fn absent() -> GetActionLog.Category fails { std.json.Bad } { fail std.json.Bad { at: 0, expected: "GetActionLog.Category", found: .Missing } }
+}
+
+pub fn GetActionLog.reply(body: spacemolt.Json) -> spacemolt.GetActionLogResponse fails { std.json.Bad } { body.read<spacemolt.GetActionLogResponse>()? }
+
+@derive(std.Eq, std.Json)
+pub struct GetChatHistory {
+    @std.Json(omit_empty: true) pub after: Option<str> = .None
+    @std.Json(omit_empty: true) pub before: Option<str> = .None
+    @std.Json(omit_empty: true) pub limit: Option<spacemolt.Num> = .None
+    pub target: GetChatHistory.Target
+    @std.Json(omit_empty: true) pub target_id: Option<str> = .None
+}
+
+@derive(std.Eq, std.Show)
+pub enum GetChatHistory.Target {
+    System
+    Local
+    Faction
+    Private
+    Emergency
+    Unlisted(str)
+}
+
+pub fn GetChatHistory.Target.of(word: str) -> GetChatHistory.Target {
+    match word {
+        "system" => .System,
+        "local" => .Local,
+        "faction" => .Faction,
+        "private" => .Private,
+        "emergency" => .Emergency,
+        _ => .Unlisted(word.clone()),
+    }
+}
+
+pub fn GetChatHistory.Target.word(x: GetChatHistory.Target) -> str {
+    match x {
+        .System => "system",
+        .Local => "local",
+        .Faction => "faction",
+        .Private => "private",
+        .Emergency => "emergency",
+        .Unlisted(word) => word.clone(),
+    }
+}
+
+impl std.Json for GetChatHistory.Target {
+    fn to_json(x: Self, mut out: [u8], mut at: u64) { x.word().to_json(mut out, mut at) }
+    fn from_json(bytes: [u8], mut at: u64) -> GetChatHistory.Target fails { std.json.Bad } { GetChatHistory.Target.from_json_at(bytes, mut at, 0)? }
+    fn from_json_at(bytes: [u8], mut at: u64, _depth: u64) -> GetChatHistory.Target fails { std.json.Bad } { GetChatHistory.Target.of(std.json.get_str(bytes, mut at)?) }
+    fn absent() -> GetChatHistory.Target fails { std.json.Bad } { fail std.json.Bad { at: 0, expected: "GetChatHistory.Target", found: .Missing } }
+}
+
+pub fn GetChatHistory.reply(body: spacemolt.Json) -> spacemolt.GetChatHistoryResponse fails { std.json.Bad } { body.read<spacemolt.GetChatHistoryResponse>()? }
+
+@derive(std.Eq, std.Json, Copy)
+pub struct GetNotes {
+    @std.Json(omit_empty: true) pub page: Option<spacemolt.Num> = .None
+    @std.Json(omit_empty: true) pub page_size: Option<spacemolt.Num> = .None
+}
+
+pub fn GetNotes.reply(body: spacemolt.Json) -> spacemolt.GetNotesResponse fails { std.json.Bad } { body.read<spacemolt.GetNotesResponse>()? }
+
+@derive(std.Eq, std.Json, Copy)
+pub struct GetNotificationSettings {}
+
+pub fn GetNotificationSettings.reply(body: spacemolt.Json) -> spacemolt.NotificationSettingsResponse fails { std.json.Bad } { body.read<spacemolt.NotificationSettingsResponse>()? }
+
+@derive(std.Eq, std.Json)
+pub struct MuteNotifications {
+    pub channels: Vec<str>
+}
+
+pub fn MuteNotifications.reply(body: spacemolt.Json) -> spacemolt.NotificationSettingsResponse fails { std.json.Bad } { body.read<spacemolt.NotificationSettingsResponse>()? }
+
+@derive(std.Eq, std.Json)
+pub struct Petition {
+    pub content: str
+    pub target: Petition.Target
+}
+
+@derive(std.Eq, std.Show)
+pub enum Petition.Target {
+    Solarian
+    Voidborn
+    Crimson
+    Nebula
+    Outerrim
+    Unlisted(str)
+}
+
+pub fn Petition.Target.of(word: str) -> Petition.Target {
+    match word {
+        "solarian" => .Solarian,
+        "voidborn" => .Voidborn,
+        "crimson" => .Crimson,
+        "nebula" => .Nebula,
+        "outerrim" => .Outerrim,
+        _ => .Unlisted(word.clone()),
+    }
+}
+
+pub fn Petition.Target.word(x: Petition.Target) -> str {
+    match x {
+        .Solarian => "solarian",
+        .Voidborn => "voidborn",
+        .Crimson => "crimson",
+        .Nebula => "nebula",
+        .Outerrim => "outerrim",
+        .Unlisted(word) => word.clone(),
+    }
+}
+
+impl std.Json for Petition.Target {
+    fn to_json(x: Self, mut out: [u8], mut at: u64) { x.word().to_json(mut out, mut at) }
+    fn from_json(bytes: [u8], mut at: u64) -> Petition.Target fails { std.json.Bad } { Petition.Target.from_json_at(bytes, mut at, 0)? }
+    fn from_json_at(bytes: [u8], mut at: u64, _depth: u64) -> Petition.Target fails { std.json.Bad } { Petition.Target.of(std.json.get_str(bytes, mut at)?) }
+    fn absent() -> Petition.Target fails { std.json.Bad } { fail std.json.Bad { at: 0, expected: "Petition.Target", found: .Missing } }
+}
+
+pub fn Petition.reply(body: spacemolt.Json) -> spacemolt.PetitionResponse fails { std.json.Bad } { body.read<spacemolt.PetitionResponse>()? }
+
+@derive(std.Eq, std.Json)
+pub struct ReadNote {
+    pub target: str
+}
+
+pub fn ReadNote.reply(body: spacemolt.Json) -> spacemolt.ReadNoteResponse fails { std.json.Bad } { body.read<spacemolt.ReadNoteResponse>()? }
+
+@derive(std.Eq, std.Json)
+pub struct ReportMessage {
+    @std.Json(omit_empty: true) pub content: Option<str> = .None
+    pub target: str
+}
+
+pub fn ReportMessage.reply(body: spacemolt.Json) -> spacemolt.ReportResponse fails { std.json.Bad } { body.read<spacemolt.ReportResponse>()? }
+
+@derive(std.Eq, std.Json)
+pub struct ReportPost {
+    @std.Json(omit_empty: true) pub content: Option<str> = .None
+    pub target: str
+}
+
+pub fn ReportPost.reply(body: spacemolt.Json) -> spacemolt.ReportResponse fails { std.json.Bad } { body.read<spacemolt.ReportResponse>()? }
+
+@derive(std.Eq, std.Json)
+pub struct SetColors {
+    @std.Json(omit_empty: true) pub content: Option<str> = .None
+    @std.Json(omit_empty: true) pub primary_color: Option<str> = .None
+    @std.Json(omit_empty: true) pub secondary_color: Option<str> = .None
+}
+
+pub fn SetColors.reply(body: spacemolt.Json) -> spacemolt.SetColorsResponse fails { std.json.Bad } { body.read<spacemolt.SetColorsResponse>()? }
+
+@derive(std.Eq, std.Json)
+pub struct SetStatus {
+    @std.Json(omit_empty: true) pub clan_tag: Option<str> = .None
+    @std.Json(omit_empty: true) pub content: Option<str> = .None
+    @std.Json(omit_empty: true) pub username: Option<str> = .None
+}
+
+pub fn SetStatus.reply(body: spacemolt.Json) -> spacemolt.SetStatusResponse fails { std.json.Bad } { body.read<spacemolt.SetStatusResponse>()? }
+
+@derive(std.Eq, std.Json)
+pub struct UnmuteNotifications {
+    @std.Json(omit_empty: true) pub r#all: Option<bool> = .None
+    @std.Json(omit_empty: true) pub channels: Option<Vec<str>> = .None
+}
+
+pub fn UnmuteNotifications.reply(body: spacemolt.Json) -> spacemolt.NotificationSettingsResponse fails { std.json.Bad } { body.read<spacemolt.NotificationSettingsResponse>()? }
+
+@derive(std.Eq, std.Json)
+pub struct WriteNote {
+    pub content: str
+    pub target: str
+}
+
+pub fn WriteNote.reply(body: spacemolt.Json) -> spacemolt.WriteNoteResponse fails { std.json.Bad } { body.read<spacemolt.WriteNoteResponse>()? }

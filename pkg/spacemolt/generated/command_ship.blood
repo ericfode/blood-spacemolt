@@ -1,0 +1,378 @@
+namespace spacemolt.ship
+
+@derive(std.Eq)
+pub enum Command {
+    BrowseShips(BrowseShips)
+    BuyListedShip(BuyListedShip)
+    CancelCommission(CancelCommission)
+    CancelShipBuyOrder(CancelShipBuyOrder)
+    CancelShipListing(CancelShipListing)
+    CommissionQuote(CommissionQuote)
+    CommissionShip(CommissionShip)
+    CommissionStatus(CommissionStatus)
+    FactionPersonnel(FactionPersonnel)
+    FitPreview(FitPreview)
+    Generator(Generator)
+    ListShipForSale(ListShipForSale)
+    ListShips(ListShips)
+    PlaceShipBuyOrder(PlaceShipBuyOrder)
+    RecruitPersonnel(RecruitPersonnel)
+    RefitShip(RefitShip)
+    RenameShip(RenameShip)
+    ScrapShip(ScrapShip)
+    SellShipToOrder(SellShipToOrder)
+    SupplyCommission(SupplyCommission)
+    SwitchShip(SwitchShip)
+    TransferPersonnel(TransferPersonnel)
+    TreatPersonnel(TreatPersonnel)
+    ViewShipBuyOrders(ViewShipBuyOrders)
+}
+
+pub fn Command.action(c: Command) -> str {
+    match c {
+        .BrowseShips(_) => "browse_ships",
+        .BuyListedShip(_) => "buy_listed_ship",
+        .CancelCommission(_) => "cancel_commission",
+        .CancelShipBuyOrder(_) => "cancel_ship_buy_order",
+        .CancelShipListing(_) => "cancel_ship_listing",
+        .CommissionQuote(_) => "commission_quote",
+        .CommissionShip(_) => "commission_ship",
+        .CommissionStatus(_) => "commission_status",
+        .FactionPersonnel(_) => "faction_personnel",
+        .FitPreview(_) => "fit_preview",
+        .Generator(_) => "generator",
+        .ListShipForSale(_) => "list_ship_for_sale",
+        .ListShips(_) => "list_ships",
+        .PlaceShipBuyOrder(_) => "place_ship_buy_order",
+        .RecruitPersonnel(_) => "recruit_personnel",
+        .RefitShip(_) => "refit_ship",
+        .RenameShip(_) => "rename_ship",
+        .ScrapShip(_) => "scrap_ship",
+        .SellShipToOrder(_) => "sell_ship_to_order",
+        .SupplyCommission(_) => "supply_commission",
+        .SwitchShip(_) => "switch_ship",
+        .TransferPersonnel(_) => "transfer_personnel",
+        .TreatPersonnel(_) => "treat_personnel",
+        .ViewShipBuyOrders(_) => "view_ship_buy_orders",
+    }
+}
+
+pub fn Command.payload(c: Command) -> spacemolt.Json {
+    match c {
+        .BrowseShips(x) => spacemolt.Json.of(x),
+        .BuyListedShip(x) => spacemolt.Json.of(x),
+        .CancelCommission(x) => spacemolt.Json.of(x),
+        .CancelShipBuyOrder(x) => spacemolt.Json.of(x),
+        .CancelShipListing(x) => spacemolt.Json.of(x),
+        .CommissionQuote(x) => spacemolt.Json.of(x),
+        .CommissionShip(x) => spacemolt.Json.of(x),
+        .CommissionStatus(x) => spacemolt.Json.of(x),
+        .FactionPersonnel(x) => spacemolt.Json.of(x),
+        .FitPreview(x) => spacemolt.Json.of(x),
+        .Generator(x) => spacemolt.Json.of(x),
+        .ListShipForSale(x) => spacemolt.Json.of(x),
+        .ListShips(x) => spacemolt.Json.of(x),
+        .PlaceShipBuyOrder(x) => spacemolt.Json.of(x),
+        .RecruitPersonnel(x) => spacemolt.Json.of(x),
+        .RefitShip(x) => spacemolt.Json.of(x),
+        .RenameShip(x) => spacemolt.Json.of(x),
+        .ScrapShip(x) => spacemolt.Json.of(x),
+        .SellShipToOrder(x) => spacemolt.Json.of(x),
+        .SupplyCommission(x) => spacemolt.Json.of(x),
+        .SwitchShip(x) => spacemolt.Json.of(x),
+        .TransferPersonnel(x) => spacemolt.Json.of(x),
+        .TreatPersonnel(x) => spacemolt.Json.of(x),
+        .ViewShipBuyOrders(x) => spacemolt.Json.of(x),
+    }
+}
+
+pub fn Command.read(action: str, payload: spacemolt.Json) -> Option<Command> fails { std.json.Bad } {
+    match action {
+        "browse_ships" => .Some(.BrowseShips(payload.read<BrowseShips>()?)),
+        "buy_listed_ship" => .Some(.BuyListedShip(payload.read<BuyListedShip>()?)),
+        "cancel_commission" => .Some(.CancelCommission(payload.read<CancelCommission>()?)),
+        "cancel_ship_buy_order" => .Some(.CancelShipBuyOrder(payload.read<CancelShipBuyOrder>()?)),
+        "cancel_ship_listing" => .Some(.CancelShipListing(payload.read<CancelShipListing>()?)),
+        "commission_quote" => .Some(.CommissionQuote(payload.read<CommissionQuote>()?)),
+        "commission_ship" => .Some(.CommissionShip(payload.read<CommissionShip>()?)),
+        "commission_status" => .Some(.CommissionStatus(payload.read<CommissionStatus>()?)),
+        "faction_personnel" => .Some(.FactionPersonnel(payload.read<FactionPersonnel>()?)),
+        "fit_preview" => .Some(.FitPreview(payload.read<FitPreview>()?)),
+        "generator" => .Some(.Generator(payload.read<Generator>()?)),
+        "list_ship_for_sale" => .Some(.ListShipForSale(payload.read<ListShipForSale>()?)),
+        "list_ships" => .Some(.ListShips(payload.read<ListShips>()?)),
+        "place_ship_buy_order" => .Some(.PlaceShipBuyOrder(payload.read<PlaceShipBuyOrder>()?)),
+        "recruit_personnel" => .Some(.RecruitPersonnel(payload.read<RecruitPersonnel>()?)),
+        "refit_ship" => .Some(.RefitShip(payload.read<RefitShip>()?)),
+        "rename_ship" => .Some(.RenameShip(payload.read<RenameShip>()?)),
+        "scrap_ship" => .Some(.ScrapShip(payload.read<ScrapShip>()?)),
+        "sell_ship_to_order" => .Some(.SellShipToOrder(payload.read<SellShipToOrder>()?)),
+        "supply_commission" => .Some(.SupplyCommission(payload.read<SupplyCommission>()?)),
+        "switch_ship" => .Some(.SwitchShip(payload.read<SwitchShip>()?)),
+        "transfer_personnel" => .Some(.TransferPersonnel(payload.read<TransferPersonnel>()?)),
+        "treat_personnel" => .Some(.TreatPersonnel(payload.read<TreatPersonnel>()?)),
+        "view_ship_buy_orders" => .Some(.ViewShipBuyOrders(payload.read<ViewShipBuyOrders>()?)),
+        _ => .None,
+    }
+}
+
+@derive(std.Eq, std.Json)
+pub struct BrowseShips {
+    @std.Json(omit_empty: true) pub all_stations: Option<bool> = .None
+    @std.Json(omit_empty: true) pub base_id: Option<str> = .None
+    @std.Json(omit_empty: true) pub can_fly: Option<bool> = .None
+    @std.Json(omit_empty: true) pub class_id: Option<str> = .None
+    @std.Json(omit_empty: true) pub max_price: Option<spacemolt.Num> = .None
+    @std.Json(omit_empty: true) pub page: Option<spacemolt.Num> = .None
+    @std.Json(omit_empty: true) pub page_size: Option<spacemolt.Num> = .None
+}
+
+pub fn BrowseShips.reply(body: spacemolt.Json) -> spacemolt.BrowseShipsResponse fails { std.json.Bad } { body.read<spacemolt.BrowseShipsResponse>()? }
+
+@derive(std.Eq, std.Json)
+pub struct BuyListedShip {
+    pub id: str
+}
+
+pub fn BuyListedShip.reply(body: spacemolt.Json) -> spacemolt.BuyListedShipResponse fails { std.json.Bad } { body.read<spacemolt.BuyListedShipResponse>()? }
+
+@derive(std.Eq, std.Json)
+pub struct CancelCommission {
+    pub id: str
+}
+
+pub fn CancelCommission.reply(body: spacemolt.Json) -> spacemolt.CancelCommissionResponse fails { std.json.Bad } { body.read<spacemolt.CancelCommissionResponse>()? }
+
+@derive(std.Eq, std.Json)
+pub struct CancelShipBuyOrder {
+    pub id: str
+}
+
+pub fn CancelShipBuyOrder.reply(body: spacemolt.Json) -> spacemolt.CancelShipBuyOrderResponse fails { std.json.Bad } { body.read<spacemolt.CancelShipBuyOrderResponse>()? }
+
+@derive(std.Eq, std.Json)
+pub struct CancelShipListing {
+    pub id: str
+}
+
+pub fn CancelShipListing.reply(body: spacemolt.Json) -> spacemolt.CancelShipListingResponse fails { std.json.Bad } { body.read<spacemolt.CancelShipListingResponse>()? }
+
+@derive(std.Eq, std.Json)
+pub struct CommissionQuote {
+    @std.Json(omit_empty: true) pub bare_hull: Option<bool> = .None
+    pub id: str
+    @std.Json(omit_empty: true) pub source_missing_materials: Option<bool> = .None
+}
+
+pub fn CommissionQuote.reply(body: spacemolt.Json) -> spacemolt.CommissionQuoteResponse fails { std.json.Bad } { body.read<spacemolt.CommissionQuoteResponse>()? }
+
+@derive(std.Eq, std.Json)
+pub struct CommissionShip {
+    @std.Json(omit_empty: true) pub bare_hull: Option<bool> = .None
+    @std.Json(omit_empty: true) pub fund_from_faction: Option<bool> = .None
+    pub id: str
+    @std.Json(omit_empty: true) pub provide_materials: Option<bool> = .None
+    @std.Json(omit_empty: true) pub source_missing_materials: Option<bool> = .None
+}
+
+pub fn CommissionShip.reply(body: spacemolt.Json) -> spacemolt.CommissionShipResponse fails { std.json.Bad } { body.read<spacemolt.CommissionShipResponse>()? }
+
+@derive(std.Eq, std.Json)
+pub struct CommissionStatus {
+    @std.Json(omit_empty: true) pub base_id: Option<str> = .None
+}
+
+pub fn CommissionStatus.reply(body: spacemolt.Json) -> spacemolt.CommissionStatusResponse fails { std.json.Bad } { body.read<spacemolt.CommissionStatusResponse>()? }
+
+@derive(std.Eq, std.Json)
+pub struct FactionPersonnel {
+    @std.Json(omit_empty: true) pub fit_crew: Option<spacemolt.Num> = .None
+    @std.Json(omit_empty: true) pub fit_marines: Option<spacemolt.Num> = .None
+    @std.Json(omit_empty: true) pub injured_crew: Option<spacemolt.Num> = .None
+    @std.Json(omit_empty: true) pub injured_marines: Option<spacemolt.Num> = .None
+    @std.Json(omit_empty: true) pub personnel_action: Option<FactionPersonnel.PersonnelAction> = .None
+}
+
+@derive(std.Eq, std.Show)
+pub enum FactionPersonnel.PersonnelAction {
+    Status
+    Recruit
+    Deposit
+    Withdraw
+    Unlisted(str)
+}
+
+pub fn FactionPersonnel.PersonnelAction.of(word: str) -> FactionPersonnel.PersonnelAction {
+    match word {
+        "status" => .Status,
+        "recruit" => .Recruit,
+        "deposit" => .Deposit,
+        "withdraw" => .Withdraw,
+        _ => .Unlisted(word.clone()),
+    }
+}
+
+pub fn FactionPersonnel.PersonnelAction.word(x: FactionPersonnel.PersonnelAction) -> str {
+    match x {
+        .Status => "status",
+        .Recruit => "recruit",
+        .Deposit => "deposit",
+        .Withdraw => "withdraw",
+        .Unlisted(word) => word.clone(),
+    }
+}
+
+impl std.Json for FactionPersonnel.PersonnelAction {
+    fn to_json(x: Self, mut out: [u8], mut at: u64) { x.word().to_json(mut out, mut at) }
+    fn from_json(bytes: [u8], mut at: u64) -> FactionPersonnel.PersonnelAction fails { std.json.Bad } { FactionPersonnel.PersonnelAction.from_json_at(bytes, mut at, 0)? }
+    fn from_json_at(bytes: [u8], mut at: u64, _depth: u64) -> FactionPersonnel.PersonnelAction fails { std.json.Bad } { FactionPersonnel.PersonnelAction.of(std.json.get_str(bytes, mut at)?) }
+    fn absent() -> FactionPersonnel.PersonnelAction fails { std.json.Bad } { fail std.json.Bad { at: 0, expected: "FactionPersonnel.PersonnelAction", found: .Missing } }
+}
+
+pub fn FactionPersonnel.reply(body: spacemolt.Json) -> spacemolt.FactionPersonnelResponse fails { std.json.Bad } { body.read<spacemolt.FactionPersonnelResponse>()? }
+
+@derive(std.Eq, std.Json)
+pub struct FitPreview {
+    pub modules: Vec<str>
+}
+
+pub fn FitPreview.reply(body: spacemolt.Json) -> spacemolt.FitPreviewResponse fails { std.json.Bad } { body.read<spacemolt.FitPreviewResponse>()? }
+
+@derive(std.Eq, std.Json, Copy)
+pub struct Generator {
+    @std.Json(omit_empty: true) pub disconnect: Option<bool> = .None
+}
+
+pub fn Generator.reply(body: spacemolt.Json) -> spacemolt.GeneratorResponse fails { std.json.Bad } { body.read<spacemolt.GeneratorResponse>()? }
+
+@derive(std.Eq, std.Json)
+pub struct ListShipForSale {
+    pub id: str
+    pub price: spacemolt.Num
+}
+
+pub fn ListShipForSale.reply(body: spacemolt.Json) -> spacemolt.ListShipForSaleResponse fails { std.json.Bad } { body.read<spacemolt.ListShipForSaleResponse>()? }
+
+@derive(std.Eq, std.Json, Copy)
+pub struct ListShips {}
+
+pub fn ListShips.reply(body: spacemolt.Json) -> spacemolt.ListShipsResponse fails { std.json.Bad } { body.read<spacemolt.ListShipsResponse>()? }
+
+@derive(std.Eq, std.Json)
+pub struct PlaceShipBuyOrder {
+    pub id: str
+    pub price: spacemolt.Num
+}
+
+pub fn PlaceShipBuyOrder.reply(body: spacemolt.Json) -> spacemolt.PlaceShipBuyOrderResponse fails { std.json.Bad } { body.read<spacemolt.PlaceShipBuyOrderResponse>()? }
+
+@derive(std.Eq, std.Json, Copy)
+pub struct RecruitPersonnel {
+    @std.Json(omit_empty: true) pub crew: Option<spacemolt.Num> = .None
+    @std.Json(omit_empty: true) pub marines: Option<spacemolt.Num> = .None
+}
+
+pub fn RecruitPersonnel.reply(body: spacemolt.Json) -> spacemolt.RecruitPersonnelResponse fails { std.json.Bad } { body.read<spacemolt.RecruitPersonnelResponse>()? }
+
+@derive(std.Eq, std.Json, Copy)
+pub struct RefitShip {}
+
+pub fn RefitShip.reply(body: spacemolt.Json) -> spacemolt.RefitShipResponse fails { std.json.Bad } { body.read<spacemolt.RefitShipResponse>()? }
+
+@derive(std.Eq, std.Json)
+pub struct RenameShip {
+    pub name: str
+}
+
+pub fn RenameShip.reply(body: spacemolt.Json) -> spacemolt.NameShipResponse fails { std.json.Bad } { body.read<spacemolt.NameShipResponse>()? }
+
+@derive(std.Eq, std.Json)
+pub struct ScrapShip {
+    pub id: str
+}
+
+pub fn ScrapShip.reply(body: spacemolt.Json) -> spacemolt.ScrapShipResponse fails { std.json.Bad } { body.read<spacemolt.ScrapShipResponse>()? }
+
+@derive(std.Eq, std.Json)
+pub struct SellShipToOrder {
+    pub id: str
+    pub ship_id: str
+}
+
+pub fn SellShipToOrder.reply(body: spacemolt.Json) -> spacemolt.SellShipToOrderResponse fails { std.json.Bad } { body.read<spacemolt.SellShipToOrderResponse>()? }
+
+@derive(std.Eq, std.Json)
+pub struct SupplyCommission {
+    pub id: str
+    pub item_id: str
+    pub quantity: spacemolt.Num
+}
+
+pub fn SupplyCommission.reply(body: spacemolt.Json) -> spacemolt.SupplyCommissionResponse fails { std.json.Bad } { body.read<spacemolt.SupplyCommissionResponse>()? }
+
+@derive(std.Eq, std.Json)
+pub struct SwitchShip {
+    pub id: str
+}
+
+pub fn SwitchShip.reply(body: spacemolt.Json) -> spacemolt.SwitchShipResponse fails { std.json.Bad } { body.read<spacemolt.SwitchShipResponse>()? }
+
+@derive(std.Eq, std.Json)
+pub struct TransferPersonnel {
+    @std.Json(omit_empty: true) pub fit_crew: Option<spacemolt.Num> = .None
+    @std.Json(omit_empty: true) pub fit_marines: Option<spacemolt.Num> = .None
+    pub id: str
+    @std.Json(omit_empty: true) pub injured_crew: Option<spacemolt.Num> = .None
+    @std.Json(omit_empty: true) pub injured_marines: Option<spacemolt.Num> = .None
+}
+
+pub fn TransferPersonnel.reply(body: spacemolt.Json) -> spacemolt.TransferPersonnelResponse fails { std.json.Bad } { body.read<spacemolt.TransferPersonnelResponse>()? }
+
+@derive(std.Eq, std.Json)
+pub struct TreatPersonnel {
+    @std.Json(omit_empty: true) pub crew: Option<spacemolt.Num> = .None
+    @std.Json(omit_empty: true) pub id: Option<str> = .None
+    @std.Json(omit_empty: true) pub marines: Option<spacemolt.Num> = .None
+    @std.Json(omit_empty: true) pub provider: Option<TreatPersonnel.Provider> = .None
+    @std.Json(omit_empty: true) pub reserve: Option<bool> = .None
+}
+
+@derive(std.Eq, std.Show)
+pub enum TreatPersonnel.Provider {
+    Station
+    Field
+    Faction
+    Unlisted(str)
+}
+
+pub fn TreatPersonnel.Provider.of(word: str) -> TreatPersonnel.Provider {
+    match word {
+        "station" => .Station,
+        "field" => .Field,
+        "faction" => .Faction,
+        _ => .Unlisted(word.clone()),
+    }
+}
+
+pub fn TreatPersonnel.Provider.word(x: TreatPersonnel.Provider) -> str {
+    match x {
+        .Station => "station",
+        .Field => "field",
+        .Faction => "faction",
+        .Unlisted(word) => word.clone(),
+    }
+}
+
+impl std.Json for TreatPersonnel.Provider {
+    fn to_json(x: Self, mut out: [u8], mut at: u64) { x.word().to_json(mut out, mut at) }
+    fn from_json(bytes: [u8], mut at: u64) -> TreatPersonnel.Provider fails { std.json.Bad } { TreatPersonnel.Provider.from_json_at(bytes, mut at, 0)? }
+    fn from_json_at(bytes: [u8], mut at: u64, _depth: u64) -> TreatPersonnel.Provider fails { std.json.Bad } { TreatPersonnel.Provider.of(std.json.get_str(bytes, mut at)?) }
+    fn absent() -> TreatPersonnel.Provider fails { std.json.Bad } { fail std.json.Bad { at: 0, expected: "TreatPersonnel.Provider", found: .Missing } }
+}
+
+pub fn TreatPersonnel.reply(body: spacemolt.Json) -> spacemolt.TreatPersonnelResponse fails { std.json.Bad } { body.read<spacemolt.TreatPersonnelResponse>()? }
+
+@derive(std.Eq, std.Json, Copy)
+pub struct ViewShipBuyOrders {}
+
+pub fn ViewShipBuyOrders.reply(body: spacemolt.Json) -> spacemolt.ViewShipBuyOrdersResponse fails { std.json.Bad } { body.read<spacemolt.ViewShipBuyOrdersResponse>()? }

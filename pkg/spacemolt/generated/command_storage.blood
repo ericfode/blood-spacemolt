@@ -1,0 +1,114 @@
+namespace spacemolt.storage
+
+@derive(std.Eq)
+pub enum Command {
+    Deposit(Deposit)
+    Jettison(Jettison)
+    Loot(Loot)
+    View(View)
+    Withdraw(Withdraw)
+}
+
+pub fn Command.action(c: Command) -> str {
+    match c {
+        .Deposit(_) => "deposit",
+        .Jettison(_) => "jettison",
+        .Loot(_) => "loot",
+        .View(_) => "view",
+        .Withdraw(_) => "withdraw",
+    }
+}
+
+pub fn Command.payload(c: Command) -> spacemolt.Json {
+    match c {
+        .Deposit(x) => spacemolt.Json.of(x),
+        .Jettison(x) => spacemolt.Json.of(x),
+        .Loot(x) => spacemolt.Json.of(x),
+        .View(x) => spacemolt.Json.of(x),
+        .Withdraw(x) => spacemolt.Json.of(x),
+    }
+}
+
+pub fn Command.read(action: str, payload: spacemolt.Json) -> Option<Command> fails { std.json.Bad } {
+    match action {
+        "deposit" => .Some(.Deposit(payload.read<Deposit>()?)),
+        "jettison" => .Some(.Jettison(payload.read<Jettison>()?)),
+        "loot" => .Some(.Loot(payload.read<Loot>()?)),
+        "view" => .Some(.View(payload.read<View>()?)),
+        "withdraw" => .Some(.Withdraw(payload.read<Withdraw>()?)),
+        _ => .None,
+    }
+}
+
+@derive(std.Eq, std.Json)
+pub struct Deposit {
+    @std.Json(omit_empty: true) pub bucket: Option<str> = .None
+    @std.Json(omit_empty: true) pub credits: Option<spacemolt.Num> = .None
+    @std.Json(omit_empty: true) pub dest_bucket: Option<str> = .None
+    @std.Json(omit_empty: true) pub item_id: Option<str> = .None
+    @std.Json(omit_empty: true) pub items: Option<Vec<Deposit.Items>> = .None
+    @std.Json(omit_empty: true) pub message: Option<str> = .None
+    @std.Json(omit_empty: true) pub quantity: Option<spacemolt.Num> = .None
+    @std.Json(omit_empty: true) pub source: Option<str> = .None
+    @std.Json(omit_empty: true) pub target: Option<str> = .None
+}
+
+@derive(std.Eq, std.Json)
+pub struct Deposit.Items {
+    pub item_id: str
+    pub quantity: spacemolt.Num
+}
+
+pub fn Deposit.reply(body: spacemolt.Json) -> spacemolt.StorageDepositReply fails { std.json.Bad } { body.read<spacemolt.StorageDepositReply>()? }
+
+@derive(std.Eq, std.Json)
+pub struct Jettison {
+    @std.Json(omit_empty: true) pub item_id: Option<str> = .None
+    @std.Json(omit_empty: true) pub items: Option<Vec<Jettison.Items>> = .None
+    @std.Json(omit_empty: true) pub quantity: Option<spacemolt.Num> = .None
+}
+
+@derive(std.Eq, std.Json)
+pub struct Jettison.Items {
+    pub item_id: str
+    pub quantity: spacemolt.Num
+}
+
+pub fn Jettison.reply(body: spacemolt.Json) -> spacemolt.JettisonCommandResponse fails { std.json.Bad } { body.read<spacemolt.JettisonCommandResponse>()? }
+
+@derive(std.Eq, std.Json)
+pub struct Loot {
+    @std.Json(omit_empty: true) pub item_id: Option<str> = .None
+    @std.Json(omit_empty: true) pub module_id: Option<str> = .None
+    @std.Json(omit_empty: true) pub quantity: Option<spacemolt.Num> = .None
+    @std.Json(omit_empty: true) pub wreck_id: Option<str> = .None
+}
+
+pub fn Loot.reply(body: spacemolt.Json) -> spacemolt.LootWreckCommandResponse fails { std.json.Bad } { body.read<spacemolt.LootWreckCommandResponse>()? }
+
+@derive(std.Eq, std.Json)
+pub struct View {
+    @std.Json(omit_empty: true) pub station_id: Option<str> = .None
+    @std.Json(omit_empty: true) pub target: Option<str> = .None
+}
+
+pub fn View.reply(body: spacemolt.Json) -> spacemolt.StorageViewReply fails { std.json.Bad } { body.read<spacemolt.StorageViewReply>()? }
+
+@derive(std.Eq, std.Json)
+pub struct Withdraw {
+    @std.Json(omit_empty: true) pub bucket: Option<str> = .None
+    @std.Json(omit_empty: true) pub dest_bucket: Option<str> = .None
+    @std.Json(omit_empty: true) pub item_id: Option<str> = .None
+    @std.Json(omit_empty: true) pub items: Option<Vec<Withdraw.Items>> = .None
+    @std.Json(omit_empty: true) pub quantity: Option<spacemolt.Num> = .None
+    @std.Json(omit_empty: true) pub source: Option<str> = .None
+    @std.Json(omit_empty: true) pub target: Option<str> = .None
+}
+
+@derive(std.Eq, std.Json)
+pub struct Withdraw.Items {
+    pub item_id: str
+    pub quantity: spacemolt.Num
+}
+
+pub fn Withdraw.reply(body: spacemolt.Json) -> spacemolt.StorageWithdrawReply fails { std.json.Bad } { body.read<spacemolt.StorageWithdrawReply>()? }

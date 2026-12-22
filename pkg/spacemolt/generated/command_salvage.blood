@@ -1,0 +1,250 @@
+namespace spacemolt.salvage
+
+@derive(std.Eq)
+pub enum Command {
+    ClaimPrize(ClaimPrize)
+    Insure(Insure)
+    Loot(Loot)
+    Policies(Policies)
+    Quote(Quote)
+    Release(Release)
+    Scrap(Scrap)
+    Sell(Sell)
+    ServicePrize(ServicePrize)
+    SetHome(SetHome)
+    Tow(Tow)
+    Wrecks(Wrecks)
+}
+
+pub fn Command.action(c: Command) -> str {
+    match c {
+        .ClaimPrize(_) => "claim_prize",
+        .Insure(_) => "insure",
+        .Loot(_) => "loot",
+        .Policies(_) => "policies",
+        .Quote(_) => "quote",
+        .Release(_) => "release",
+        .Scrap(_) => "scrap",
+        .Sell(_) => "sell",
+        .ServicePrize(_) => "service_prize",
+        .SetHome(_) => "set_home",
+        .Tow(_) => "tow",
+        .Wrecks(_) => "wrecks",
+    }
+}
+
+pub fn Command.payload(c: Command) -> spacemolt.Json {
+    match c {
+        .ClaimPrize(x) => spacemolt.Json.of(x),
+        .Insure(x) => spacemolt.Json.of(x),
+        .Loot(x) => spacemolt.Json.of(x),
+        .Policies(x) => spacemolt.Json.of(x),
+        .Quote(x) => spacemolt.Json.of(x),
+        .Release(x) => spacemolt.Json.of(x),
+        .Scrap(x) => spacemolt.Json.of(x),
+        .Sell(x) => spacemolt.Json.of(x),
+        .ServicePrize(x) => spacemolt.Json.of(x),
+        .SetHome(x) => spacemolt.Json.of(x),
+        .Tow(x) => spacemolt.Json.of(x),
+        .Wrecks(x) => spacemolt.Json.of(x),
+    }
+}
+
+pub fn Command.read(action: str, payload: spacemolt.Json) -> Option<Command> fails { std.json.Bad } {
+    match action {
+        "claim_prize" => .Some(.ClaimPrize(payload.read<ClaimPrize>()?)),
+        "insure" => .Some(.Insure(payload.read<Insure>()?)),
+        "loot" => .Some(.Loot(payload.read<Loot>()?)),
+        "policies" => .Some(.Policies(payload.read<Policies>()?)),
+        "quote" => .Some(.Quote(payload.read<Quote>()?)),
+        "release" => .Some(.Release(payload.read<Release>()?)),
+        "scrap" => .Some(.Scrap(payload.read<Scrap>()?)),
+        "sell" => .Some(.Sell(payload.read<Sell>()?)),
+        "service_prize" => .Some(.ServicePrize(payload.read<ServicePrize>()?)),
+        "set_home" => .Some(.SetHome(payload.read<SetHome>()?)),
+        "tow" => .Some(.Tow(payload.read<Tow>()?)),
+        "wrecks" => .Some(.Wrecks(payload.read<Wrecks>()?)),
+        _ => .None,
+    }
+}
+
+@derive(std.Eq, std.Json)
+pub struct ClaimPrize {
+    @std.Json(omit_empty: true) pub crew_disposition: Option<ClaimPrize.CrewDisposition> = .None
+    pub id: str
+    pub target: str
+}
+
+@derive(std.Eq, std.Show)
+pub enum ClaimPrize.CrewDisposition {
+    Aboard
+    FactionReserve
+    Unlisted(str)
+}
+
+pub fn ClaimPrize.CrewDisposition.of(word: str) -> ClaimPrize.CrewDisposition {
+    match word {
+        "aboard" => .Aboard,
+        "faction_reserve" => .FactionReserve,
+        _ => .Unlisted(word.clone()),
+    }
+}
+
+pub fn ClaimPrize.CrewDisposition.word(x: ClaimPrize.CrewDisposition) -> str {
+    match x {
+        .Aboard => "aboard",
+        .FactionReserve => "faction_reserve",
+        .Unlisted(word) => word.clone(),
+    }
+}
+
+impl std.Json for ClaimPrize.CrewDisposition {
+    fn to_json(x: Self, mut out: [u8], mut at: u64) { x.word().to_json(mut out, mut at) }
+    fn from_json(bytes: [u8], mut at: u64) -> ClaimPrize.CrewDisposition fails { std.json.Bad } { ClaimPrize.CrewDisposition.from_json_at(bytes, mut at, 0)? }
+    fn from_json_at(bytes: [u8], mut at: u64, _depth: u64) -> ClaimPrize.CrewDisposition fails { std.json.Bad } { ClaimPrize.CrewDisposition.of(std.json.get_str(bytes, mut at)?) }
+    fn absent() -> ClaimPrize.CrewDisposition fails { std.json.Bad } { fail std.json.Bad { at: 0, expected: "ClaimPrize.CrewDisposition", found: .Missing } }
+}
+
+pub fn ClaimPrize.reply(body: spacemolt.Json) -> spacemolt.ClaimPrizeResponse fails { std.json.Bad } { body.read<spacemolt.ClaimPrizeResponse>()? }
+
+@derive(std.Eq, std.Json, Copy)
+pub struct Insure {}
+
+pub fn Insure.reply(body: spacemolt.Json) -> spacemolt.BuyInsuranceResponse fails { std.json.Bad } { body.read<spacemolt.BuyInsuranceResponse>()? }
+
+@derive(std.Eq, std.Json)
+pub struct Loot {
+    @std.Json(omit_empty: true) pub id: Option<str> = .None
+    @std.Json(omit_empty: true) pub item_id: Option<str> = .None
+    @std.Json(omit_empty: true) pub module_id: Option<str> = .None
+    @std.Json(omit_empty: true) pub quantity: Option<spacemolt.Num> = .None
+}
+
+pub fn Loot.reply(body: spacemolt.Json) -> spacemolt.LootWreckCommandResponse fails { std.json.Bad } { body.read<spacemolt.LootWreckCommandResponse>()? }
+
+@derive(std.Eq, std.Json, Copy)
+pub struct Policies {}
+
+pub fn Policies.reply(body: spacemolt.Json) -> spacemolt.ClaimInsuranceResponse fails { std.json.Bad } { body.read<spacemolt.ClaimInsuranceResponse>()? }
+
+@derive(std.Eq, std.Json, Copy)
+pub struct Quote {}
+
+pub fn Quote.reply(body: spacemolt.Json) -> spacemolt.GetInsuranceQuoteResponse fails { std.json.Bad } { body.read<spacemolt.GetInsuranceQuoteResponse>()? }
+
+@derive(std.Eq, std.Json, Copy)
+pub struct Release {}
+
+pub fn Release.reply(body: spacemolt.Json) -> spacemolt.ReleaseTowResponse fails { std.json.Bad } { body.read<spacemolt.ReleaseTowResponse>()? }
+
+@derive(std.Eq, std.Json)
+pub struct Scrap {
+    @std.Json(omit_empty: true) pub id: Option<str> = .None
+    @std.Json(omit_empty: true) pub mode: Option<Scrap.Mode> = .None
+}
+
+@derive(std.Eq, std.Show)
+pub enum Scrap.Mode {
+    Yard
+    Field
+    Unlisted(str)
+}
+
+pub fn Scrap.Mode.of(word: str) -> Scrap.Mode {
+    match word {
+        "yard" => .Yard,
+        "field" => .Field,
+        _ => .Unlisted(word.clone()),
+    }
+}
+
+pub fn Scrap.Mode.word(x: Scrap.Mode) -> str {
+    match x {
+        .Yard => "yard",
+        .Field => "field",
+        .Unlisted(word) => word.clone(),
+    }
+}
+
+impl std.Json for Scrap.Mode {
+    fn to_json(x: Self, mut out: [u8], mut at: u64) { x.word().to_json(mut out, mut at) }
+    fn from_json(bytes: [u8], mut at: u64) -> Scrap.Mode fails { std.json.Bad } { Scrap.Mode.from_json_at(bytes, mut at, 0)? }
+    fn from_json_at(bytes: [u8], mut at: u64, _depth: u64) -> Scrap.Mode fails { std.json.Bad } { Scrap.Mode.of(std.json.get_str(bytes, mut at)?) }
+    fn absent() -> Scrap.Mode fails { std.json.Bad } { fail std.json.Bad { at: 0, expected: "Scrap.Mode", found: .Missing } }
+}
+
+pub fn Scrap.reply(body: spacemolt.Json) -> spacemolt.ScrapWreckResponse fails { std.json.Bad } { body.read<spacemolt.ScrapWreckResponse>()? }
+
+@derive(std.Eq, std.Json, Copy)
+pub struct Sell {}
+
+pub fn Sell.reply(body: spacemolt.Json) -> spacemolt.SellWreckResponse fails { std.json.Bad } { body.read<spacemolt.SellWreckResponse>()? }
+
+@derive(std.Eq, std.Json)
+pub struct ServicePrize {
+    pub id: str
+    @std.Json(omit_empty: true) pub item_id: Option<str> = .None
+    @std.Json(omit_empty: true) pub quantity: Option<spacemolt.Num> = .None
+    pub service_action: ServicePrize.ServiceAction
+    @std.Json(omit_empty: true) pub target: Option<str> = .None
+}
+
+@derive(std.Eq, std.Show)
+pub enum ServicePrize.ServiceAction {
+    Stop
+    Resume
+    Redirect
+    Refuel
+    Repair
+    Unlisted(str)
+}
+
+pub fn ServicePrize.ServiceAction.of(word: str) -> ServicePrize.ServiceAction {
+    match word {
+        "stop" => .Stop,
+        "resume" => .Resume,
+        "redirect" => .Redirect,
+        "refuel" => .Refuel,
+        "repair" => .Repair,
+        _ => .Unlisted(word.clone()),
+    }
+}
+
+pub fn ServicePrize.ServiceAction.word(x: ServicePrize.ServiceAction) -> str {
+    match x {
+        .Stop => "stop",
+        .Resume => "resume",
+        .Redirect => "redirect",
+        .Refuel => "refuel",
+        .Repair => "repair",
+        .Unlisted(word) => word.clone(),
+    }
+}
+
+impl std.Json for ServicePrize.ServiceAction {
+    fn to_json(x: Self, mut out: [u8], mut at: u64) { x.word().to_json(mut out, mut at) }
+    fn from_json(bytes: [u8], mut at: u64) -> ServicePrize.ServiceAction fails { std.json.Bad } { ServicePrize.ServiceAction.from_json_at(bytes, mut at, 0)? }
+    fn from_json_at(bytes: [u8], mut at: u64, _depth: u64) -> ServicePrize.ServiceAction fails { std.json.Bad } { ServicePrize.ServiceAction.of(std.json.get_str(bytes, mut at)?) }
+    fn absent() -> ServicePrize.ServiceAction fails { std.json.Bad } { fail std.json.Bad { at: 0, expected: "ServicePrize.ServiceAction", found: .Missing } }
+}
+
+pub fn ServicePrize.reply(body: spacemolt.Json) -> spacemolt.PrizeServiceResponse fails { std.json.Bad } { body.read<spacemolt.PrizeServiceResponse>()? }
+
+@derive(std.Eq, std.Json)
+pub struct SetHome {
+    pub id: str
+}
+
+pub fn SetHome.reply(body: spacemolt.Json) -> spacemolt.SetHomeBaseResponse fails { std.json.Bad } { body.read<spacemolt.SetHomeBaseResponse>()? }
+
+@derive(std.Eq, std.Json)
+pub struct Tow {
+    pub id: str
+}
+
+pub fn Tow.reply(body: spacemolt.Json) -> spacemolt.TowWreckResponse fails { std.json.Bad } { body.read<spacemolt.TowWreckResponse>()? }
+
+@derive(std.Eq, std.Json, Copy)
+pub struct Wrecks {}
+
+pub fn Wrecks.reply(body: spacemolt.Json) -> spacemolt.GetWrecksResponse fails { std.json.Bad } { body.read<spacemolt.GetWrecksResponse>()? }

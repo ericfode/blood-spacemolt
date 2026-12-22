@@ -1,0 +1,70 @@
+namespace spacemolt
+
+test "generated types 901 to 920 read and write back" {
+    let _ = kept<LootedItem>("{\"item_id\":\"back\\\\slash\",\"quantity\":1700000000000}")?
+    let _ = kept<LootedModule>("{\"id\":\"with \\\"quotes\\\"\",\"name\":\"two\\nlines\",\"type\":\"back\\\\slash\",\"type_id\":\"café\"}")?
+    let _ = kept<LootedModule>("{\"id\":\"\",\"name\":\"plain\",\"type\":\"with \\\"quotes\\\"\",\"type_id\":\"two\\nlines\"}")?
+    let _ = kept<LoungeCheckInResponse>("{\"auto_docked\":false,\"auto_undocked\":true,\"capacity\":0,\"checked_in\":[{\"base_fare\":1700000000000,\"berth_class\":\"\",\"bio\":\"plain\",\"citizen_id\":\"with \\\"quotes\\\"\",\"class\":\"two\\nlines\",\"connecting\":false,\"destination\":\"café\",\"destination_name\":\"\",\"destination_system\":\"plain\",\"name\":\"with \\\"quotes\\\"\",\"speed_bonus\":2.5,\"ticks_remaining\":0}],\"count\":1700000000000,\"deadline_bonus_ticks\":0.125,\"kind\":\"lounge_checkin\",\"lounge\":\"with \\\"quotes\\\"\",\"message\":\"two\\nlines\",\"occupancy\":0,\"skipped_expired\":1700000000000,\"skipped_full\":0.125}")?
+    let _ = kept<LoungeCheckInResponse>("{\"capacity\":7,\"checked_in\":[],\"count\":-3,\"kind\":\"lounge_checkin\",\"lounge\":\"back\\\\slash\",\"message\":\"café\",\"occupancy\":0.125}")?
+    let _ = kept<MapGateLink>("{\"online\":false,\"system_id\":\"two\\nlines\"}")?
+    let _ = kept<MapGateLink>("{\"online\":false,\"system_id\":\"café\"}")?
+    let _ = kept<MapSystemInfo>("{\"connections\":[\"with \\\"quotes\\\"\"],\"description\":\"two\\nlines\",\"empire\":\"back\\\\slash\",\"frontier_tier\":1700000000000,\"gate_connections\":[{\"online\":false,\"system_id\":\"plain\"}],\"is_stronghold\":false,\"name\":\"two\\nlines\",\"poi_count\":0,\"position\":{\"x\":1700000000000,\"y\":0.125},\"system_id\":\"plain\",\"visited\":false,\"visited_at\":\"two\\nlines\"}")?
+    let _ = kept<MapSystemInfo>("{\"connections\":[],\"name\":\"back\\\\slash\",\"poi_count\":1700000000000,\"position\":{\"x\":0.125,\"y\":7},\"system_id\":\"with \\\"quotes\\\"\",\"visited\":true,\"visited_at\":\"back\\\\slash\"}")?
+    let _ = kept<MarketInsight>("{\"category\":\"with \\\"quotes\\\"\",\"item\":\"two\\nlines\",\"item_id\":\"back\\\\slash\",\"message\":\"café\",\"priority\":0.125}")?
+    let _ = kept<MarketInsight>("{\"category\":\"plain\",\"item\":\"with \\\"quotes\\\"\",\"item_id\":\"two\\nlines\",\"message\":\"back\\\\slash\",\"priority\":1700000000000}")?
+    let _ = kept<MarketItemBook>("{\"buy_orders\":[{\"price_each\":-3,\"quantity\":2.5,\"source\":\"back\\\\slash\"}],\"category\":\"café\",\"item_id\":\"\",\"item_name\":\"plain\",\"sell_orders\":[{\"price_each\":-3,\"quantity\":2.5,\"source\":\"back\\\\slash\"}]}")?
+    let _ = kept<MarketItemBook>("{\"buy_orders\":[],\"item_id\":\"café\",\"sell_orders\":[]}")?
+    let _ = kept<MarketLevel>("{\"price_each\":-3,\"quantity\":2.5,\"source\":\"back\\\\slash\"}")?
+    let _ = kept<MarketLevel>("{\"price_each\":1700000000000,\"quantity\":0.125}")?
+    let _ = kept<MarketListingItem>("{\"best_buy\":-3,\"best_buy_qty\":2.5,\"best_sell\":0,\"best_sell_qty\":1700000000000,\"buy_orders\":[{\"my_quantity\":0.125,\"price_each\":7,\"quantity\":-3,\"source\":\"two\\nlines\"}],\"buy_price\":0,\"buy_quantity\":1700000000000,\"category\":\"\",\"item_id\":\"plain\",\"item_name\":\"with \\\"quotes\\\"\",\"sell_orders\":[{\"my_quantity\":2.5,\"price_each\":0,\"quantity\":1700000000000,\"source\":\"\"}],\"sell_price\":7,\"sell_quantity\":-3,\"spread\":2.5}")?
+    let _ = kept<MarketListingItem>("{\"best_buy\":0,\"best_buy_qty\":1700000000000,\"best_sell\":0.125,\"best_sell_qty\":7,\"buy_orders\":[],\"buy_price\":-3,\"buy_quantity\":2.5,\"category\":\"back\\\\slash\",\"item_id\":\"café\",\"item_name\":\"\",\"sell_orders\":[],\"sell_price\":7,\"sell_quantity\":-3}")?
+    let _ = kept<McpNotification>("{\"data\":{\"any\":[1,\"two\",null]},\"id\":\"with \\\"quotes\\\"\",\"msg_type\":\"two\\nlines\",\"timestamp\":\"back\\\\slash\",\"type\":\"crafting\"}")?
+    let _ = kept<McpNotification>("{\"data\":{\"any\":[1,\"two\",null]},\"id\":\"\",\"msg_type\":\"plain\",\"timestamp\":\"with \\\"quotes\\\"\",\"type\":\"combat\"}")?
+    let _ = kept<MessageResponse>("{\"message\":\"with \\\"quotes\\\"\"}")?
+}
+
+test "generated types 921 to 940 read and write back" {
+    let _ = kept<MessageResponse>("{\"message\":\"two\\nlines\"}")?
+    let _ = kept<MineFilteredResponse>("{\"auto_docked\":false,\"auto_undocked\":true,\"filtered\":false,\"kind\":\"filtered\",\"message\":\"\"}")?
+    let _ = kept<MineFilteredResponse>("{\"filtered\":true,\"kind\":\"filtered\",\"message\":\"two\\nlines\"}")?
+    let _ = kept<MineLogEntry>("{\"damage\":-3,\"damage_type\":\"two\\nlines\",\"destroyed\":false,\"mine_type\":\"café\",\"target_id\":\"\"}")?
+    let _ = kept<MineLogEntry>("{\"damage\":7,\"damage_type\":\"with \\\"quotes\\\"\",\"mine_type\":\"two\\nlines\",\"target_id\":\"back\\\\slash\"}")?
+    assert kept<MineResponse>("{\"auto_docked\":false,\"auto_undocked\":true,\"depletion_percent\":0,\"drone_id\":\"café\",\"kind\":\"yield\",\"max_remaining\":7,\"quantity\":-3,\"remaining\":2.5,\"remaining_display\":\"back\\\\slash\",\"resource_id\":\"café\",\"resource_name\":\"\",\"xp_gained\":{\"key\":7}}")? is .Yield(_)
+    assert kept<MineResponse>("{\"kind\":\"yield\",\"quantity\":2.5,\"remaining\":0,\"remaining_display\":\"café\",\"resource_id\":\"\"}")? is .Yield(_)
+    assert kept<MineResponse>("{\"auto_docked\":true,\"auto_undocked\":false,\"filtered\":true,\"kind\":\"filtered\",\"message\":\"café\"}")? is .Filtered(_)
+    assert kept<MineResponse>("{\"filtered\":false,\"kind\":\"filtered\",\"message\":\"with \\\"quotes\\\"\"}")? is .Filtered(_)
+    let _ = kept<MineStats>("{\"chance_pct\":-3,\"concealment\":2.5,\"damage\":0,\"damage_type\":\"café\",\"hull_cap\":0.125,\"shrapnel_damage\":7,\"shrapnel_targets\":-3,\"tracking\":true,\"weapon_lock_ticks\":0}")?
+    let _ = kept<MineStats>("{\"chance_pct\":1700000000000,\"concealment\":0.125,\"damage\":7,\"damage_type\":\"with \\\"quotes\\\"\"}")?
+    let _ = kept<MiningYieldPayload>("{\"auto_docked\":false,\"auto_undocked\":true,\"depletion_percent\":0,\"drone_id\":\"café\",\"kind\":\"yield\",\"max_remaining\":7,\"quantity\":-3,\"remaining\":2.5,\"remaining_display\":\"back\\\\slash\",\"resource_id\":\"café\",\"resource_name\":\"\",\"xp_gained\":{\"key\":7}}")?
+    let _ = kept<MiningYieldPayload>("{\"kind\":\"yield\",\"quantity\":2.5,\"remaining\":0,\"remaining_display\":\"café\",\"resource_id\":\"\"}")?
+    let _ = kept<MissionAutoCompleteRewards>("{\"credits\":-3,\"skill_xp\":{\"key\":2.5}}")?
+    let _ = kept<MissionAutoCompleteRewards>("{\"credits\":0,\"skill_xp\":{\"key\":1700000000000}}")?
+    let _ = kept<MissionDialogInfo>("{\"accept\":\"with \\\"quotes\\\"\",\"complete\":\"two\\nlines\",\"decline\":\"back\\\\slash\",\"offer\":\"café\"}")?
+    let _ = kept<MissionDialogInfo>("{}")?
+    let _ = kept<MissionGiverInfo>("{\"name\":\"with \\\"quotes\\\"\",\"title\":\"two\\nlines\"}")?
+    let _ = kept<MissionGiverInfo>("{\"name\":\"back\\\\slash\",\"title\":\"café\"}")?
+    let _ = kept<MissionInfo>("{\"cargo_liability\":-3,\"chain_next\":\"two\\nlines\",\"community\":false,\"community_percent\":1700000000000,\"community_progress\":{\"key\":\"\"},\"description\":\"plain\",\"dialog\":{\"accept\":\"with \\\"quotes\\\"\",\"complete\":\"two\\nlines\",\"decline\":\"back\\\\slash\",\"offer\":\"café\"},\"difficulty\":0.125,\"expires_in_ticks\":7,\"faction_id\":\"with \\\"quotes\\\"\",\"faction_name\":\"two\\nlines\",\"giver\":{\"name\":\"back\\\\slash\",\"title\":\"café\"},\"issuing_base\":\"\",\"issuing_base_id\":\"plain\",\"issuing_system_id\":\"with \\\"quotes\\\"\",\"issuing_system_name\":\"two\\nlines\",\"mission_id\":\"back\\\\slash\",\"objectives\":[{\"description\":\"café\",\"eligible_players\":[\"\"],\"item_id\":\"plain\",\"participants\":[\"with \\\"quotes\\\"\"],\"quantity\":2.5,\"system_id\":\"back\\\\slash\",\"system_name\":\"café\",\"target_base_id\":\"\",\"target_base_name\":\"plain\",\"target_player\":\"with \\\"quotes\\\"\",\"target_player_id\":\"two\\nlines\",\"type\":\"back\\\\slash\"}],\"provided_items\":{\"key\":1700000000000},\"repeatable\":false,\"required_modules\":[\"plain\"],\"restitution_relief\":-3,\"rewards\":{\"credits\":2.5,\"items\":{\"key\":0},\"piloting_xp\":1700000000000,\"pirate_faction\":\"\",\"pirate_rep\":7,\"reputation\":-3,\"skill_xp\":{\"key\":2.5},\"unlock_recipes\":[\"back\\\\slash\"]},\"sequential_objectives\":true,\"template_id\":\"\",\"title\":\"plain\",\"type\":\"with \\\"quotes\\\"\",\"warnings\":[\"two\\nlines\"]}")?
+}
+
+test "generated types 941 to 960 read and write back" {
+    let _ = kept<MissionInfo>("{\"description\":\"back\\\\slash\",\"difficulty\":1700000000000,\"expires_in_ticks\":0.125,\"mission_id\":\"plain\",\"rewards\":{\"credits\":-3},\"title\":\"two\\nlines\",\"type\":\"back\\\\slash\"}")?
+    let _ = kept<MissionNoteReceived>("{\"note_id\":\"with \\\"quotes\\\"\",\"title\":\"two\\nlines\"}")?
+    let _ = kept<MissionNoteReceived>("{\"note_id\":\"back\\\\slash\",\"title\":\"café\"}")?
+    let _ = kept<MissionPointer>("{\"base_id\":\"with \\\"quotes\\\"\",\"base_name\":\"two\\nlines\",\"mission_id\":\"back\\\\slash\",\"system_id\":\"café\",\"system_name\":\"\",\"title\":\"plain\"}")?
+    let _ = kept<MissionPointer>("{\"mission_id\":\"with \\\"quotes\\\"\",\"title\":\"two\\nlines\"}")?
+    let _ = kept<MissionPrerequisite>("{\"mission\":{\"base_id\":\"with \\\"quotes\\\"\",\"base_name\":\"two\\nlines\",\"mission_id\":\"back\\\\slash\",\"system_id\":\"café\",\"system_name\":\"\",\"title\":\"plain\"},\"next_step\":{\"base_id\":\"with \\\"quotes\\\"\",\"base_name\":\"two\\nlines\",\"mission_id\":\"back\\\\slash\",\"system_id\":\"café\",\"system_name\":\"\",\"title\":\"plain\"}}")?
+    let _ = kept<MissionPrerequisite>("{\"mission\":{\"mission_id\":\"with \\\"quotes\\\"\",\"title\":\"two\\nlines\"},\"next_step\":{\"mission_id\":\"back\\\\slash\",\"title\":\"café\"}}")?
+    let _ = kept<MissionRewardsInfo>("{\"credits\":-3,\"items\":{\"key\":2.5},\"piloting_xp\":0,\"pirate_faction\":\"café\",\"pirate_rep\":0.125,\"reputation\":7,\"skill_xp\":{\"key\":-3},\"unlock_recipes\":[\"two\\nlines\"]}")?
+    let _ = kept<MissionRewardsInfo>("{\"credits\":0}")?
+    let _ = kept<MissionUnlock>("{\"available\":false,\"mission\":{\"base_id\":\"two\\nlines\",\"base_name\":\"back\\\\slash\",\"mission_id\":\"café\",\"system_id\":\"\",\"system_name\":\"plain\",\"title\":\"with \\\"quotes\\\"\"},\"still_requires\":[{\"mission\":{\"mission_id\":\"two\\nlines\",\"title\":\"back\\\\slash\"},\"next_step\":{\"mission_id\":\"café\",\"title\":\"\"}}]}")?
+    let _ = kept<MissionUnlock>("{\"available\":true,\"mission\":{\"mission_id\":\"with \\\"quotes\\\"\",\"title\":\"two\\nlines\"}}")?
+    let _ = kept<MobileBaseCatalogFacility>("{\"id\":\"with \\\"quotes\\\"\",\"name\":\"two\\nlines\"}")?
+    let _ = kept<MobileBaseCatalogFacility>("{\"id\":\"back\\\\slash\",\"name\":\"café\"}")?
+    let _ = kept<MobileBaseCommissionInfo>("{\"archetype_id\":\"with \\\"quotes\\\"\",\"commission_id\":\"two\\nlines\"}")?
+    let _ = kept<MobileBaseCommissionInfo>("{\"archetype_id\":\"back\\\\slash\",\"commission_id\":\"café\"}")?
+    let _ = kept<MobileBaseEndpoint>("{\"position\":{\"x\":-3,\"y\":2.5},\"system_id\":\"back\\\\slash\"}")?
+    let _ = kept<MobileBaseEndpoint>("{\"position\":{\"x\":1700000000000,\"y\":0.125},\"system_id\":\"plain\"}")?
+    let _ = kept<MobileBaseInfo>("{\"archetype_id\":\"with \\\"quotes\\\"\",\"base_id\":\"two\\nlines\",\"current_position\":{\"x\":0,\"y\":1700000000000},\"current_system_id\":\"\",\"destination\":{\"position\":{\"x\":7,\"y\":-3},\"system_id\":\"two\\nlines\"},\"lifecycle\":\"in_system_transit\",\"name\":\"café\",\"origin\":{\"position\":{\"x\":0.125,\"y\":7},\"system_id\":\"with \\\"quotes\\\"\"},\"poi_id\":\"two\\nlines\",\"state_complete_tick\":0,\"state_started_tick\":1700000000000,\"wrecked\":false}")?
+    let _ = kept<MobileBaseInfo>("{\"archetype_id\":\"plain\",\"base_id\":\"with \\\"quotes\\\"\",\"current_position\":{\"x\":2.5,\"y\":0},\"current_system_id\":\"café\",\"destination\":{\"position\":{\"x\":0.125,\"y\":7},\"system_id\":\"with \\\"quotes\\\"\"},\"lifecycle\":\"jump_preparing\",\"name\":\"back\\\\slash\",\"origin\":{\"position\":{\"x\":1700000000000,\"y\":0.125},\"system_id\":\"plain\"},\"poi_id\":\"with \\\"quotes\\\"\",\"state_complete_tick\":2.5,\"state_started_tick\":0,\"wrecked\":true}")?
+    let _ = kept<MobileBaseShipClass>("{\"base_armor\":-3,\"base_hull\":2.5,\"base_shield\":0,\"base_shield_recharge\":1700000000000,\"based_on\":\"\",\"build_materials\":[{\"item_id\":\"plain\",\"quantity\":-3}],\"build_time\":2.5,\"category\":\"back\\\\slash\",\"class\":\"café\",\"description\":\"\",\"faction\":\"plain\",\"flavor_tags\":[\"with \\\"quotes\\\"\"],\"hidden\":true,\"id\":\"back\\\\slash\",\"legacy\":true,\"lore\":\"\",\"mobile_base\":{\"built_in_facilities\":[{\"id\":\"plain\",\"name\":\"with \\\"quotes\\\"\"}],\"combat_model\":\"two\\nlines\",\"default_weapon_facilities\":[{\"id\":\"back\\\\slash\",\"name\":\"café\"}],\"fuel_capacity\":0.125,\"production_slots\":7,\"services\":[\"with \\\"quotes\\\"\"],\"ship_modules\":true,\"storage_capacity_per_item\":0,\"weapon_mounts\":1700000000000},\"mobile_base_archetype\":\"\",\"name\":\"plain\",\"prestige_lock\":\"with \\\"quotes\\\"\",\"required_achievement\":\"two\\nlines\",\"required_faction_achievement\":\"back\\\\slash\",\"required_faction_leader\":true,\"required_items\":[{\"any\":[1,\"two\",null]}],\"required_reputation\":0.125,\"scale\":7,\"shipyard_tier\":-3,\"special\":\"two\\nlines\",\"starter_ship\":false,\"tier\":1700000000000}")?
+}

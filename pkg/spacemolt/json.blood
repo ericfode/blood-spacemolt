@@ -1,0 +1,130 @@
+namespace spacemolt
+
+@derive(std.Eq, std.Show, Copy)
+pub enum Num {
+    Int(i64)
+    Real(f64)
+}
+
+pub fn Num.whole(n: Num) -> Option<i64> {
+    match n { .Int(i) => .Some(i), .Real(_) => .None }
+}
+
+pub fn Num.real(n: Num) -> f64 {
+    match n { .Int(i) => i.to_f64(), .Real(f) => f }
+}
+
+impl std.Json for Num {
+    fn to_json(x: Self, mut out: [u8], mut at: u64) {
+        match x {
+            .Int(i) => i.to_json(mut out, mut at),
+            .Real(f) => f.to_json(mut out, mut at),
+        }
+    }
+    fn from_json(bytes: [u8], mut at: u64) -> Num fails { std.json.Bad } { Num.from_json_at(bytes, mut at, 0)? }
+    fn from_json_at(bytes: [u8], mut at: u64, depth: u64) -> Num fails { std.json.Bad } {
+        let start = at
+        let number = std.json.Number.from_json_at(bytes, mut at, depth)?
+        let whole: Option<i64> = try std.num.parse_i64(number.text)
+        if whole is .Some(i) { return .Int(i) }
+        let real = std.num.parse_f64(number.text) ?? fail std.json.Bad { at: start, expected: "Num", found: .Number }
+        if real.abs() <= EXACT && real.to_i64().to_f64() == real { .Int(real.to_i64()) } else { .Real(real) }
+    }
+    fn absent() -> Num fails { std.json.Bad } { fail std.json.Bad { at: 0, expected: "Num", found: .Missing } }
+}
+
+@derive(std.Eq, std.Json, std.Show)
+@std.Json(transparent)
+pub struct Json {
+    @std.Json(raw: true) priv text: str
+}
+
+pub fn Json.of<T: std.Json>(x: T) -> Json { Json { text: std.json.encode(x) } }
+
+pub fn Json.parse(text: str) -> Json fails { std.json.Bad } { std.json.decode<Json>(text)? }
+
+pub fn Json.empty() -> Json { Json { text: "{}" } }
+
+pub fn Json.read<T: std.Json>(j: Json) -> T fails { std.json.Bad } { std.json.decode<T>(j.text)? }
+
+pub fn Json.view(j: Json) -> view str { j.text }
+
+pub fn Json.cursor(j: Json) -> std.json.Cursor from { j } { std.json.Cursor.new(j.text) }
+
+@derive(std.Eq)
+pub enum OneOrMany {
+    One(str)
+    Many(Vec<str>)
+}
+
+impl std.Json for OneOrMany {
+    fn to_json(x: Self, mut out: [u8], mut at: u64) {
+        match x {
+            .One(s) => s.to_json(mut out, mut at),
+            .Many(v) => v.to_json(mut out, mut at),
+        }
+    }
+    fn from_json(bytes: [u8], mut at: u64) -> OneOrMany fails { std.json.Bad } { OneOrMany.from_json_at(bytes, mut at, 0)? }
+    fn from_json_at(bytes: [u8], mut at: u64, depth: u64) -> OneOrMany fails { std.json.Bad } {
+        if std.json.Cursor.new(bytes[at..]).kind()? is .Array { .Many(Vec<str>.from_json_at(bytes, mut at, depth)?) } else { .One(std.json.get_str(bytes, mut at)?) }
+    }
+    fn absent() -> OneOrMany fails { std.json.Bad } { fail std.json.Bad { at: 0, expected: "OneOrMany", found: .Missing } }
+}
+
+priv const EXACT: f64 = 9007199254740991.0
+
+@derive(Copy)
+priv struct Seen { priv body: std.json.Cursor }
+
+priv fn see(bytes: [u8], at: u64) -> Seen from { bytes } fails { std.json.Bad } {
+    let body = std.json.Cursor.new(bytes[at..])
+    if !(body.kind()? is .Object) { fail std.json.Bad { at, expected: "object", found: .Other } }
+    Seen { body }
+}
+
+priv fn has(seen: Seen, key: str) -> bool {
+    let found: Option<Option<std.json.Cursor>> = try seen.body.opt_field(key)
+    found is .Some(.Some(_))
+}
+
+priv fn says(seen: Seen, key: str, word: str) -> bool {
+    let found: Option<Option<str>> = try seen.body.opt_str(key)
+    if found is .Some(.Some(text)) { text == word } else { false }
+}
+
+priv fn put_byte(b: u8, mut out: [u8], mut at: u64) {
+    if at < out.len() { out[at] = b }
+    at += 1
+}
+
+priv fn put_field<T: std.Json>(key: str, x: Option<T>, mut open: u8, mut out: [u8], mut at: u64) {
+    if x is .Some(v) {
+        put_byte(open, mut out, mut at)
+        std.json.put_str(mut out, mut at, key)
+        put_byte(':', mut out, mut at)
+        v.to_json(mut out, mut at)
+        open = ','
+    }
+}
+
+priv fn close_fields(open: u8, mut out: [u8], mut at: u64) {
+    if open == '{' { put_byte('{', mut out, mut at) }
+    put_byte('}', mut out, mut at)
+}
+
+priv fn take_field<T: std.Json>(fields: Map<str, Json>, key: str) -> Option<T> fails { std.json.Bad } {
+    let found: Option<Json> = try fields.get(key)
+    if found is .Some(j) { std.json.decode<Option<T>>(j.view())? } else { .None }
+}
+
+priv fn put_stamped<T: std.Json>(head: str, x: T, mut out: [u8], mut at: u64) {
+    for i in 0..head.len() { put_byte(head.byte(i), mut out, mut at) }
+    let from = at
+    x.to_json(mut out, mut at)
+    if at == from + 2 {
+        if from < out.len() { out[from] = '}' }
+        at = from + 1
+    } else if from < out.len() {
+        out[from] = ','
+    }
+}

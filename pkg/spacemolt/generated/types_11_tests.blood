@@ -1,0 +1,70 @@
+namespace spacemolt
+
+test "generated types 601 to 620 read and write back" {
+    let _ = kept<FindRouteResponse>("{\"cargo_used\":2.5,\"estimated_fuel\":0,\"found\":true,\"fuel_available\":0.125,\"fuel_per_jump\":7,\"message\":\"with \\\"quotes\\\"\",\"route\":[],\"target_system\":\"two\\nlines\",\"total_jumps\":0}")?
+    let _ = kept<FitIssue>("{\"code\":\"with \\\"quotes\\\"\",\"message\":\"two\\nlines\"}")?
+    let _ = kept<FitIssue>("{\"code\":\"back\\\\slash\",\"message\":\"café\"}")?
+    let _ = kept<FitPreviewResponse>("{\"issues\":[{\"code\":\"with \\\"quotes\\\"\",\"message\":\"two\\nlines\"}],\"ship_id\":\"back\\\\slash\",\"stats\":{\"armor\":1700000000000,\"cargo_capacity\":0.125,\"cargo_used\":7,\"cpu_capacity\":-3,\"cpu_used\":2.5,\"crew\":0,\"defense_slots\":1700000000000,\"defense_slots_used\":0.125,\"effective_crew_capacity\":7,\"effective_marine_capacity\":-3,\"fuel_efficiency\":2.5,\"fuel_per_jump\":0,\"jump_range\":1700000000000,\"marines\":0.125,\"max_fuel\":7,\"max_hull\":-3,\"max_shield\":2.5,\"power_capacity\":0,\"power_used\":1700000000000,\"shield_recharge\":0.125,\"speed\":7,\"utility_slots\":-3,\"utility_slots_used\":2.5,\"weapon_slots\":0,\"weapon_slots_used\":1700000000000},\"steps\":[{\"action\":\"install_mod\",\"module_id\":\"plain\",\"name\":\"with \\\"quotes\\\"\",\"temporary\":true,\"type_id\":\"back\\\\slash\"}],\"valid\":true}")?
+    let _ = kept<FitPreviewResponse>("{\"issues\":[],\"ship_id\":\"\",\"stats\":{\"armor\":7,\"cargo_capacity\":-3,\"cargo_used\":2.5,\"cpu_capacity\":0,\"cpu_used\":1700000000000,\"crew\":0.125,\"defense_slots\":7,\"defense_slots_used\":-3,\"effective_crew_capacity\":2.5,\"effective_marine_capacity\":0,\"fuel_efficiency\":1700000000000,\"fuel_per_jump\":0.125,\"jump_range\":7,\"marines\":-3,\"max_fuel\":2.5,\"max_hull\":0,\"max_shield\":1700000000000,\"power_capacity\":0.125,\"power_used\":7,\"shield_recharge\":-3,\"speed\":2.5,\"utility_slots\":0,\"utility_slots_used\":1700000000000,\"weapon_slots\":0.125,\"weapon_slots_used\":7},\"steps\":[],\"valid\":false}")?
+    let _ = kept<FitPreviewStats>("{\"armor\":-3,\"cargo_capacity\":2.5,\"cargo_used\":0,\"cpu_capacity\":1700000000000,\"cpu_used\":0.125,\"crew\":7,\"defense_slots\":-3,\"defense_slots_used\":2.5,\"effective_crew_capacity\":0,\"effective_marine_capacity\":1700000000000,\"fuel_efficiency\":0.125,\"fuel_per_jump\":7,\"jump_range\":-3,\"marines\":2.5,\"max_fuel\":0,\"max_hull\":1700000000000,\"max_shield\":0.125,\"power_capacity\":7,\"power_used\":-3,\"shield_recharge\":2.5,\"speed\":0,\"utility_slots\":1700000000000,\"utility_slots_used\":0.125,\"weapon_slots\":7,\"weapon_slots_used\":-3}")?
+    let _ = kept<FitPreviewStats>("{\"armor\":2.5,\"cargo_capacity\":0,\"cargo_used\":1700000000000,\"cpu_capacity\":0.125,\"cpu_used\":7,\"crew\":-3,\"defense_slots\":2.5,\"defense_slots_used\":0,\"effective_crew_capacity\":1700000000000,\"effective_marine_capacity\":0.125,\"fuel_efficiency\":7,\"fuel_per_jump\":-3,\"jump_range\":2.5,\"marines\":0,\"max_fuel\":1700000000000,\"max_hull\":0.125,\"max_shield\":7,\"power_capacity\":-3,\"power_used\":2.5,\"shield_recharge\":0,\"speed\":1700000000000,\"utility_slots\":0.125,\"utility_slots_used\":7,\"weapon_slots\":-3,\"weapon_slots_used\":2.5}")?
+    let _ = kept<FitPreviewStep>("{\"action\":\"install_mod\",\"module_id\":\"two\\nlines\",\"name\":\"back\\\\slash\",\"temporary\":true,\"type_id\":\"\"}")?
+    let _ = kept<FitPreviewStep>("{\"action\":\"uninstall_mod\",\"module_id\":\"with \\\"quotes\\\"\",\"name\":\"two\\nlines\",\"type_id\":\"back\\\\slash\"}")?
+    let _ = kept<FittedModuleSnapshot>("{\"category\":\"with \\\"quotes\\\"\",\"current_ammo\":2.5,\"loaded_ammo\":\"back\\\\slash\",\"magazine_size\":1700000000000,\"name\":\"\",\"status\":\"ready\"}")?
+    let _ = kept<FittedModuleSnapshot>("{\"category\":\"with \\\"quotes\\\"\",\"name\":\"two\\nlines\"}")?
+    let _ = kept<FixerAccountInfo>("{\"allowance\":-3,\"available\":2.5,\"debt\":0,\"exposure\":1700000000000}")?
+    let _ = kept<FixerAccountInfo>("{\"allowance\":0.125,\"available\":7,\"debt\":-3,\"exposure\":2.5}")?
+    let _ = kept<FleeLogEntry>("{\"escaped\":false,\"flee_counter\":2.5,\"flee_required\":0,\"player_id\":\"café\"}")?
+    let _ = kept<FleeLogEntry>("{\"escaped\":false,\"flee_counter\":7,\"flee_required\":-3,\"player_id\":\"two\\nlines\"}")?
+    let _ = kept<FleetAcceptResponse>("{\"action\":\"accept\",\"fleet_id\":\"two\\nlines\",\"leader_name\":\"back\\\\slash\",\"message\":\"café\"}")?
+    let _ = kept<FleetAcceptResponse>("{\"action\":\"accept\",\"fleet_id\":\"plain\",\"leader_name\":\"with \\\"quotes\\\"\",\"message\":\"two\\nlines\"}")?
+    let _ = kept<FleetActionResponse>("{\"action\":\"leave\",\"message\":\"two\\nlines\"}")?
+    let _ = kept<FleetActionResponse>("{\"action\":\"disband\",\"message\":\"café\"}")?
+    let _ = kept<FleetBoardResponse>("{\"action\":\"board\",\"bay_ship_id\":\"two\\nlines\",\"carrier\":\"back\\\\slash\",\"carrier_ship_id\":\"café\",\"garaged_ship_id\":\"\",\"message\":\"plain\",\"parked_ship_id\":\"with \\\"quotes\\\"\"}")?
+}
+
+test "generated types 621 to 640 read and write back" {
+    let _ = kept<FleetBoardResponse>("{\"action\":\"board\",\"carrier\":\"back\\\\slash\",\"carrier_ship_id\":\"café\",\"garaged_ship_id\":\"\",\"message\":\"plain\",\"parked_ship_id\":\"with \\\"quotes\\\"\"}")?
+    let _ = kept<FleetCargoItem>("{\"item_id\":\"with \\\"quotes\\\"\",\"name\":\"two\\nlines\",\"quantity\":0}")?
+    let _ = kept<FleetCargoItem>("{\"item_id\":\"café\",\"name\":\"\",\"quantity\":7}")?
+    let _ = kept<FleetCreateResponse>("{\"action\":\"create\",\"fleet_id\":\"two\\nlines\",\"max_size\":0,\"message\":\"café\"}")?
+    let _ = kept<FleetCreateResponse>("{\"action\":\"create\",\"fleet_id\":\"plain\",\"max_size\":-3,\"message\":\"two\\nlines\"}")?
+    let _ = kept<FleetDeclineResponse>("{\"action\":\"decline\",\"message\":\"two\\nlines\"}")?
+    let _ = kept<FleetDeclineResponse>("{\"action\":\"decline\",\"message\":\"café\"}")?
+    let _ = kept<FleetDisbanded>("{\"message\":\"with \\\"quotes\\\"\",\"action\":\"fleet_disbanded\"}")?
+    let _ = kept<FleetDisbanded>("{\"action\":\"fleet_disbanded\"}")?
+    let _ = kept<FleetInvite>("{\"message\":\"with \\\"quotes\\\"\",\"action\":\"fleet_invite\",\"fleet_id\":\"back\\\\slash\",\"leader_name\":\"café\",\"leader_id\":\"\",\"arena_only\":true}")?
+    let _ = kept<FleetInvite>("{\"action\":\"fleet_invite\",\"fleet_id\":\"two\\nlines\",\"leader_name\":\"back\\\\slash\",\"leader_id\":\"café\",\"arena_only\":false}")?
+    let _ = kept<FleetKicked>("{\"message\":\"with \\\"quotes\\\"\",\"action\":\"fleet_kicked\"}")?
+    let _ = kept<FleetKicked>("{\"action\":\"fleet_kicked\"}")?
+    let _ = kept<FleetLeaderPromoted>("{\"message\":\"with \\\"quotes\\\"\",\"action\":\"fleet_leader_promoted\",\"new_leader\":\"back\\\\slash\"}")?
+    let _ = kept<FleetLeaderPromoted>("{\"action\":\"fleet_leader_promoted\",\"new_leader\":\"\"}")?
+    let _ = kept<FleetMemberDied>("{\"message\":\"with \\\"quotes\\\"\",\"action\":\"fleet_member_died\",\"player_name\":\"back\\\\slash\"}")?
+    let _ = kept<FleetMemberDied>("{\"action\":\"fleet_member_died\",\"player_name\":\"\"}")?
+    let _ = kept<FleetMemberFuel>("{\"can_complete\":false,\"estimated_fuel\":2.5,\"fuel_available\":0,\"fuel_on_arrival\":1700000000000,\"fuel_per_jump\":0.125,\"player_id\":\"plain\",\"ship_class\":\"with \\\"quotes\\\"\",\"username\":\"two\\nlines\"}")?
+    let _ = kept<FleetMemberFuel>("{\"can_complete\":false,\"estimated_fuel\":1700000000000,\"fuel_available\":0.125,\"fuel_on_arrival\":7,\"fuel_per_jump\":-3,\"player_id\":\"two\\nlines\",\"ship_class\":\"back\\\\slash\",\"username\":\"café\"}")?
+    let _ = kept<FleetMemberJoined>("{\"action\":\"fleet_member_joined\",\"player_id\":\"two\\nlines\",\"player_name\":\"back\\\\slash\"}")?
+}
+
+test "generated types 641 to 660 read and write back" {
+    let _ = kept<FleetMemberJoined>("{\"action\":\"fleet_member_joined\",\"player_id\":\"\",\"player_name\":\"plain\"}")?
+    let _ = kept<FleetMemberKicked>("{\"action\":\"fleet_member_kicked\",\"player_id\":\"two\\nlines\",\"player_name\":\"back\\\\slash\"}")?
+    let _ = kept<FleetMemberKicked>("{\"action\":\"fleet_member_kicked\",\"player_id\":\"\",\"player_name\":\"plain\"}")?
+    let _ = kept<FleetMemberLeft>("{\"action\":\"fleet_member_left\",\"player_id\":\"two\\nlines\",\"player_name\":\"back\\\\slash\"}")?
+    let _ = kept<FleetMemberLeft>("{\"action\":\"fleet_member_left\",\"player_id\":\"\",\"player_name\":\"plain\"}")?
+    let _ = kept<FleetPassengerBoarded>("{\"message\":\"with \\\"quotes\\\"\",\"action\":\"fleet_passenger_boarded\",\"player_id\":\"back\\\\slash\",\"player_name\":\"café\"}")?
+    let _ = kept<FleetPassengerBoarded>("{\"action\":\"fleet_passenger_boarded\",\"player_id\":\"plain\",\"player_name\":\"with \\\"quotes\\\"\"}")?
+    let _ = kept<FleetPassengerDisembarked>("{\"message\":\"with \\\"quotes\\\"\",\"action\":\"fleet_passenger_disembarked\",\"player_id\":\"back\\\\slash\",\"player_name\":\"café\"}")?
+    let _ = kept<FleetPassengerDisembarked>("{\"action\":\"fleet_passenger_disembarked\",\"player_id\":\"plain\",\"player_name\":\"with \\\"quotes\\\"\"}")?
+    assert kept<FleetPush>("{\"message\":\"with \\\"quotes\\\"\",\"action\":\"fleet_invite\",\"fleet_id\":\"back\\\\slash\",\"leader_name\":\"café\",\"leader_id\":\"\",\"arena_only\":true}")? is .FleetInvite(_)
+    assert kept<FleetPush>("{\"action\":\"fleet_invite\",\"fleet_id\":\"two\\nlines\",\"leader_name\":\"back\\\\slash\",\"leader_id\":\"café\",\"arena_only\":false}")? is .FleetInvite(_)
+    assert kept<FleetPush>("{\"action\":\"fleet_member_joined\",\"player_id\":\"with \\\"quotes\\\"\",\"player_name\":\"two\\nlines\"}")? is .FleetMemberJoined(_)
+    assert kept<FleetPush>("{\"action\":\"fleet_member_joined\",\"player_id\":\"café\",\"player_name\":\"\"}")? is .FleetMemberJoined(_)
+    assert kept<FleetPush>("{\"action\":\"fleet_member_left\",\"player_id\":\"with \\\"quotes\\\"\",\"player_name\":\"two\\nlines\"}")? is .FleetMemberLeft(_)
+    assert kept<FleetPush>("{\"action\":\"fleet_member_left\",\"player_id\":\"café\",\"player_name\":\"\"}")? is .FleetMemberLeft(_)
+    assert kept<FleetPush>("{\"action\":\"fleet_member_kicked\",\"player_id\":\"with \\\"quotes\\\"\",\"player_name\":\"two\\nlines\"}")? is .FleetMemberKicked(_)
+    assert kept<FleetPush>("{\"action\":\"fleet_member_kicked\",\"player_id\":\"café\",\"player_name\":\"\"}")? is .FleetMemberKicked(_)
+    assert kept<FleetPush>("{\"message\":\"plain\",\"action\":\"fleet_kicked\"}")? is .FleetKicked(_)
+    assert kept<FleetPush>("{\"action\":\"fleet_kicked\"}")? is .FleetKicked(_)
+    assert kept<FleetPush>("{\"message\":\"back\\\\slash\",\"action\":\"fleet_disbanded\"}")? is .FleetDisbanded(_)
+}

@@ -1,0 +1,328 @@
+namespace spacemolt.market
+
+@derive(std.Eq)
+pub enum Command {
+    AnalyzeMarket(AnalyzeMarket)
+    CancelOrder(CancelOrder)
+    CreateBuyOrder(CreateBuyOrder)
+    CreateSellOrder(CreateSellOrder)
+    EstimatePurchase(EstimatePurchase)
+    ModifyOrder(ModifyOrder)
+    SubscribeMarket(SubscribeMarket)
+    UnsubscribeMarket(UnsubscribeMarket)
+    ViewMarket(ViewMarket)
+    ViewOrders(ViewOrders)
+}
+
+pub fn Command.action(c: Command) -> str {
+    match c {
+        .AnalyzeMarket(_) => "analyze_market",
+        .CancelOrder(_) => "cancel_order",
+        .CreateBuyOrder(_) => "create_buy_order",
+        .CreateSellOrder(_) => "create_sell_order",
+        .EstimatePurchase(_) => "estimate_purchase",
+        .ModifyOrder(_) => "modify_order",
+        .SubscribeMarket(_) => "subscribe_market",
+        .UnsubscribeMarket(_) => "unsubscribe_market",
+        .ViewMarket(_) => "view_market",
+        .ViewOrders(_) => "view_orders",
+    }
+}
+
+pub fn Command.payload(c: Command) -> spacemolt.Json {
+    match c {
+        .AnalyzeMarket(x) => spacemolt.Json.of(x),
+        .CancelOrder(x) => spacemolt.Json.of(x),
+        .CreateBuyOrder(x) => spacemolt.Json.of(x),
+        .CreateSellOrder(x) => spacemolt.Json.of(x),
+        .EstimatePurchase(x) => spacemolt.Json.of(x),
+        .ModifyOrder(x) => spacemolt.Json.of(x),
+        .SubscribeMarket(x) => spacemolt.Json.of(x),
+        .UnsubscribeMarket(x) => spacemolt.Json.of(x),
+        .ViewMarket(x) => spacemolt.Json.of(x),
+        .ViewOrders(x) => spacemolt.Json.of(x),
+    }
+}
+
+pub fn Command.read(action: str, payload: spacemolt.Json) -> Option<Command> fails { std.json.Bad } {
+    match action {
+        "analyze_market" => .Some(.AnalyzeMarket(payload.read<AnalyzeMarket>()?)),
+        "cancel_order" => .Some(.CancelOrder(payload.read<CancelOrder>()?)),
+        "create_buy_order" => .Some(.CreateBuyOrder(payload.read<CreateBuyOrder>()?)),
+        "create_sell_order" => .Some(.CreateSellOrder(payload.read<CreateSellOrder>()?)),
+        "estimate_purchase" => .Some(.EstimatePurchase(payload.read<EstimatePurchase>()?)),
+        "modify_order" => .Some(.ModifyOrder(payload.read<ModifyOrder>()?)),
+        "subscribe_market" => .Some(.SubscribeMarket(payload.read<SubscribeMarket>()?)),
+        "unsubscribe_market" => .Some(.UnsubscribeMarket(payload.read<UnsubscribeMarket>()?)),
+        "view_market" => .Some(.ViewMarket(payload.read<ViewMarket>()?)),
+        "view_orders" => .Some(.ViewOrders(payload.read<ViewOrders>()?)),
+        _ => .None,
+    }
+}
+
+@derive(std.Eq, std.Json, Copy)
+pub struct AnalyzeMarket {}
+
+pub fn AnalyzeMarket.reply(body: spacemolt.Json) -> spacemolt.AnalyzeMarketResponse fails { std.json.Bad } { body.read<spacemolt.AnalyzeMarketResponse>()? }
+
+@derive(std.Eq, std.Json)
+pub struct CancelOrder {
+    @std.Json(omit_empty: true) pub order_id: Option<str> = .None
+    @std.Json(omit_empty: true) pub order_ids: Option<Vec<str>> = .None
+}
+
+pub fn CancelOrder.reply(body: spacemolt.Json) -> spacemolt.CancelOrderCommandResponse fails { std.json.Bad } { body.read<spacemolt.CancelOrderCommandResponse>()? }
+
+@derive(std.Eq, std.Json)
+pub struct CreateBuyOrder {
+    @std.Json(omit_empty: true) pub deliver_to: Option<CreateBuyOrder.DeliverTo> = .None
+    @std.Json(omit_empty: true) pub item_id: Option<str> = .None
+    @std.Json(omit_empty: true) pub orders: Option<Vec<CreateBuyOrder.Orders>> = .None
+    @std.Json(omit_empty: true) pub price_each: Option<spacemolt.Num> = .None
+    @std.Json(omit_empty: true) pub quantity: Option<spacemolt.Num> = .None
+}
+
+@derive(std.Eq, std.Show)
+pub enum CreateBuyOrder.Orders.DeliverTo {
+    Cargo
+    Storage
+    Unlisted(str)
+}
+
+pub fn CreateBuyOrder.Orders.DeliverTo.of(word: str) -> CreateBuyOrder.Orders.DeliverTo {
+    match word {
+        "cargo" => .Cargo,
+        "storage" => .Storage,
+        _ => .Unlisted(word.clone()),
+    }
+}
+
+pub fn CreateBuyOrder.Orders.DeliverTo.word(x: CreateBuyOrder.Orders.DeliverTo) -> str {
+    match x {
+        .Cargo => "cargo",
+        .Storage => "storage",
+        .Unlisted(word) => word.clone(),
+    }
+}
+
+impl std.Json for CreateBuyOrder.Orders.DeliverTo {
+    fn to_json(x: Self, mut out: [u8], mut at: u64) { x.word().to_json(mut out, mut at) }
+    fn from_json(bytes: [u8], mut at: u64) -> CreateBuyOrder.Orders.DeliverTo fails { std.json.Bad } { CreateBuyOrder.Orders.DeliverTo.from_json_at(bytes, mut at, 0)? }
+    fn from_json_at(bytes: [u8], mut at: u64, _depth: u64) -> CreateBuyOrder.Orders.DeliverTo fails { std.json.Bad } { CreateBuyOrder.Orders.DeliverTo.of(std.json.get_str(bytes, mut at)?) }
+    fn absent() -> CreateBuyOrder.Orders.DeliverTo fails { std.json.Bad } { fail std.json.Bad { at: 0, expected: "CreateBuyOrder.Orders.DeliverTo", found: .Missing } }
+}
+
+@derive(std.Eq, std.Json)
+pub struct CreateBuyOrder.Orders {
+    @std.Json(omit_empty: true) pub deliver_to: Option<CreateBuyOrder.Orders.DeliverTo> = .None
+    pub item_id: str
+    pub price_each: spacemolt.Num
+    pub quantity: spacemolt.Num
+}
+
+@derive(std.Eq, std.Show)
+pub enum CreateBuyOrder.DeliverTo {
+    Cargo
+    Storage
+    Unlisted(str)
+}
+
+pub fn CreateBuyOrder.DeliverTo.of(word: str) -> CreateBuyOrder.DeliverTo {
+    match word {
+        "cargo" => .Cargo,
+        "storage" => .Storage,
+        _ => .Unlisted(word.clone()),
+    }
+}
+
+pub fn CreateBuyOrder.DeliverTo.word(x: CreateBuyOrder.DeliverTo) -> str {
+    match x {
+        .Cargo => "cargo",
+        .Storage => "storage",
+        .Unlisted(word) => word.clone(),
+    }
+}
+
+impl std.Json for CreateBuyOrder.DeliverTo {
+    fn to_json(x: Self, mut out: [u8], mut at: u64) { x.word().to_json(mut out, mut at) }
+    fn from_json(bytes: [u8], mut at: u64) -> CreateBuyOrder.DeliverTo fails { std.json.Bad } { CreateBuyOrder.DeliverTo.from_json_at(bytes, mut at, 0)? }
+    fn from_json_at(bytes: [u8], mut at: u64, _depth: u64) -> CreateBuyOrder.DeliverTo fails { std.json.Bad } { CreateBuyOrder.DeliverTo.of(std.json.get_str(bytes, mut at)?) }
+    fn absent() -> CreateBuyOrder.DeliverTo fails { std.json.Bad } { fail std.json.Bad { at: 0, expected: "CreateBuyOrder.DeliverTo", found: .Missing } }
+}
+
+pub fn CreateBuyOrder.reply(body: spacemolt.Json) -> spacemolt.CreateBuyOrderCommandResponse fails { std.json.Bad } { body.read<spacemolt.CreateBuyOrderCommandResponse>()? }
+
+@derive(std.Eq, std.Json)
+pub struct CreateSellOrder {
+    @std.Json(omit_empty: true) pub item_id: Option<str> = .None
+    @std.Json(omit_empty: true) pub orders: Option<Vec<CreateSellOrder.Orders>> = .None
+    @std.Json(omit_empty: true) pub price_each: Option<spacemolt.Num> = .None
+    @std.Json(omit_empty: true) pub quantity: Option<spacemolt.Num> = .None
+}
+
+@derive(std.Eq, std.Json)
+pub struct CreateSellOrder.Orders {
+    pub item_id: str
+    pub price_each: spacemolt.Num
+    pub quantity: spacemolt.Num
+}
+
+pub fn CreateSellOrder.reply(body: spacemolt.Json) -> spacemolt.CreateSellOrderCommandResponse fails { std.json.Bad } { body.read<spacemolt.CreateSellOrderCommandResponse>()? }
+
+@derive(std.Eq, std.Json)
+pub struct EstimatePurchase {
+    pub item_id: str
+    pub quantity: spacemolt.Num
+}
+
+pub fn EstimatePurchase.reply(body: spacemolt.Json) -> spacemolt.EstimatePurchaseResponse fails { std.json.Bad } { body.read<spacemolt.EstimatePurchaseResponse>()? }
+
+@derive(std.Eq, std.Json)
+pub struct ModifyOrder {
+    @std.Json(omit_empty: true) pub order_id: Option<str> = .None
+    @std.Json(omit_empty: true) pub orders: Option<Vec<ModifyOrder.Orders>> = .None
+    @std.Json(omit_empty: true) pub price_each: Option<spacemolt.Num> = .None
+}
+
+@derive(std.Eq, std.Json)
+pub struct ModifyOrder.Orders {
+    pub new_price: spacemolt.Num
+    pub order_id: str
+}
+
+pub fn ModifyOrder.reply(body: spacemolt.Json) -> spacemolt.ModifyOrderCommandResponse fails { std.json.Bad } { body.read<spacemolt.ModifyOrderCommandResponse>()? }
+
+@derive(std.Eq, std.Json)
+pub struct SubscribeMarket {
+    @std.Json(omit_empty: true) pub base_id: Option<str> = .None
+}
+
+pub fn SubscribeMarket.reply(body: spacemolt.Json) -> spacemolt.SubscribeMarketResponse fails { std.json.Bad } { body.read<spacemolt.SubscribeMarketResponse>()? }
+
+@derive(std.Eq, std.Json)
+pub struct UnsubscribeMarket {
+    @std.Json(omit_empty: true) pub base_id: Option<str> = .None
+}
+
+pub fn UnsubscribeMarket.reply(body: spacemolt.Json) -> spacemolt.UnsubscribeMarketResponse fails { std.json.Bad } { body.read<spacemolt.UnsubscribeMarketResponse>()? }
+
+@derive(std.Eq, std.Json)
+pub struct ViewMarket {
+    @std.Json(omit_empty: true) pub base_id: Option<str> = .None
+    @std.Json(omit_empty: true) pub category: Option<str> = .None
+    @std.Json(omit_empty: true) pub company_store: Option<bool> = .None
+    @std.Json(omit_empty: true) pub item_id: Option<str> = .None
+    @std.Json(omit_empty: true) pub since: Option<spacemolt.Num> = .None
+}
+
+pub fn ViewMarket.reply(body: spacemolt.Json) -> spacemolt.ViewMarketResponse fails { std.json.Bad } { body.read<spacemolt.ViewMarketResponse>()? }
+
+@derive(std.Eq, std.Json)
+pub struct ViewOrders {
+    @std.Json(omit_empty: true) pub item_id: Option<str> = .None
+    @std.Json(omit_empty: true) pub order_type: Option<ViewOrders.OrderType> = .None
+    @std.Json(omit_empty: true) pub page: Option<spacemolt.Num> = .None
+    @std.Json(omit_empty: true) pub page_size: Option<spacemolt.Num> = .None
+    @std.Json(omit_empty: true) pub r#scope: Option<ViewOrders.Scope> = .None
+    @std.Json(omit_empty: true) pub search: Option<str> = .None
+    @std.Json(omit_empty: true) pub sort_by: Option<ViewOrders.SortBy> = .None
+    @std.Json(omit_empty: true) pub station_id: Option<str> = .None
+}
+
+@derive(std.Eq, std.Show)
+pub enum ViewOrders.SortBy {
+    Newest
+    Oldest
+    PriceAsc
+    PriceDesc
+    Unlisted(str)
+}
+
+pub fn ViewOrders.SortBy.of(word: str) -> ViewOrders.SortBy {
+    match word {
+        "newest" => .Newest,
+        "oldest" => .Oldest,
+        "price_asc" => .PriceAsc,
+        "price_desc" => .PriceDesc,
+        _ => .Unlisted(word.clone()),
+    }
+}
+
+pub fn ViewOrders.SortBy.word(x: ViewOrders.SortBy) -> str {
+    match x {
+        .Newest => "newest",
+        .Oldest => "oldest",
+        .PriceAsc => "price_asc",
+        .PriceDesc => "price_desc",
+        .Unlisted(word) => word.clone(),
+    }
+}
+
+impl std.Json for ViewOrders.SortBy {
+    fn to_json(x: Self, mut out: [u8], mut at: u64) { x.word().to_json(mut out, mut at) }
+    fn from_json(bytes: [u8], mut at: u64) -> ViewOrders.SortBy fails { std.json.Bad } { ViewOrders.SortBy.from_json_at(bytes, mut at, 0)? }
+    fn from_json_at(bytes: [u8], mut at: u64, _depth: u64) -> ViewOrders.SortBy fails { std.json.Bad } { ViewOrders.SortBy.of(std.json.get_str(bytes, mut at)?) }
+    fn absent() -> ViewOrders.SortBy fails { std.json.Bad } { fail std.json.Bad { at: 0, expected: "ViewOrders.SortBy", found: .Missing } }
+}
+
+@derive(std.Eq, std.Show)
+pub enum ViewOrders.Scope {
+    Personal
+    Faction
+    Unlisted(str)
+}
+
+pub fn ViewOrders.Scope.of(word: str) -> ViewOrders.Scope {
+    match word {
+        "personal" => .Personal,
+        "faction" => .Faction,
+        _ => .Unlisted(word.clone()),
+    }
+}
+
+pub fn ViewOrders.Scope.word(x: ViewOrders.Scope) -> str {
+    match x {
+        .Personal => "personal",
+        .Faction => "faction",
+        .Unlisted(word) => word.clone(),
+    }
+}
+
+impl std.Json for ViewOrders.Scope {
+    fn to_json(x: Self, mut out: [u8], mut at: u64) { x.word().to_json(mut out, mut at) }
+    fn from_json(bytes: [u8], mut at: u64) -> ViewOrders.Scope fails { std.json.Bad } { ViewOrders.Scope.from_json_at(bytes, mut at, 0)? }
+    fn from_json_at(bytes: [u8], mut at: u64, _depth: u64) -> ViewOrders.Scope fails { std.json.Bad } { ViewOrders.Scope.of(std.json.get_str(bytes, mut at)?) }
+    fn absent() -> ViewOrders.Scope fails { std.json.Bad } { fail std.json.Bad { at: 0, expected: "ViewOrders.Scope", found: .Missing } }
+}
+
+@derive(std.Eq, std.Show)
+pub enum ViewOrders.OrderType {
+    Buy
+    Sell
+    Unlisted(str)
+}
+
+pub fn ViewOrders.OrderType.of(word: str) -> ViewOrders.OrderType {
+    match word {
+        "buy" => .Buy,
+        "sell" => .Sell,
+        _ => .Unlisted(word.clone()),
+    }
+}
+
+pub fn ViewOrders.OrderType.word(x: ViewOrders.OrderType) -> str {
+    match x {
+        .Buy => "buy",
+        .Sell => "sell",
+        .Unlisted(word) => word.clone(),
+    }
+}
+
+impl std.Json for ViewOrders.OrderType {
+    fn to_json(x: Self, mut out: [u8], mut at: u64) { x.word().to_json(mut out, mut at) }
+    fn from_json(bytes: [u8], mut at: u64) -> ViewOrders.OrderType fails { std.json.Bad } { ViewOrders.OrderType.from_json_at(bytes, mut at, 0)? }
+    fn from_json_at(bytes: [u8], mut at: u64, _depth: u64) -> ViewOrders.OrderType fails { std.json.Bad } { ViewOrders.OrderType.of(std.json.get_str(bytes, mut at)?) }
+    fn absent() -> ViewOrders.OrderType fails { std.json.Bad } { fail std.json.Bad { at: 0, expected: "ViewOrders.OrderType", found: .Missing } }
+}
+
+pub fn ViewOrders.reply(body: spacemolt.Json) -> spacemolt.ViewOrdersResponse fails { std.json.Bad } { body.read<spacemolt.ViewOrdersResponse>()? }

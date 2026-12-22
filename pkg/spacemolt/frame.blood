@@ -1,0 +1,155 @@
+namespace spacemolt
+
+@derive(std.Eq, std.Show, Copy)
+pub enum Kind {
+    Query
+    Mutation
+}
+
+@derive(std.Eq)
+pub struct ActionInfo {
+    pub tool: str
+    pub action: str
+    pub kind: Kind
+}
+
+pub fn Command.kind(c: Command) -> Kind {
+    let tool = c.tool()
+    let action = c.action()
+    for info in ACTIONS { if info.action == action && info.tool == tool { return info.kind } }
+    .Mutation
+}
+
+@derive(std.Eq, std.Json)
+pub struct Request {
+    pub tool: str
+    pub action: str
+    @std.Json(omit_empty: true) pub payload: Option<Json> = .None
+    @std.Json(omit_empty: true) pub request_id: Option<str> = .None
+}
+
+pub fn Request.of(command: Command, request_id: str) -> Request {
+    let payload = command.payload()
+    Request {
+        tool: command.tool(),
+        action: command.action(),
+        payload: if payload.view() == "{}" { .None } else { .Some(payload) },
+        request_id: .Some(request_id.clone()),
+    }
+}
+
+pub fn Request.command(r: Request) -> Option<Command> fails { std.json.Bad } {
+    let payload = if r.payload is .Some(p) { p.clone() } else { Json.empty() }
+    Command.read(r.tool, r.action, payload)?
+}
+
+@derive(std.Eq, std.Json, std.Show)
+pub struct Frame {
+    pub r#type: str
+    @std.Json(omit_empty: true) pub request_id: Option<str> = .None
+    @std.Json(omit_empty: true) pub payload: Option<Json> = .None
+}
+
+@derive(std.Eq, std.Show)
+pub struct Refused {
+    pub line: u64
+    pub bytes: u64
+    pub why: std.json.Bad
+}
+
+@derive(std.Eq, std.Show)
+pub struct Batch {
+    pub frames: Vec<Frame>
+    pub refused: Vec<Refused>
+}
+
+pub fn Batch.read(message: str) -> Batch {
+    let read = Batch { frames: [], refused: [] }
+    let from: u64 = 0
+    let line: u64 = 0
+    while from < message.len() {
+        let end = std.bytes.find_byte(message, from, message.len(), '\n')
+        if end > from {
+            let text: view str = message[from..end]
+            let decoded = try std.json.decode<Frame>(text)
+            match move decoded {
+                .Ok(frame) => read.frames.push(move frame),
+                .Err(why) => read.refused.push(Refused { line, bytes: end - from, why }),
+            }
+        }
+        from = end + 1
+        line += 1
+    }
+    read
+}
+
+pub fn Batch.write(frames: [Frame]) -> str {
+    let out = ""
+    for i in 0..frames.len() {
+        if i > 0 { out.push("\n") }
+        out.push(std.json.encode(frames[i]))
+    }
+    out
+}
+
+@derive(std.Eq, std.Json)
+pub struct ResultBody {
+    @std.Json(omit_empty: true) pub result: Option<Json> = .None
+    @std.Json(rename: "structuredContent", omit_empty: true) pub structured: Option<Json> = .None
+}
+
+@derive(std.Eq)
+pub enum Message {
+    Welcome(WelcomePayload)
+    LoggedIn(LoggedInPayload)
+    Registered(RegisteredPayload)
+    Result(ResultBody)
+    ActionResult(NotificationActionResult)
+    ActionError(NotificationActionError)
+    Error(NotificationError)
+    Push(Push)
+}
+
+pub fn Message.kind(m: Message) -> str {
+    match m {
+        .Welcome(_) => "welcome",
+        .LoggedIn(_) => "logged_in",
+        .Registered(_) => "registered",
+        .Result(_) => "result",
+        .ActionResult(_) => "action_result",
+        .ActionError(_) => "action_error",
+        .Error(_) => "error",
+        .Push(p) => p.kind(),
+    }
+}
+
+pub fn Message.payload(m: Message) -> Json {
+    match m {
+        .Welcome(x) => Json.of(x),
+        .LoggedIn(x) => Json.of(x),
+        .Registered(x) => Json.of(x),
+        .Result(x) => Json.of(x),
+        .ActionResult(x) => Json.of(x),
+        .ActionError(x) => Json.of(x),
+        .Error(x) => Json.of(x),
+        .Push(p) => p.payload(),
+    }
+}
+
+pub fn Message.frame(m: Message, request_id: Option<str>) -> Frame {
+    Frame { r#type: m.kind(), request_id: request_id.clone(), payload: .Some(m.payload()) }
+}
+
+pub fn Frame.message(f: Frame) -> Message fails { std.json.Bad } {
+    let payload = if f.payload is .Some(p) { p.clone() } else { Json.empty() }
+    match f.r#type {
+        "welcome" => .Welcome(payload.read<WelcomePayload>()?),
+        "logged_in" => .LoggedIn(payload.read<LoggedInPayload>()?),
+        "registered" => .Registered(payload.read<RegisteredPayload>()?),
+        "result" => .Result(payload.read<ResultBody>()?),
+        "action_result" => .ActionResult(payload.read<NotificationActionResult>()?),
+        "action_error" => .ActionError(payload.read<NotificationActionError>()?),
+        "error" => .Error(payload.read<NotificationError>()?),
+        _ => .Push(Push.read(f.r#type, payload)?),
+    }
+}

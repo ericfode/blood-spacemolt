@@ -1,0 +1,70 @@
+namespace spacemolt
+
+test "generated types 1081 to 1100 read and write back" {
+    let _ = kept<NotificationPlayerDied>("{\"cause\":\"police\",\"clone_cost\":2.5,\"combat_log\":{\"attacker_ship\":\"back\\\\slash\",\"combat_rounds\":1700000000000,\"death_location\":\"\",\"death_system\":\"plain\",\"hull_damage\":-3,\"message\":\"two\\nlines\",\"shield_damage\":0,\"total_damage\":1700000000000,\"weapons_used\":{\"key\":0.125}},\"insurance_payout\":7,\"killer_id\":\"with \\\"quotes\\\"\",\"killer_name\":\"two\\nlines\",\"respawn_base\":\"back\\\\slash\",\"self_destruct_fee\":1700000000000,\"ship_lost\":\"\",\"wreck_id\":\"plain\",\"wreck_poi_id\":\"with \\\"quotes\\\"\",\"wreck_poi_name\":\"two\\nlines\",\"wreck_suppressed\":false,\"wreck_system_id\":\"café\",\"wreck_system_name\":\"\"}")?
+    let _ = kept<NotificationPlayerDied>("{\"clone_cost\":7,\"insurance_payout\":-3,\"respawn_base\":\"two\\nlines\",\"ship_lost\":\"back\\\\slash\"}")?
+    let _ = kept<NotificationPlayerKill>("{\"victim\":\"with \\\"quotes\\\"\",\"wreck_has_cargo\":true,\"wreck_has_modules\":false,\"wreck_id\":\"café\",\"wreck_poi_id\":\"\",\"wreck_poi_name\":\"plain\",\"wreck_system_id\":\"with \\\"quotes\\\"\",\"wreck_system_name\":\"two\\nlines\"}")?
+    let _ = kept<NotificationPlayerKill>("{\"victim\":\"back\\\\slash\"}")?
+    let _ = kept<NotificationPrizeUpdate>("{\"destination_base_id\":\"with \\\"quotes\\\"\",\"message\":\"two\\nlines\",\"poi_id\":\"back\\\\slash\",\"prize_id\":\"café\",\"ship_class\":\"\",\"ship_id\":\"plain\",\"ship_name\":\"with \\\"quotes\\\"\",\"status\":\"claimed\",\"system_id\":\"back\\\\slash\",\"wait_reason\":\"no_route\",\"wreck_id\":\"\"}")?
+    let _ = kept<NotificationPrizeUpdate>("{\"message\":\"plain\",\"prize_id\":\"with \\\"quotes\\\"\",\"ship_class\":\"two\\nlines\",\"ship_id\":\"back\\\\slash\",\"status\":\"in_transit\"}")?
+    let _ = kept<NotificationRanchPoached>("{\"herd_left\":-3,\"killer_id\":\"two\\nlines\",\"killer_name\":\"back\\\\slash\",\"message\":\"café\",\"poi_id\":\"\",\"poi_name\":\"plain\",\"ranch_id\":\"with \\\"quotes\\\"\",\"ranch_name\":\"two\\nlines\",\"species_id\":\"back\\\\slash\",\"species_name\":\"café\",\"system_id\":\"\"}")?
+    let _ = kept<NotificationRanchPoached>("{\"herd_left\":7,\"killer_id\":\"with \\\"quotes\\\"\",\"killer_name\":\"two\\nlines\",\"message\":\"back\\\\slash\",\"poi_id\":\"café\",\"poi_name\":\"\",\"ranch_id\":\"plain\",\"ranch_name\":\"with \\\"quotes\\\"\",\"species_id\":\"two\\nlines\",\"species_name\":\"back\\\\slash\",\"system_id\":\"café\"}")?
+    let _ = kept<NotificationReconnected>("{\"message\":\"with \\\"quotes\\\"\",\"ticks_remaining\":2.5,\"was_pilotless\":false}")?
+    let _ = kept<NotificationReconnected>("{\"message\":\"café\",\"ticks_remaining\":0.125,\"was_pilotless\":true}")?
+    let _ = kept<NotificationRefueledBy>("{\"fuel\":-3,\"fuel_max\":2.5,\"fuel_now\":0,\"source_player_id\":\"café\",\"source_username\":\"\"}")?
+    let _ = kept<NotificationRefueledBy>("{\"fuel\":7,\"fuel_max\":-3,\"fuel_now\":2.5,\"source_player_id\":\"back\\\\slash\",\"source_username\":\"café\"}")?
+    let _ = kept<NotificationRepairedBy>("{\"hull\":-3,\"max_hull\":2.5,\"repaired\":0,\"source_player_id\":\"café\",\"source_username\":\"\"}")?
+    let _ = kept<NotificationRepairedBy>("{\"hull\":7,\"max_hull\":-3,\"repaired\":2.5,\"source_player_id\":\"back\\\\slash\",\"source_username\":\"café\"}")?
+    let _ = kept<NotificationScanDetected>("{\"message\":\"with \\\"quotes\\\"\",\"revealed_info\":[\"two\\nlines\"],\"scanner_id\":\"back\\\\slash\",\"scanner_ship_class\":\"café\",\"scanner_username\":\"\"}")?
+    let _ = kept<NotificationScanDetected>("{\"message\":\"plain\",\"revealed_info\":[],\"scanner_id\":\"with \\\"quotes\\\"\",\"scanner_username\":\"two\\nlines\"}")?
+    let _ = kept<NotificationServerRestartWarning>("{\"message\":\"with \\\"quotes\\\"\",\"seconds_until_restart\":2.5,\"target_version\":\"back\\\\slash\"}")?
+    let _ = kept<NotificationServerRestartWarning>("{\"message\":\"café\",\"seconds_until_restart\":0.125}")?
+    let _ = kept<NotificationSettingsResponse>("{\"action\":\"with \\\"quotes\\\"\",\"channels\":[{\"channel\":\"two\\nlines\",\"description\":\"back\\\\slash\",\"message_types\":[\"café\"],\"muted\":false}],\"message\":\"plain\",\"muted\":[\"with \\\"quotes\\\"\"]}")?
+    let _ = kept<NotificationSettingsResponse>("{\"action\":\"two\\nlines\",\"channels\":[],\"message\":\"back\\\\slash\",\"muted\":[]}")?
+}
+
+test "generated types 1101 to 1120 read and write back" {
+    let _ = kept<NotificationShipCaptured>("{\"battle_id\":\"with \\\"quotes\\\"\",\"boarding_operation_id\":\"two\\nlines\",\"captor_id\":\"back\\\\slash\",\"captor_kind\":\"pirate\",\"captor_username\":\"\",\"former_owner_id\":\"plain\",\"former_owner_username\":\"with \\\"quotes\\\"\",\"prize_id\":\"two\\nlines\",\"prize_poi_id\":\"back\\\\slash\",\"prize_poi_name\":\"café\",\"prize_system_id\":\"\",\"prize_system_name\":\"plain\",\"ship_class\":\"with \\\"quotes\\\"\",\"ship_id\":\"two\\nlines\",\"tick\":0}")?
+    let _ = kept<NotificationShipCaptured>("{\"battle_id\":\"café\",\"boarding_operation_id\":\"\",\"captor_id\":\"plain\",\"captor_username\":\"with \\\"quotes\\\"\",\"former_owner_id\":\"two\\nlines\",\"former_owner_username\":\"back\\\\slash\",\"ship_class\":\"café\",\"ship_id\":\"\",\"tick\":7}")?
+    let _ = kept<NotificationShipCommissionComplete>("{\"base_id\":\"with \\\"quotes\\\"\",\"base_name\":\"two\\nlines\",\"commission_id\":\"back\\\\slash\",\"ship_class\":\"café\",\"ship_id\":\"\",\"ship_name\":\"plain\",\"tick\":-3}")?
+    let _ = kept<NotificationShipCommissionComplete>("{\"base_id\":\"two\\nlines\",\"base_name\":\"back\\\\slash\",\"commission_id\":\"café\",\"ship_class\":\"\",\"ship_id\":\"plain\",\"ship_name\":\"with \\\"quotes\\\"\",\"tick\":2.5}")?
+    let _ = kept<NotificationSkillLevelUp>("{\"new_level\":-3,\"skill_id\":\"two\\nlines\",\"xp_gained\":0}")?
+    let _ = kept<NotificationSkillLevelUp>("{\"new_level\":1700000000000,\"skill_id\":\"\"}")?
+    let _ = kept<NotificationStationRepaired>("{\"base_id\":\"with \\\"quotes\\\"\",\"base_name\":\"two\\nlines\",\"system_id\":\"back\\\\slash\"}")?
+    let _ = kept<NotificationStationRepaired>("{\"base_id\":\"café\",\"base_name\":\"\",\"system_id\":\"plain\"}")?
+    let _ = kept<NotificationTradeCancelled>("{\"message\":\"with \\\"quotes\\\"\",\"trade_id\":\"two\\nlines\"}")?
+    let _ = kept<NotificationTradeCancelled>("{\"message\":\"back\\\\slash\",\"trade_id\":\"café\"}")?
+    let _ = kept<NotificationTradeComplete>("{\"buyer_faction_id\":\"with \\\"quotes\\\"\",\"credits\":2.5,\"labor_cost\":0,\"message\":\"café\",\"paid_credits\":0.125,\"pass_until_tick\":7,\"seller_faction_id\":\"with \\\"quotes\\\"\",\"station_id\":\"two\\nlines\",\"trade_id\":\"back\\\\slash\",\"transfer_tax\":1700000000000,\"your_credits\":0.125,\"your_faction_credits\":7}")?
+    let _ = kept<NotificationTradeComplete>("{\"message\":\"with \\\"quotes\\\"\",\"trade_id\":\"two\\nlines\"}")?
+    let _ = kept<NotificationTradeDeclined>("{\"message\":\"with \\\"quotes\\\"\",\"trade_id\":\"two\\nlines\"}")?
+    let _ = kept<NotificationTradeDeclined>("{\"message\":\"back\\\\slash\",\"trade_id\":\"café\"}")?
+    let _ = kept<NotificationTradeOfferReceived>("{\"buyer_faction_id\":\"with \\\"quotes\\\"\",\"expires_at\":\"two\\nlines\",\"expires_tick\":0,\"hold\":true,\"labor_cost\":0.125,\"note\":\"plain\",\"offer_credits\":-3,\"offer_items\":[{\"any\":[1,\"two\",null]}],\"offer_safe_passage\":true,\"offerer_id\":\"back\\\\slash\",\"offerer_name\":\"café\",\"pass_until_ticks\":0.125,\"request_credits\":7,\"request_items\":[{\"any\":[1,\"two\",null]}],\"seller_faction_id\":\"with \\\"quotes\\\"\",\"station_id\":\"two\\nlines\",\"trade_id\":\"back\\\\slash\",\"transfer_tax\":1700000000000}")?
+    let _ = kept<NotificationTradeOfferReceived>("{\"offerer_id\":\"\",\"trade_id\":\"plain\"}")?
+    let _ = kept<ObjectiveInfo>("{\"description\":\"with \\\"quotes\\\"\",\"eligible_players\":[\"two\\nlines\"],\"item_id\":\"back\\\\slash\",\"participants\":[\"café\"],\"quantity\":0.125,\"system_id\":\"plain\",\"system_name\":\"with \\\"quotes\\\"\",\"target_base_id\":\"two\\nlines\",\"target_base_name\":\"back\\\\slash\",\"target_player\":\"café\",\"target_player_id\":\"\",\"type\":\"plain\"}")?
+    let _ = kept<ObjectiveInfo>("{\"description\":\"with \\\"quotes\\\"\",\"type\":\"two\\nlines\"}")?
+    let _ = kept<ObjectiveProgressInfo>("{\"completed\":false,\"current\":2.5,\"description\":\"back\\\\slash\",\"eligible_players\":[\"café\"],\"in_cargo\":0.125,\"in_storage\":7,\"item_id\":\"with \\\"quotes\\\"\",\"item_name\":\"two\\nlines\",\"participants\":[\"back\\\\slash\"],\"required\":1700000000000,\"system_id\":\"\",\"system_name\":\"plain\",\"target_base\":\"with \\\"quotes\\\"\",\"target_base_name\":\"two\\nlines\",\"target_player\":\"back\\\\slash\",\"target_player_id\":\"café\",\"type\":\"\"}")?
+    let _ = kept<ObjectiveProgressInfo>("{\"completed\":true,\"current\":-3,\"description\":\"two\\nlines\",\"required\":0,\"type\":\"café\"}")?
+}
+
+test "generated types 1121 to 1140 read and write back" {
+    let _ = kept<OkAutoDock>("{\"message\":\"with \\\"quotes\\\"\",\"type\":\"auto_dock\"}")?
+    let _ = kept<OkAutoDock>("{\"type\":\"auto_dock\"}")?
+    let _ = kept<OkAutoUndock>("{\"message\":\"with \\\"quotes\\\"\",\"type\":\"auto_undock\"}")?
+    let _ = kept<OkAutoUndock>("{\"type\":\"auto_undock\"}")?
+    let _ = kept<OkEmergencyWarpStabilizer>("{\"message\":\"with \\\"quotes\\\"\",\"type\":\"emergency_warp_stabilizer_activated\",\"home_base\":\"back\\\\slash\",\"hull\":1700000000000,\"max_hull\":0.125}")?
+    let _ = kept<OkEmergencyWarpStabilizer>("{\"type\":\"emergency_warp_stabilizer_activated\",\"home_base\":\"with \\\"quotes\\\"\",\"hull\":2.5,\"max_hull\":0}")?
+    let _ = kept<OkEspionageBody>("{\"message\":\"with \\\"quotes\\\"\",\"action\":\"espionage\",\"arrival_tick\":0}")?
+    let _ = kept<OkEspionageBody>("{\"action\":\"espionage\",\"arrival_tick\":0.125}")?
+    let _ = kept<OkFleetDocked>("{\"message\":\"with \\\"quotes\\\"\",\"action\":\"fleet_dock\",\"base\":\"back\\\\slash\",\"base_id\":\"café\"}")?
+    let _ = kept<OkFleetDocked>("{\"action\":\"fleet_dock\",\"base\":\"plain\",\"base_id\":\"with \\\"quotes\\\"\"}")?
+    let _ = kept<OkFleetJumpStarted>("{\"message\":\"with \\\"quotes\\\"\",\"action\":\"fleet_jump\",\"destination\":\"back\\\\slash\",\"destination_name\":\"café\",\"arrival_tick\":0.125}")?
+    let _ = kept<OkFleetJumpStarted>("{\"action\":\"fleet_jump\",\"destination\":\"with \\\"quotes\\\"\",\"arrival_tick\":2.5}")?
+    let _ = kept<OkFleetTravelStarted>("{\"message\":\"with \\\"quotes\\\"\",\"action\":\"fleet_travel\",\"destination\":\"back\\\\slash\",\"destination_name\":\"café\",\"arrival_tick\":0.125}")?
+    let _ = kept<OkFleetTravelStarted>("{\"action\":\"fleet_travel\",\"destination\":\"with \\\"quotes\\\"\",\"arrival_tick\":2.5}")?
+    let _ = kept<OkFleetUndocked>("{\"message\":\"with \\\"quotes\\\"\",\"action\":\"fleet_undock\"}")?
+    let _ = kept<OkFleetUndocked>("{\"action\":\"fleet_undock\"}")?
+    let _ = kept<OkJumpStarted>("{\"message\":\"with \\\"quotes\\\"\",\"action\":\"jump\",\"destination\":\"back\\\\slash\",\"destination_name\":\"café\",\"arrival_tick\":0.125,\"is_wormhole\":true}")?
+    let _ = kept<OkJumpStarted>("{\"action\":\"jump\",\"destination\":\"two\\nlines\",\"arrival_tick\":0,\"is_wormhole\":true}")?
+    let _ = kept<OkMessageOnly>("{\"message\":\"with \\\"quotes\\\"\"}")?
+    let _ = kept<OkMessageOnly>("{\"message\":\"two\\nlines\"}")?
+}

@@ -1,0 +1,94 @@
+namespace spacemolt.transfer
+
+@derive(std.Eq)
+pub enum Command {
+    GetTrades(GetTrades)
+    TradeAccept(TradeAccept)
+    TradeCancel(TradeCancel)
+    TradeDecline(TradeDecline)
+    TradeOffer(TradeOffer)
+}
+
+pub fn Command.action(c: Command) -> str {
+    match c {
+        .GetTrades(_) => "get_trades",
+        .TradeAccept(_) => "trade_accept",
+        .TradeCancel(_) => "trade_cancel",
+        .TradeDecline(_) => "trade_decline",
+        .TradeOffer(_) => "trade_offer",
+    }
+}
+
+pub fn Command.payload(c: Command) -> spacemolt.Json {
+    match c {
+        .GetTrades(x) => spacemolt.Json.of(x),
+        .TradeAccept(x) => spacemolt.Json.of(x),
+        .TradeCancel(x) => spacemolt.Json.of(x),
+        .TradeDecline(x) => spacemolt.Json.of(x),
+        .TradeOffer(x) => spacemolt.Json.of(x),
+    }
+}
+
+pub fn Command.read(action: str, payload: spacemolt.Json) -> Option<Command> fails { std.json.Bad } {
+    match action {
+        "get_trades" => .Some(.GetTrades(payload.read<GetTrades>()?)),
+        "trade_accept" => .Some(.TradeAccept(payload.read<TradeAccept>()?)),
+        "trade_cancel" => .Some(.TradeCancel(payload.read<TradeCancel>()?)),
+        "trade_decline" => .Some(.TradeDecline(payload.read<TradeDecline>()?)),
+        "trade_offer" => .Some(.TradeOffer(payload.read<TradeOffer>()?)),
+        _ => .None,
+    }
+}
+
+@derive(std.Eq, std.Json, Copy)
+pub struct GetTrades {}
+
+pub fn GetTrades.reply(body: spacemolt.Json) -> spacemolt.GetTradesResponse fails { std.json.Bad } { body.read<spacemolt.GetTradesResponse>()? }
+
+@derive(std.Eq, std.Json)
+pub struct TradeAccept {
+    pub trade_id: str
+}
+
+pub fn TradeAccept.reply(body: spacemolt.Json) -> spacemolt.TradeAcceptResponse fails { std.json.Bad } { body.read<spacemolt.TradeAcceptResponse>()? }
+
+@derive(std.Eq, std.Json)
+pub struct TradeCancel {
+    pub trade_id: str
+}
+
+pub fn TradeCancel.reply(body: spacemolt.Json) -> spacemolt.MessageResponse fails { std.json.Bad } { body.read<spacemolt.MessageResponse>()? }
+
+@derive(std.Eq, std.Json)
+pub struct TradeDecline {
+    pub trade_id: str
+}
+
+pub fn TradeDecline.reply(body: spacemolt.Json) -> spacemolt.MessageResponse fails { std.json.Bad } { body.read<spacemolt.MessageResponse>()? }
+
+@derive(std.Eq, std.Json)
+pub struct TradeOffer {
+    @std.Json(omit_empty: true) pub hold: Option<bool> = .None
+    @std.Json(omit_empty: true) pub note: Option<str> = .None
+    @std.Json(omit_empty: true) pub offer_credits: Option<spacemolt.Num> = .None
+    @std.Json(omit_empty: true) pub offer_items: Option<Vec<TradeOffer.OfferItems>> = .None
+    @std.Json(omit_empty: true) pub offer_safe_passage: Option<bool> = .None
+    @std.Json(omit_empty: true) pub request_credits: Option<spacemolt.Num> = .None
+    @std.Json(omit_empty: true) pub request_items: Option<Vec<TradeOffer.RequestItems>> = .None
+    @std.Json(omit_empty: true) pub station_id: Option<str> = .None
+    pub target: str
+}
+
+@derive(std.Eq, std.Json)
+pub struct TradeOffer.RequestItems {
+    @std.Json(omit_empty: true) pub item_id: Option<str> = .None
+    @std.Json(omit_empty: true) pub quantity: Option<spacemolt.Num> = .None
+}
+
+@derive(std.Eq, std.Json)
+pub struct TradeOffer.OfferItems {
+    @std.Json(omit_empty: true) pub item_id: Option<str> = .None
+    @std.Json(omit_empty: true) pub quantity: Option<spacemolt.Num> = .None
+}
+
+pub fn TradeOffer.reply(body: spacemolt.Json) -> spacemolt.TradeOfferResponse fails { std.json.Bad } { body.read<spacemolt.TradeOfferResponse>()? }

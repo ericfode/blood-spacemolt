@@ -1,0 +1,11 @@
+{
+  "name": "blood-spacemolt-generator",
+  "private": true,
+  "type": "module",
+  "scripts": { "generate": "bun generate.ts", "check": "tsc -p . && bun generate.ts --check" },
+  "devDependencies": {
+    "@spacemolt/lib": "24.0.0",
+    "@types/node": "22.19.1",
+    "typescript": "5.9.3"
+  }
+}

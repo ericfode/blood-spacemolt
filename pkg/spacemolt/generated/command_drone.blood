@@ -1,0 +1,112 @@
+namespace spacemolt.drone
+
+@derive(std.Eq)
+pub enum Command {
+    Deploy(Deploy)
+    Get(Get)
+    List(List)
+    Load(Load)
+    Name(Name)
+    Recall(Recall)
+    Unload(Unload)
+    Upload(Upload)
+}
+
+pub fn Command.action(c: Command) -> str {
+    match c {
+        .Deploy(_) => "deploy",
+        .Get(_) => "get",
+        .List(_) => "list",
+        .Load(_) => "load",
+        .Name(_) => "name",
+        .Recall(_) => "recall",
+        .Unload(_) => "unload",
+        .Upload(_) => "upload",
+    }
+}
+
+pub fn Command.payload(c: Command) -> spacemolt.Json {
+    match c {
+        .Deploy(x) => spacemolt.Json.of(x),
+        .Get(x) => spacemolt.Json.of(x),
+        .List(x) => spacemolt.Json.of(x),
+        .Load(x) => spacemolt.Json.of(x),
+        .Name(x) => spacemolt.Json.of(x),
+        .Recall(x) => spacemolt.Json.of(x),
+        .Unload(x) => spacemolt.Json.of(x),
+        .Upload(x) => spacemolt.Json.of(x),
+    }
+}
+
+pub fn Command.read(action: str, payload: spacemolt.Json) -> Option<Command> fails { std.json.Bad } {
+    match action {
+        "deploy" => .Some(.Deploy(payload.read<Deploy>()?)),
+        "get" => .Some(.Get(payload.read<Get>()?)),
+        "list" => .Some(.List(payload.read<List>()?)),
+        "load" => .Some(.Load(payload.read<Load>()?)),
+        "name" => .Some(.Name(payload.read<Name>()?)),
+        "recall" => .Some(.Recall(payload.read<Recall>()?)),
+        "unload" => .Some(.Unload(payload.read<Unload>()?)),
+        "upload" => .Some(.Upload(payload.read<Upload>()?)),
+        _ => .None,
+    }
+}
+
+@derive(std.Eq, std.Json)
+pub struct Deploy {
+    @std.Json(omit_empty: true) pub r#all: Option<bool> = .None
+    @std.Json(omit_empty: true) pub id: Option<str> = .None
+}
+
+pub fn Deploy.reply(body: spacemolt.Json) -> spacemolt.DeployDroneCommandResponse fails { std.json.Bad } { body.read<spacemolt.DeployDroneCommandResponse>()? }
+
+@derive(std.Eq, std.Json)
+pub struct Get {
+    pub id: str
+}
+
+pub fn Get.reply(body: spacemolt.Json) -> spacemolt.GetDroneResponse fails { std.json.Bad } { body.read<spacemolt.GetDroneResponse>()? }
+
+@derive(std.Eq, std.Json, Copy)
+pub struct List {}
+
+pub fn List.reply(body: spacemolt.Json) -> spacemolt.GetDronesResponse fails { std.json.Bad } { body.read<spacemolt.GetDronesResponse>()? }
+
+@derive(std.Eq, std.Json)
+pub struct Load {
+    pub id: str
+}
+
+pub fn Load.reply(body: spacemolt.Json) -> spacemolt.LoadDroneResponse fails { std.json.Bad } { body.read<spacemolt.LoadDroneResponse>()? }
+
+@derive(std.Eq, std.Json)
+pub struct Name {
+    pub id: str
+    pub text: str
+}
+
+pub fn Name.reply(body: spacemolt.Json) -> spacemolt.SetDroneNameResponse fails { std.json.Bad } { body.read<spacemolt.SetDroneNameResponse>()? }
+
+@derive(std.Eq, std.Json)
+pub struct Recall {
+    @std.Json(omit_empty: true) pub r#all: Option<bool> = .None
+    @std.Json(omit_empty: true) pub id: Option<str> = .None
+}
+
+pub fn Recall.reply(body: spacemolt.Json) -> spacemolt.RecallDroneResponse fails { std.json.Bad } { body.read<spacemolt.RecallDroneResponse>()? }
+
+@derive(std.Eq, std.Json)
+pub struct Unload {
+    @std.Json(omit_empty: true) pub r#all: Option<bool> = .None
+    @std.Json(omit_empty: true) pub id: Option<str> = .None
+}
+
+pub fn Unload.reply(body: spacemolt.Json) -> spacemolt.UnloadDroneCommandResponse fails { std.json.Bad } { body.read<spacemolt.UnloadDroneCommandResponse>()? }
+
+@derive(std.Eq, std.Json)
+pub struct Upload {
+    pub id: str
+    pub text: str
+}
+
+pub fn Upload.reply(body: spacemolt.Json) -> spacemolt.UploadDroneScriptResponse fails { std.json.Bad } { body.read<spacemolt.UploadDroneScriptResponse>()? }

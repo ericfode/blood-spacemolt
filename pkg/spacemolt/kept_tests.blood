@@ -1,0 +1,22 @@
+namespace spacemolt
+
+priv fn kept<T: std.Json>(text: str) -> T needs { std.test.Asserts } fails { std.json.Bad } {
+    let read = std.json.decode<T>(text)?
+    std.test.assert_eq("round trip", std.json.encode(read), text)
+    read
+}
+
+priv fn command_kept(text: str) needs { std.test.Asserts } fails { std.json.Bad } {
+    let request = std.json.decode<Request>(text)?
+    let command = request.command()?
+    assert command is .Some(_)
+    if command is .Some(c) { std.test.assert_eq("command", std.json.encode(Request.of(c, "r1")), text) }
+}
+
+priv fn push_kept(text: str) needs { std.test.Asserts } fails { std.json.Bad } {
+    let batch = Batch.read(text)
+    assert batch.refused.is_empty() && batch.frames.len() == 1
+    let message = batch.frames[0].message()?
+    if message is .Push(push) { assert !(push is .Unlisted { .. }) } else { std.test.fail_msg("not a push") }
+    std.test.assert_eq("push", std.json.encode(message.frame(.None)), text)
+}

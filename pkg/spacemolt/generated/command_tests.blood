@@ -1,0 +1,653 @@
+namespace spacemolt
+
+test "generated commands 1 to 20 read and write back" {
+    command_kept("{\"tool\":\"spacemolt\",\"action\":\"abandon_mission\",\"payload\":{\"id\":\"with \\\"quotes\\\"\"},\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt\",\"action\":\"abandon_mission\",\"payload\":{\"id\":\"two\\nlines\"},\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt\",\"action\":\"accept_mission\",\"payload\":{\"id\":\"with \\\"quotes\\\"\",\"template_id\":\"two\\nlines\"},\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt\",\"action\":\"accept_mission\",\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt\",\"action\":\"attack\",\"payload\":{\"id\":\"with \\\"quotes\\\"\"},\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt\",\"action\":\"attack\",\"payload\":{\"id\":\"two\\nlines\"},\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt\",\"action\":\"buy\",\"payload\":{\"auto_list\":false,\"deliver_to\":\"cargo\",\"id\":\"back\\\\slash\",\"quantity\":1700000000000},\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt\",\"action\":\"buy\",\"payload\":{\"id\":\"\",\"quantity\":7},\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt\",\"action\":\"cloak\",\"payload\":{\"enable\":false,\"quantity\":2.5},\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt\",\"action\":\"cloak\",\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt\",\"action\":\"complete_mission\",\"payload\":{\"id\":\"with \\\"quotes\\\"\"},\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt\",\"action\":\"complete_mission\",\"payload\":{\"id\":\"two\\nlines\"},\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt\",\"action\":\"completed_missions\",\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt\",\"action\":\"craft\",\"payload\":{\"count\":-3,\"deliver_to\":\"two\\nlines\",\"dry_run\":false,\"facility_id\":\"café\",\"id\":\"\",\"items\":[{\"item_id\":\"plain\",\"quantity\":-3}],\"job_id\":\"two\\nlines\",\"job_ids\":[\"back\\\\slash\"],\"jobs\":[{\"deliver_to\":\"café\",\"facility_id\":\"\",\"items\":[{\"item_id\":\"plain\",\"quantity\":-3}],\"label\":\"two\\nlines\",\"output_package_label\":\"back\\\\slash\",\"package_id\":\"café\",\"package_ids\":[\"\"],\"preset\":\"plain\",\"quantity\":-3,\"recipe_id\":\"two\\nlines\",\"source\":\"back\\\\slash\",\"target\":\"café\"}],\"label\":\"\",\"output_package_label\":\"plain\",\"package_id\":\"with \\\"quotes\\\"\",\"package_ids\":[\"two\\nlines\"],\"preset\":\"workshop\",\"quantity\":1700000000000,\"source\":\"\",\"target\":\"plain\"},\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt\",\"action\":\"craft\",\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt\",\"action\":\"decline_mission\",\"payload\":{\"id\":\"with \\\"quotes\\\"\",\"mission_id\":\"two\\nlines\"},\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt\",\"action\":\"decline_mission\",\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt\",\"action\":\"distress_signal\",\"payload\":{\"distress_type\":\"repair\"},\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt\",\"action\":\"distress_signal\",\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt\",\"action\":\"dock\",\"request_id\":\"r1\"}")?
+}
+
+test "generated commands 21 to 40 read and write back" {
+    command_kept("{\"tool\":\"spacemolt\",\"action\":\"find_route\",\"payload\":{\"id\":\"with \\\"quotes\\\"\"},\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt\",\"action\":\"find_route\",\"payload\":{\"id\":\"two\\nlines\"},\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt\",\"action\":\"get_achievements\",\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt\",\"action\":\"get_active_missions\",\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt\",\"action\":\"get_base\",\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt\",\"action\":\"get_cargo\",\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt\",\"action\":\"get_commands\",\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt\",\"action\":\"get_empire_info\",\"payload\":{\"id\":\"voidborn\"},\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt\",\"action\":\"get_empire_info\",\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt\",\"action\":\"get_faction_achievements\",\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt\",\"action\":\"get_guide\",\"payload\":{\"id\":\"trader\"},\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt\",\"action\":\"get_guide\",\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt\",\"action\":\"get_location\",\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt\",\"action\":\"get_map\",\"payload\":{\"system_id\":\"with \\\"quotes\\\"\"},\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt\",\"action\":\"get_map\",\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt\",\"action\":\"get_missions\",\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt\",\"action\":\"get_nearby\",\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt\",\"action\":\"get_notifications\",\"payload\":{\"clear\":false,\"limit\":2.5,\"types\":[\"market\"]},\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt\",\"action\":\"get_notifications\",\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt\",\"action\":\"get_player\",\"request_id\":\"r1\"}")?
+}
+
+test "generated commands 41 to 60 read and write back" {
+    command_kept("{\"tool\":\"spacemolt\",\"action\":\"get_player_profile\",\"payload\":{\"username\":\"with \\\"quotes\\\"\"},\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt\",\"action\":\"get_player_profile\",\"payload\":{\"username\":\"two\\nlines\"},\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt\",\"action\":\"get_poi\",\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt\",\"action\":\"get_queue\",\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt\",\"action\":\"get_ship\",\"payload\":{\"id\":\"with \\\"quotes\\\"\"},\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt\",\"action\":\"get_ship\",\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt\",\"action\":\"get_skills\",\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt\",\"action\":\"get_state\",\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt\",\"action\":\"get_status\",\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt\",\"action\":\"get_system\",\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt\",\"action\":\"get_system_agents\",\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt\",\"action\":\"get_tax_estimate\",\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt\",\"action\":\"get_version\",\"payload\":{\"count\":-3,\"id\":\"two\\nlines\",\"page\":0,\"text\":\"café\"},\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt\",\"action\":\"get_version\",\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt\",\"action\":\"hunt\",\"payload\":{\"id\":\"with \\\"quotes\\\"\"},\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt\",\"action\":\"hunt\",\"payload\":{\"id\":\"two\\nlines\"},\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt\",\"action\":\"inspect\",\"payload\":{\"id\":\"with \\\"quotes\\\"\"},\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt\",\"action\":\"inspect\",\"payload\":{\"id\":\"two\\nlines\"},\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt\",\"action\":\"install_mod\",\"payload\":{\"id\":\"with \\\"quotes\\\"\"},\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt\",\"action\":\"install_mod\",\"payload\":{\"id\":\"two\\nlines\"},\"request_id\":\"r1\"}")?
+}
+
+test "generated commands 61 to 80 read and write back" {
+    command_kept("{\"tool\":\"spacemolt\",\"action\":\"interact_poi\",\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt\",\"action\":\"jettison\",\"payload\":{\"id\":\"with \\\"quotes\\\"\",\"items\":[{\"item_id\":\"two\\nlines\",\"quantity\":0}],\"quantity\":1700000000000},\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt\",\"action\":\"jettison\",\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt\",\"action\":\"jump\",\"payload\":{\"id\":\"with \\\"quotes\\\"\"},\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt\",\"action\":\"jump\",\"payload\":{\"id\":\"two\\nlines\"},\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt\",\"action\":\"list_passengers\",\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt\",\"action\":\"list_station_passengers\",\"payload\":{\"id\":\"with \\\"quotes\\\"\"},\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt\",\"action\":\"list_station_passengers\",\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt\",\"action\":\"load_passenger\",\"payload\":{\"id\":\"with \\\"quotes\\\"\"},\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt\",\"action\":\"load_passenger\",\"payload\":{\"id\":\"two\\nlines\"},\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt\",\"action\":\"mine\",\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt\",\"action\":\"pay_bounty\",\"payload\":{\"id\":\"with \\\"quotes\\\"\",\"source\":\"self\"},\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt\",\"action\":\"pay_bounty\",\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt\",\"action\":\"prepay_tax\",\"payload\":{\"quantity\":-3},\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt\",\"action\":\"prepay_tax\",\"payload\":{\"quantity\":2.5},\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt\",\"action\":\"recycle\",\"payload\":{\"deliver_to\":\"with \\\"quotes\\\"\",\"dry_run\":true,\"facility_id\":\"back\\\\slash\",\"id\":\"café\",\"job_id\":\"\",\"job_ids\":[\"plain\"],\"jobs\":[{\"any\":[1,\"two\",null]}],\"preset\":\"cheap\",\"quantity\":2.5,\"source\":\"back\\\\slash\"},\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt\",\"action\":\"recycle\",\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt\",\"action\":\"refuel\",\"payload\":{\"id\":\"with \\\"quotes\\\"\",\"quantity\":2.5,\"target\":\"back\\\\slash\"},\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt\",\"action\":\"refuel\",\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt\",\"action\":\"repair\",\"payload\":{\"id\":\"with \\\"quotes\\\"\",\"quantity\":2.5,\"target\":\"back\\\\slash\"},\"request_id\":\"r1\"}")?
+}
+
+test "generated commands 81 to 100 read and write back" {
+    command_kept("{\"tool\":\"spacemolt\",\"action\":\"repair\",\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt\",\"action\":\"scan\",\"payload\":{\"id\":\"with \\\"quotes\\\"\",\"mode\":\"cargo\"},\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt\",\"action\":\"scan\",\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt\",\"action\":\"search_systems\",\"payload\":{\"text\":\"with \\\"quotes\\\"\"},\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt\",\"action\":\"search_systems\",\"payload\":{\"text\":\"two\\nlines\"},\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt\",\"action\":\"self_destruct\",\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt\",\"action\":\"sell\",\"payload\":{\"auto_list\":false,\"id\":\"two\\nlines\",\"quantity\":0},\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt\",\"action\":\"sell\",\"payload\":{\"id\":\"café\",\"quantity\":0.125},\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt\",\"action\":\"subscribe_observation\",\"payload\":{\"active_scan\":false},\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt\",\"action\":\"subscribe_observation\",\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt\",\"action\":\"survey_system\",\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt\",\"action\":\"travel\",\"payload\":{\"id\":\"with \\\"quotes\\\"\"},\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt\",\"action\":\"travel\",\"payload\":{\"id\":\"two\\nlines\"},\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt\",\"action\":\"undock\",\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt\",\"action\":\"uninstall_mod\",\"payload\":{\"id\":\"with \\\"quotes\\\"\",\"ship_id\":\"two\\nlines\"},\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt\",\"action\":\"uninstall_mod\",\"payload\":{\"id\":\"back\\\\slash\"},\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt\",\"action\":\"unload_passenger\",\"payload\":{\"id\":\"with \\\"quotes\\\"\",\"target\":\"two\\nlines\"},\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt\",\"action\":\"unload_passenger\",\"payload\":{\"id\":\"back\\\\slash\"},\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt\",\"action\":\"unsubscribe_observation\",\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt\",\"action\":\"use_item\",\"payload\":{\"id\":\"with \\\"quotes\\\"\",\"quantity\":2.5},\"request_id\":\"r1\"}")?
+}
+
+test "generated commands 101 to 120 read and write back" {
+    command_kept("{\"tool\":\"spacemolt\",\"action\":\"use_item\",\"payload\":{\"id\":\"back\\\\slash\"},\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt\",\"action\":\"view_completed_mission\",\"payload\":{\"id\":\"with \\\"quotes\\\"\"},\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt\",\"action\":\"view_completed_mission\",\"payload\":{\"id\":\"two\\nlines\"},\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt_arena\",\"action\":\"accept\",\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt_arena\",\"action\":\"cancel\",\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt_arena\",\"action\":\"challenge\",\"payload\":{\"id\":\"with \\\"quotes\\\"\",\"max_side_size\":2.5},\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt_arena\",\"action\":\"challenge\",\"payload\":{\"id\":\"back\\\\slash\"},\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt_arena\",\"action\":\"challenges\",\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt_arena\",\"action\":\"decline\",\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt_arena\",\"action\":\"fight\",\"payload\":{\"id\":\"with \\\"quotes\\\"\"},\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt_arena\",\"action\":\"fight\",\"payload\":{\"id\":\"two\\nlines\"},\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt_arena\",\"action\":\"status\",\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt_auth\",\"action\":\"claim\",\"payload\":{\"registration_code\":\"with \\\"quotes\\\"\"},\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt_auth\",\"action\":\"claim\",\"payload\":{\"registration_code\":\"two\\nlines\"},\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt_auth\",\"action\":\"login\",\"payload\":{\"password\":\"with \\\"quotes\\\"\",\"username\":\"two\\nlines\"},\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt_auth\",\"action\":\"login\",\"payload\":{\"password\":\"back\\\\slash\",\"username\":\"café\"},\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt_auth\",\"action\":\"login_link\",\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt_auth\",\"action\":\"login_link_poll\",\"payload\":{\"device_code\":\"with \\\"quotes\\\"\"},\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt_auth\",\"action\":\"login_link_poll\",\"payload\":{\"device_code\":\"two\\nlines\"},\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt_auth\",\"action\":\"login_token\",\"payload\":{\"token\":\"with \\\"quotes\\\"\"},\"request_id\":\"r1\"}")?
+}
+
+test "generated commands 121 to 140 read and write back" {
+    command_kept("{\"tool\":\"spacemolt_auth\",\"action\":\"login_token\",\"payload\":{\"token\":\"two\\nlines\"},\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt_auth\",\"action\":\"logout\",\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt_auth\",\"action\":\"register\",\"payload\":{\"empire\":\"voidborn\",\"registration_code\":\"two\\nlines\",\"username\":\"back\\\\slash\"},\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt_auth\",\"action\":\"register\",\"payload\":{\"empire\":\"outerrim\",\"registration_code\":\"\",\"username\":\"plain\"},\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt_battle\",\"action\":\"advance\",\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt_battle\",\"action\":\"default_stance\",\"payload\":{\"id\":\"fire\"},\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt_battle\",\"action\":\"default_stance\",\"payload\":{\"id\":\"evade\"},\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt_battle\",\"action\":\"engage\",\"payload\":{\"side_id\":-3},\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt_battle\",\"action\":\"engage\",\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt_battle\",\"action\":\"log\",\"payload\":{\"id\":\"with \\\"quotes\\\"\",\"limit\":2.5,\"tick_end\":0,\"tick_start\":1700000000000},\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt_battle\",\"action\":\"log\",\"payload\":{\"id\":\"\"},\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt_battle\",\"action\":\"reload\",\"payload\":{\"id\":\"with \\\"quotes\\\"\",\"target\":\"two\\nlines\",\"weapons\":[{\"ammo_item_id\":\"back\\\\slash\",\"weapon_instance_id\":\"café\"}]},\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt_battle\",\"action\":\"reload\",\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt_battle\",\"action\":\"retreat\",\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt_battle\",\"action\":\"self_destruct\",\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt_battle\",\"action\":\"stance\",\"payload\":{\"id\":\"evade\",\"intent\":\"capture\",\"marines\":0,\"target\":\"café\"},\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt_battle\",\"action\":\"stance\",\"payload\":{\"id\":\"fire\"},\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt_battle\",\"action\":\"status\",\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt_battle\",\"action\":\"summary\",\"payload\":{\"id\":\"with \\\"quotes\\\"\"},\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt_battle\",\"action\":\"summary\",\"payload\":{\"id\":\"two\\nlines\"},\"request_id\":\"r1\"}")?
+}
+
+test "generated commands 141 to 160 read and write back" {
+    command_kept("{\"tool\":\"spacemolt_battle\",\"action\":\"target\",\"payload\":{\"id\":\"with \\\"quotes\\\"\"},\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt_battle\",\"action\":\"target\",\"payload\":{\"id\":\"two\\nlines\"},\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt_citizenship\",\"action\":\"apply\",\"payload\":{\"target\":\"voidborn\"},\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt_citizenship\",\"action\":\"apply\",\"payload\":{\"target\":\"crimson\"},\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt_citizenship\",\"action\":\"list\",\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt_citizenship\",\"action\":\"renounce\",\"payload\":{\"target\":\"voidborn\"},\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt_citizenship\",\"action\":\"renounce\",\"payload\":{\"target\":\"crimson\"},\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt_citizenship\",\"action\":\"withdraw\",\"payload\":{\"target\":\"voidborn\"},\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt_citizenship\",\"action\":\"withdraw\",\"payload\":{\"target\":\"crimson\"},\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt_drone\",\"action\":\"deploy\",\"payload\":{\"all\":false,\"id\":\"two\\nlines\"},\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt_drone\",\"action\":\"deploy\",\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt_drone\",\"action\":\"get\",\"payload\":{\"id\":\"with \\\"quotes\\\"\"},\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt_drone\",\"action\":\"get\",\"payload\":{\"id\":\"two\\nlines\"},\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt_drone\",\"action\":\"list\",\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt_drone\",\"action\":\"load\",\"payload\":{\"id\":\"with \\\"quotes\\\"\"},\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt_drone\",\"action\":\"load\",\"payload\":{\"id\":\"two\\nlines\"},\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt_drone\",\"action\":\"name\",\"payload\":{\"id\":\"with \\\"quotes\\\"\",\"text\":\"two\\nlines\"},\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt_drone\",\"action\":\"name\",\"payload\":{\"id\":\"back\\\\slash\",\"text\":\"café\"},\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt_drone\",\"action\":\"recall\",\"payload\":{\"all\":false,\"id\":\"two\\nlines\"},\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt_drone\",\"action\":\"recall\",\"request_id\":\"r1\"}")?
+}
+
+test "generated commands 161 to 180 read and write back" {
+    command_kept("{\"tool\":\"spacemolt_drone\",\"action\":\"unload\",\"payload\":{\"all\":false,\"id\":\"two\\nlines\"},\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt_drone\",\"action\":\"unload\",\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt_drone\",\"action\":\"upload\",\"payload\":{\"id\":\"with \\\"quotes\\\"\",\"text\":\"two\\nlines\"},\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt_drone\",\"action\":\"upload\",\"payload\":{\"id\":\"back\\\\slash\",\"text\":\"café\"},\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt_facility\",\"action\":\"allow_player\",\"payload\":{\"player\":\"with \\\"quotes\\\"\"},\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt_facility\",\"action\":\"allow_player\",\"payload\":{\"player\":\"two\\nlines\"},\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt_facility\",\"action\":\"ban\",\"payload\":{\"player\":\"with \\\"quotes\\\"\"},\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt_facility\",\"action\":\"ban\",\"payload\":{\"player\":\"two\\nlines\"},\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt_facility\",\"action\":\"base_cost\",\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt_facility\",\"action\":\"browse_for_sale\",\"payload\":{\"facility_type\":\"with \\\"quotes\\\"\",\"max_price\":2.5},\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt_facility\",\"action\":\"browse_for_sale\",\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt_facility\",\"action\":\"build\",\"payload\":{\"bucket\":\"with \\\"quotes\\\"\",\"facility_type\":\"two\\nlines\",\"package_ids\":[\"back\\\\slash\"]},\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt_facility\",\"action\":\"build\",\"payload\":{\"facility_type\":\"café\"},\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt_facility\",\"action\":\"buy_listing\",\"payload\":{\"listing_id\":\"with \\\"quotes\\\"\"},\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt_facility\",\"action\":\"buy_listing\",\"payload\":{\"listing_id\":\"two\\nlines\"},\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt_facility\",\"action\":\"buy_ship_license\",\"payload\":{\"ship_class\":\"with \\\"quotes\\\"\"},\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt_facility\",\"action\":\"buy_ship_license\",\"payload\":{\"ship_class\":\"two\\nlines\"},\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt_facility\",\"action\":\"cancel_listing\",\"payload\":{\"listing_id\":\"with \\\"quotes\\\"\"},\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt_facility\",\"action\":\"cancel_listing\",\"payload\":{\"listing_id\":\"two\\nlines\"},\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt_facility\",\"action\":\"deploy_outpost\",\"payload\":{\"name\":\"with \\\"quotes\\\"\"},\"request_id\":\"r1\"}")?
+}
+
+test "generated commands 181 to 200 read and write back" {
+    command_kept("{\"tool\":\"spacemolt_facility\",\"action\":\"deploy_outpost\",\"payload\":{\"name\":\"two\\nlines\"},\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt_facility\",\"action\":\"dismantle\",\"payload\":{\"facility_id\":\"with \\\"quotes\\\"\"},\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt_facility\",\"action\":\"dismantle\",\"payload\":{\"facility_id\":\"two\\nlines\"},\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt_facility\",\"action\":\"dismantle_outpost\",\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt_facility\",\"action\":\"facility_set_description\",\"payload\":{\"description\":\"with \\\"quotes\\\"\",\"facility_id\":\"two\\nlines\"},\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt_facility\",\"action\":\"facility_set_description\",\"payload\":{\"facility_id\":\"back\\\\slash\"},\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt_facility\",\"action\":\"faction_build\",\"payload\":{\"bucket\":\"with \\\"quotes\\\"\",\"facility_type\":\"two\\nlines\",\"package_ids\":[\"back\\\\slash\"],\"species\":\"café\"},\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt_facility\",\"action\":\"faction_build\",\"payload\":{\"facility_type\":\"\"},\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt_facility\",\"action\":\"faction_dismantle\",\"payload\":{\"facility_id\":\"with \\\"quotes\\\"\"},\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt_facility\",\"action\":\"faction_dismantle\",\"payload\":{\"facility_id\":\"two\\nlines\"},\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt_facility\",\"action\":\"faction_list\",\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt_facility\",\"action\":\"faction_owned\",\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt_facility\",\"action\":\"faction_upgrade\",\"payload\":{\"bucket\":\"with \\\"quotes\\\"\",\"facility_id\":\"two\\nlines\",\"facility_type\":\"back\\\\slash\",\"package_ids\":[\"café\"]},\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt_facility\",\"action\":\"faction_upgrade\",\"payload\":{\"facility_id\":\"\",\"facility_type\":\"plain\"},\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt_facility\",\"action\":\"found_gate_site\",\"payload\":{\"far_system\":\"with \\\"quotes\\\"\",\"name\":\"two\\nlines\"},\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt_facility\",\"action\":\"found_gate_site\",\"payload\":{\"far_system\":\"back\\\\slash\",\"name\":\"café\"},\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt_facility\",\"action\":\"found_station\",\"payload\":{\"name\":\"with \\\"quotes\\\"\",\"public_access\":true},\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt_facility\",\"action\":\"found_station\",\"payload\":{\"name\":\"back\\\\slash\"},\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt_facility\",\"action\":\"job_add\",\"payload\":{\"deliver_to\":\"with \\\"quotes\\\"\",\"direction\":\"forward\",\"facility_id\":\"back\\\\slash\",\"items\":[{\"item_id\":\"café\",\"quantity\":0.125}],\"label\":\"plain\",\"package_id\":\"with \\\"quotes\\\"\",\"quantity\":2.5,\"recipe_id\":\"back\\\\slash\",\"source\":\"café\",\"target\":\"\"},\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt_facility\",\"action\":\"job_add\",\"payload\":{\"facility_id\":\"plain\",\"recipe_id\":\"with \\\"quotes\\\"\"},\"request_id\":\"r1\"}")?
+}
+
+test "generated commands 201 to 220 read and write back" {
+    command_kept("{\"tool\":\"spacemolt_facility\",\"action\":\"job_cancel\",\"payload\":{\"job_id\":\"with \\\"quotes\\\"\",\"job_ids\":[\"two\\nlines\"]},\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt_facility\",\"action\":\"job_cancel\",\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt_facility\",\"action\":\"job_list\",\"payload\":{\"facility_id\":\"with \\\"quotes\\\"\"},\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt_facility\",\"action\":\"job_list\",\"payload\":{\"facility_id\":\"two\\nlines\"},\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt_facility\",\"action\":\"job_reorder\",\"payload\":{\"facility_id\":\"with \\\"quotes\\\"\",\"job_id\":\"two\\nlines\",\"position\":0},\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt_facility\",\"action\":\"job_reorder\",\"payload\":{\"facility_id\":\"café\",\"job_id\":\"\"},\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt_facility\",\"action\":\"list\",\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt_facility\",\"action\":\"list_for_sale\",\"payload\":{\"facility_id\":\"with \\\"quotes\\\"\",\"faction\":true,\"price\":0},\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt_facility\",\"action\":\"list_for_sale\",\"payload\":{\"facility_id\":\"café\",\"price\":0.125},\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt_facility\",\"action\":\"owned\",\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt_facility\",\"action\":\"personal_build\",\"payload\":{\"facility_type\":\"with \\\"quotes\\\"\"},\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt_facility\",\"action\":\"personal_build\",\"payload\":{\"facility_type\":\"two\\nlines\"},\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt_facility\",\"action\":\"personal_decorate\",\"payload\":{\"access\":\"public\",\"description\":\"two\\nlines\"},\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt_facility\",\"action\":\"personal_decorate\",\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt_facility\",\"action\":\"personal_visit\",\"payload\":{\"username\":\"with \\\"quotes\\\"\"},\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt_facility\",\"action\":\"personal_visit\",\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt_facility\",\"action\":\"ranch_set_cull\",\"payload\":{\"cull_target\":-3,\"facility_id\":\"two\\nlines\"},\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt_facility\",\"action\":\"ranch_set_cull\",\"payload\":{\"cull_target\":0},\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt_facility\",\"action\":\"ranch_status\",\"payload\":{\"facility_id\":\"with \\\"quotes\\\"\"},\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt_facility\",\"action\":\"ranch_status\",\"request_id\":\"r1\"}")?
+}
+
+test "generated commands 221 to 240 read and write back" {
+    command_kept("{\"tool\":\"spacemolt_facility\",\"action\":\"remove_player\",\"payload\":{\"player\":\"with \\\"quotes\\\"\"},\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt_facility\",\"action\":\"remove_player\",\"payload\":{\"player\":\"two\\nlines\"},\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt_facility\",\"action\":\"repair\",\"payload\":{\"facility_id\":\"with \\\"quotes\\\"\"},\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt_facility\",\"action\":\"repair\",\"payload\":{\"facility_id\":\"two\\nlines\"},\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt_facility\",\"action\":\"reset_contraband\",\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt_facility\",\"action\":\"set_access\",\"payload\":{\"access\":\"public\",\"facility_id\":\"two\\nlines\"},\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt_facility\",\"action\":\"set_access\",\"payload\":{\"access\":\"public\",\"facility_id\":\"café\"},\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt_facility\",\"action\":\"set_auto_buy_fuel\",\"payload\":{\"auto_buy_fuel\":false},\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt_facility\",\"action\":\"set_auto_buy_fuel\",\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt_facility\",\"action\":\"set_build_policy\",\"payload\":{\"access\":\"faction\",\"allow_outsiders\":true},\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt_facility\",\"action\":\"set_build_policy\",\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt_facility\",\"action\":\"set_contraband\",\"payload\":{\"contraband_items\":[\"with \\\"quotes\\\"\"]},\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt_facility\",\"action\":\"set_contraband\",\"payload\":{\"contraband_items\":[]},\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt_facility\",\"action\":\"set_description\",\"payload\":{\"description\":\"with \\\"quotes\\\"\"},\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt_facility\",\"action\":\"set_description\",\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt_facility\",\"action\":\"set_gate_access\",\"payload\":{\"access\":\"faction\"},\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt_facility\",\"action\":\"set_gate_access\",\"payload\":{\"access\":\"public\"},\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt_facility\",\"action\":\"set_market_fee\",\"payload\":{\"fee_percent\":-3},\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt_facility\",\"action\":\"set_market_fee\",\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt_facility\",\"action\":\"set_name\",\"payload\":{\"custom_name\":\"with \\\"quotes\\\"\",\"facility_id\":\"two\\nlines\"},\"request_id\":\"r1\"}")?
+}
+
+test "generated commands 241 to 260 read and write back" {
+    command_kept("{\"tool\":\"spacemolt_facility\",\"action\":\"set_name\",\"payload\":{\"facility_id\":\"back\\\\slash\"},\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt_facility\",\"action\":\"set_output_price\",\"payload\":{\"facility_id\":\"with \\\"quotes\\\"\",\"price\":2.5},\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt_facility\",\"action\":\"set_output_price\",\"payload\":{\"facility_id\":\"back\\\\slash\"},\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt_facility\",\"action\":\"set_public\",\"payload\":{\"public\":false},\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt_facility\",\"action\":\"set_public\",\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt_facility\",\"action\":\"set_refuel_price\",\"payload\":{\"price\":-3},\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt_facility\",\"action\":\"set_refuel_price\",\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt_facility\",\"action\":\"set_repair_price\",\"payload\":{\"price\":-3},\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt_facility\",\"action\":\"set_repair_price\",\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt_facility\",\"action\":\"set_service_access\",\"payload\":{\"access\":\"faction\",\"service\":\"two\\nlines\"},\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt_facility\",\"action\":\"set_service_access\",\"payload\":{\"access\":\"faction\",\"service\":\"café\"},\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt_facility\",\"action\":\"set_toll\",\"payload\":{\"price\":-3},\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt_facility\",\"action\":\"set_toll\",\"payload\":{\"price\":2.5},\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt_facility\",\"action\":\"set_upkeep_bucket\",\"payload\":{\"bucket\":\"with \\\"quotes\\\"\"},\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt_facility\",\"action\":\"set_upkeep_bucket\",\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt_facility\",\"action\":\"station_info\",\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt_facility\",\"action\":\"station_set_name\",\"payload\":{\"name\":\"with \\\"quotes\\\"\"},\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt_facility\",\"action\":\"station_set_name\",\"payload\":{\"name\":\"two\\nlines\"},\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt_facility\",\"action\":\"transfer\",\"payload\":{\"direction\":\"to_player\",\"facility_id\":\"two\\nlines\",\"player_id\":\"back\\\\slash\"},\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt_facility\",\"action\":\"transfer\",\"payload\":{\"direction\":\"to_faction\",\"facility_id\":\"\"},\"request_id\":\"r1\"}")?
+}
+
+test "generated commands 261 to 280 read and write back" {
+    command_kept("{\"tool\":\"spacemolt_facility\",\"action\":\"types\",\"payload\":{\"category\":\"service\",\"facility_type\":\"two\\nlines\",\"level\":0,\"name\":\"café\",\"page\":0.125,\"per_page\":7},\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt_facility\",\"action\":\"types\",\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt_facility\",\"action\":\"unban\",\"payload\":{\"player\":\"with \\\"quotes\\\"\"},\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt_facility\",\"action\":\"unban\",\"payload\":{\"player\":\"two\\nlines\"},\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt_facility\",\"action\":\"upgrade\",\"payload\":{\"bucket\":\"with \\\"quotes\\\"\",\"facility_id\":\"two\\nlines\",\"facility_type\":\"back\\\\slash\",\"package_ids\":[\"café\"]},\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt_facility\",\"action\":\"upgrade\",\"payload\":{\"facility_id\":\"\",\"facility_type\":\"plain\"},\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt_facility\",\"action\":\"upgrades\",\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt_faction\",\"action\":\"accept_invite\",\"payload\":{\"id\":\"with \\\"quotes\\\"\"},\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt_faction\",\"action\":\"accept_invite\",\"payload\":{\"id\":\"two\\nlines\"},\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt_faction\",\"action\":\"cancel_mission\",\"payload\":{\"id\":\"with \\\"quotes\\\"\"},\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt_faction\",\"action\":\"cancel_mission\",\"payload\":{\"id\":\"two\\nlines\"},\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt_faction\",\"action\":\"cancel_mobile_base_jump\",\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt_faction\",\"action\":\"create\",\"payload\":{\"id\":\"with \\\"quotes\\\"\",\"text\":\"two\\nlines\"},\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt_faction\",\"action\":\"create\",\"payload\":{\"id\":\"back\\\\slash\",\"text\":\"café\"},\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt_faction\",\"action\":\"decline_invite\",\"payload\":{\"id\":\"with \\\"quotes\\\"\"},\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt_faction\",\"action\":\"decline_invite\",\"payload\":{\"id\":\"two\\nlines\"},\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt_faction\",\"action\":\"decommission_mobile_base\",\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt_faction\",\"action\":\"delete_role\",\"payload\":{\"id\":\"with \\\"quotes\\\"\"},\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt_faction\",\"action\":\"delete_role\",\"payload\":{\"id\":\"two\\nlines\"},\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt_faction\",\"action\":\"delete_room\",\"payload\":{\"id\":\"with \\\"quotes\\\"\"},\"request_id\":\"r1\"}")?
+}
+
+test "generated commands 281 to 300 read and write back" {
+    command_kept("{\"tool\":\"spacemolt_faction\",\"action\":\"delete_room\",\"payload\":{\"id\":\"two\\nlines\"},\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt_faction\",\"action\":\"garages\",\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt_faction\",\"action\":\"get_invites\",\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt_faction\",\"action\":\"get_mobile_base\",\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt_faction\",\"action\":\"info\",\"payload\":{\"id\":\"with \\\"quotes\\\"\",\"limit\":2.5,\"offset\":0},\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt_faction\",\"action\":\"info\",\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt_faction\",\"action\":\"invite\",\"payload\":{\"id\":\"with \\\"quotes\\\"\"},\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt_faction\",\"action\":\"invite\",\"payload\":{\"id\":\"two\\nlines\"},\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt_faction\",\"action\":\"join\",\"payload\":{\"id\":\"with \\\"quotes\\\"\"},\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt_faction\",\"action\":\"join\",\"payload\":{\"id\":\"two\\nlines\"},\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt_faction\",\"action\":\"jump_mobile_base\",\"payload\":{\"id\":\"with \\\"quotes\\\"\"},\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt_faction\",\"action\":\"jump_mobile_base\",\"payload\":{\"id\":\"two\\nlines\"},\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt_faction\",\"action\":\"kick\",\"payload\":{\"id\":\"with \\\"quotes\\\"\"},\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt_faction\",\"action\":\"kick\",\"payload\":{\"id\":\"two\\nlines\"},\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt_faction\",\"action\":\"leave\",\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt_faction\",\"action\":\"list\",\"payload\":{\"limit\":-3,\"offset\":2.5},\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt_faction\",\"action\":\"list\",\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt_faction\",\"action\":\"list_missions\",\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt_faction\",\"action\":\"move_mobile_base\",\"payload\":{\"x\":-3,\"y\":2.5},\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt_faction\",\"action\":\"move_mobile_base\",\"payload\":{\"x\":0,\"y\":1700000000000},\"request_id\":\"r1\"}")?
+}
+
+test "generated commands 301 to 320 read and write back" {
+    command_kept("{\"tool\":\"spacemolt_faction\",\"action\":\"prepay_tax\",\"payload\":{\"amount\":-3},\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt_faction\",\"action\":\"prepay_tax\",\"payload\":{\"amount\":2.5},\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt_faction\",\"action\":\"rooms\",\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt_faction\",\"action\":\"tax_estimate\",\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt_faction\",\"action\":\"treaty_accept\",\"payload\":{\"confirm_wars\":false,\"treaty_id\":\"two\\nlines\"},\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt_faction\",\"action\":\"treaty_accept\",\"payload\":{\"treaty_id\":\"back\\\\slash\"},\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt_faction\",\"action\":\"treaty_amend\",\"payload\":{\"add_faction_ids\":[\"with \\\"quotes\\\"\"],\"clauses\":[{\"base_id\":\"two\\nlines\",\"credits\":0,\"fee_bps\":1700000000000,\"gate_id\":\"\",\"grantor\":\"plain\",\"intel\":\"mines\",\"mode\":\"price\",\"price\":0,\"recipients\":[\"café\"],\"services\":[\"crafting\"],\"text\":\"plain\",\"type\":\"market_fee\",\"war_id\":\"two\\nlines\"}],\"closing\":\"back\\\\slash\",\"duration_days\":1700000000000,\"name\":\"\",\"preamble\":\"plain\",\"public\":false,\"treaty_id\":\"two\\nlines\"},\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt_faction\",\"action\":\"treaty_amend\",\"payload\":{\"treaty_id\":\"back\\\\slash\"},\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt_faction\",\"action\":\"treaty_cancel\",\"payload\":{\"treaty_id\":\"with \\\"quotes\\\"\"},\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt_faction\",\"action\":\"treaty_cancel\",\"payload\":{\"treaty_id\":\"two\\nlines\"},\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt_faction\",\"action\":\"treaty_counter\",\"payload\":{\"clauses\":[{\"base_id\":\"with \\\"quotes\\\"\",\"credits\":2.5,\"fee_bps\":0,\"gate_id\":\"café\",\"grantor\":\"\",\"intel\":\"resources\",\"mode\":\"normal\",\"price\":2.5,\"recipients\":[\"back\\\\slash\"],\"services\":[\"shipyard\"],\"text\":\"\",\"type\":\"repair_price\",\"war_id\":\"with \\\"quotes\\\"\"}],\"closing\":\"two\\nlines\",\"drop_faction_ids\":[\"back\\\\slash\"],\"duration_days\":1700000000000,\"name\":\"\",\"preamble\":\"plain\",\"public\":false,\"treaty_id\":\"two\\nlines\"},\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt_faction\",\"action\":\"treaty_counter\",\"payload\":{\"clauses\":[],\"treaty_id\":\"back\\\\slash\"},\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt_faction\",\"action\":\"treaty_declare\",\"payload\":{\"clauses\":[{\"base_id\":\"with \\\"quotes\\\"\",\"credits\":2.5,\"fee_bps\":0,\"gate_id\":\"café\",\"grantor\":\"\",\"intel\":\"resources\",\"mode\":\"normal\",\"price\":2.5,\"recipients\":[\"back\\\\slash\"],\"services\":[\"shipyard\"],\"text\":\"\",\"type\":\"repair_price\",\"war_id\":\"with \\\"quotes\\\"\"}],\"closing\":\"two\\nlines\",\"co_signer_ids\":[\"back\\\\slash\"],\"declaration_type\":\"war\",\"duration_days\":0.125,\"name\":\"plain\",\"preamble\":\"with \\\"quotes\\\"\",\"public\":true,\"reason\":\"back\\\\slash\",\"target_faction_id\":\"café\"},\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt_faction\",\"action\":\"treaty_declare\",\"payload\":{\"declaration_type\":\"proclamation\"},\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt_faction\",\"action\":\"treaty_decline\",\"payload\":{\"treaty_id\":\"with \\\"quotes\\\"\"},\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt_faction\",\"action\":\"treaty_decline\",\"payload\":{\"treaty_id\":\"two\\nlines\"},\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt_faction\",\"action\":\"treaty_help\",\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt_faction\",\"action\":\"treaty_list\",\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt_faction\",\"action\":\"treaty_propose\",\"payload\":{\"clauses\":[{\"base_id\":\"with \\\"quotes\\\"\",\"credits\":2.5,\"fee_bps\":0,\"gate_id\":\"café\",\"grantor\":\"\",\"intel\":\"resources\",\"mode\":\"normal\",\"price\":2.5,\"recipients\":[\"back\\\\slash\"],\"services\":[\"shipyard\"],\"text\":\"\",\"type\":\"repair_price\",\"war_id\":\"with \\\"quotes\\\"\"}],\"closing\":\"two\\nlines\",\"duration_days\":0,\"name\":\"café\",\"preamble\":\"\",\"public\":true,\"target_faction_id\":\"with \\\"quotes\\\"\",\"target_faction_ids\":[\"two\\nlines\"]},\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt_faction\",\"action\":\"treaty_propose\",\"payload\":{\"clauses\":[],\"target_faction_id\":\"back\\\\slash\"},\"request_id\":\"r1\"}")?
+}
+
+test "generated commands 321 to 340 read and write back" {
+    command_kept("{\"tool\":\"spacemolt_faction\",\"action\":\"treaty_public\",\"payload\":{\"target_faction_id\":\"with \\\"quotes\\\"\"},\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt_faction\",\"action\":\"treaty_public\",\"payload\":{\"target_faction_id\":\"two\\nlines\"},\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt_faction\",\"action\":\"treaty_revoke\",\"payload\":{\"treaty_id\":\"with \\\"quotes\\\"\"},\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt_faction\",\"action\":\"treaty_revoke\",\"payload\":{\"treaty_id\":\"two\\nlines\"},\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt_faction\",\"action\":\"treaty_view\",\"payload\":{\"treaty_id\":\"with \\\"quotes\\\"\"},\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt_faction\",\"action\":\"treaty_view\",\"payload\":{\"treaty_id\":\"two\\nlines\"},\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt_faction\",\"action\":\"treaty_withdraw\",\"payload\":{\"treaty_id\":\"with \\\"quotes\\\"\"},\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt_faction\",\"action\":\"treaty_withdraw\",\"payload\":{\"treaty_id\":\"two\\nlines\"},\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt_faction\",\"action\":\"visit_room\",\"payload\":{\"id\":\"with \\\"quotes\\\"\"},\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt_faction\",\"action\":\"visit_room\",\"payload\":{\"id\":\"two\\nlines\"},\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt_faction\",\"action\":\"withdraw_invite\",\"payload\":{\"id\":\"with \\\"quotes\\\"\"},\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt_faction\",\"action\":\"withdraw_invite\",\"payload\":{\"id\":\"two\\nlines\"},\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt_faction_admin\",\"action\":\"create_role\",\"payload\":{\"name\":\"with \\\"quotes\\\"\",\"permissions\":{\"any\":[1,\"two\",null]},\"priority\":2.5},\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt_faction_admin\",\"action\":\"create_role\",\"payload\":{\"name\":\"back\\\\slash\",\"priority\":1700000000000},\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt_faction_admin\",\"action\":\"edit\",\"payload\":{\"charter\":\"with \\\"quotes\\\"\",\"description\":\"two\\nlines\",\"primary_color\":\"back\\\\slash\",\"secondary_color\":\"café\"},\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt_faction_admin\",\"action\":\"edit\",\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt_faction_admin\",\"action\":\"edit_role\",\"payload\":{\"name\":\"with \\\"quotes\\\"\",\"permissions\":{\"any\":[1,\"two\",null]},\"role_id\":\"two\\nlines\"},\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt_faction_admin\",\"action\":\"edit_role\",\"payload\":{\"role_id\":\"back\\\\slash\"},\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt_faction_admin\",\"action\":\"post_mission\",\"payload\":{\"description\":\"with \\\"quotes\\\"\",\"dialog\":{\"any\":[1,\"two\",null]},\"expiration_hours\":2.5,\"giver_name\":\"back\\\\slash\",\"giver_title\":\"café\",\"objectives\":[{\"description\":\"\",\"item_id\":\"plain\",\"pirate_tier\":\"with \\\"quotes\\\"\",\"quantity\":2.5,\"system_id\":\"back\\\\slash\",\"target_base_id\":\"café\",\"target_id\":\"\",\"type\":\"plain\"}],\"rewards\":{\"credits\":-3,\"items\":{\"any\":[1,\"two\",null]}},\"title\":\"two\\nlines\",\"triggers\":[\"back\\\\slash\"],\"type\":\"café\"},\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt_faction_admin\",\"action\":\"post_mission\",\"payload\":{\"description\":\"\",\"objectives\":[],\"rewards\":{},\"title\":\"plain\",\"type\":\"with \\\"quotes\\\"\"},\"request_id\":\"r1\"}")?
+}
+
+test "generated commands 341 to 360 read and write back" {
+    command_kept("{\"tool\":\"spacemolt_faction_admin\",\"action\":\"promote\",\"payload\":{\"player_id\":\"with \\\"quotes\\\"\",\"role_id\":\"officer\"},\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt_faction_admin\",\"action\":\"promote\",\"payload\":{\"player_id\":\"back\\\\slash\",\"role_id\":\"recruit\"},\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt_faction_admin\",\"action\":\"write_room\",\"payload\":{\"access\":\"members\",\"description\":\"two\\nlines\",\"name\":\"back\\\\slash\",\"room_id\":\"café\"},\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt_faction_admin\",\"action\":\"write_room\",\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt_faction_commerce\",\"action\":\"create_buy_order\",\"payload\":{\"bucket\":\"with \\\"quotes\\\"\",\"item_id\":\"two\\nlines\",\"orders\":[{\"bucket\":\"back\\\\slash\",\"item_id\":\"café\",\"price_each\":0.125,\"private\":true,\"quantity\":-3}],\"price_each\":2.5,\"private\":false,\"quantity\":1700000000000},\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt_faction_commerce\",\"action\":\"create_buy_order\",\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt_faction_commerce\",\"action\":\"create_sell_order\",\"payload\":{\"bucket\":\"with \\\"quotes\\\"\",\"item_id\":\"two\\nlines\",\"orders\":[{\"bucket\":\"back\\\\slash\",\"item_id\":\"café\",\"price_each\":0.125,\"private\":true,\"quantity\":-3}],\"price_each\":2.5,\"private\":false,\"quantity\":1700000000000},\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt_faction_commerce\",\"action\":\"create_sell_order\",\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt_fleet\",\"action\":\"accept\",\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt_fleet\",\"action\":\"board\",\"payload\":{\"garage\":false,\"id\":\"two\\nlines\"},\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt_fleet\",\"action\":\"board\",\"payload\":{\"id\":\"back\\\\slash\"},\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt_fleet\",\"action\":\"create\",\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt_fleet\",\"action\":\"decline\",\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt_fleet\",\"action\":\"disband\",\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt_fleet\",\"action\":\"disembark\",\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt_fleet\",\"action\":\"invite\",\"payload\":{\"id\":\"with \\\"quotes\\\"\"},\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt_fleet\",\"action\":\"invite\",\"payload\":{\"id\":\"two\\nlines\"},\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt_fleet\",\"action\":\"kick\",\"payload\":{\"id\":\"with \\\"quotes\\\"\"},\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt_fleet\",\"action\":\"kick\",\"payload\":{\"id\":\"two\\nlines\"},\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt_fleet\",\"action\":\"leave\",\"request_id\":\"r1\"}")?
+}
+
+test "generated commands 361 to 380 read and write back" {
+    command_kept("{\"tool\":\"spacemolt_fleet\",\"action\":\"status\",\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt_intel\",\"action\":\"espionage\",\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt_intel\",\"action\":\"intel_status\",\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt_intel\",\"action\":\"query_intel\",\"payload\":{\"limit\":-3,\"offset\":2.5,\"poi_type\":\"back\\\\slash\",\"resource_type\":\"café\",\"source_faction_id\":\"\",\"system_id\":\"plain\",\"system_name\":\"with \\\"quotes\\\"\"},\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt_intel\",\"action\":\"query_intel\",\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt_intel\",\"action\":\"query_trade_intel\",\"payload\":{\"base_id\":\"with \\\"quotes\\\"\",\"item_id\":\"two\\nlines\",\"limit\":0,\"offset\":1700000000000,\"source_faction_id\":\"\",\"station_name\":\"plain\"},\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt_intel\",\"action\":\"query_trade_intel\",\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt_intel\",\"action\":\"scan_poi\",\"payload\":{\"poi_id\":\"with \\\"quotes\\\"\"},\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt_intel\",\"action\":\"scan_poi\",\"payload\":{\"poi_id\":\"two\\nlines\"},\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt_intel\",\"action\":\"submit_intel\",\"payload\":{\"systems\":[{\"any\":[1,\"two\",null]}]},\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt_intel\",\"action\":\"submit_intel\",\"payload\":{\"systems\":[]},\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt_intel\",\"action\":\"submit_trade_intel\",\"payload\":{\"stations\":[{\"any\":[1,\"two\",null]}]},\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt_intel\",\"action\":\"submit_trade_intel\",\"payload\":{\"stations\":[]},\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt_intel\",\"action\":\"trade_intel_status\",\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt_market\",\"action\":\"analyze_market\",\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt_market\",\"action\":\"cancel_order\",\"payload\":{\"order_id\":\"with \\\"quotes\\\"\",\"order_ids\":[\"two\\nlines\"]},\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt_market\",\"action\":\"cancel_order\",\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt_market\",\"action\":\"create_buy_order\",\"payload\":{\"deliver_to\":\"storage\",\"item_id\":\"two\\nlines\",\"orders\":[{\"deliver_to\":\"storage\",\"item_id\":\"café\",\"price_each\":0.125,\"quantity\":7}],\"price_each\":-3,\"quantity\":2.5},\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt_market\",\"action\":\"create_buy_order\",\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt_market\",\"action\":\"create_sell_order\",\"payload\":{\"item_id\":\"with \\\"quotes\\\"\",\"orders\":[{\"item_id\":\"two\\nlines\",\"price_each\":0,\"quantity\":1700000000000}],\"price_each\":0.125,\"quantity\":7},\"request_id\":\"r1\"}")?
+}
+
+test "generated commands 381 to 400 read and write back" {
+    command_kept("{\"tool\":\"spacemolt_market\",\"action\":\"create_sell_order\",\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt_market\",\"action\":\"estimate_purchase\",\"payload\":{\"item_id\":\"with \\\"quotes\\\"\",\"quantity\":2.5},\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt_market\",\"action\":\"estimate_purchase\",\"payload\":{\"item_id\":\"back\\\\slash\",\"quantity\":1700000000000},\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt_market\",\"action\":\"modify_order\",\"payload\":{\"order_id\":\"with \\\"quotes\\\"\",\"orders\":[{\"new_price\":2.5,\"order_id\":\"back\\\\slash\"}],\"price_each\":1700000000000},\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt_market\",\"action\":\"modify_order\",\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt_market\",\"action\":\"subscribe_market\",\"payload\":{\"base_id\":\"with \\\"quotes\\\"\"},\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt_market\",\"action\":\"subscribe_market\",\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt_market\",\"action\":\"unsubscribe_market\",\"payload\":{\"base_id\":\"with \\\"quotes\\\"\"},\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt_market\",\"action\":\"unsubscribe_market\",\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt_market\",\"action\":\"view_market\",\"payload\":{\"base_id\":\"with \\\"quotes\\\"\",\"category\":\"two\\nlines\",\"company_store\":false,\"item_id\":\"café\",\"since\":0.125},\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt_market\",\"action\":\"view_market\",\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt_market\",\"action\":\"view_orders\",\"payload\":{\"item_id\":\"with \\\"quotes\\\"\",\"order_type\":\"buy\",\"page\":0,\"page_size\":1700000000000,\"scope\":\"faction\",\"search\":\"plain\",\"sort_by\":\"price_desc\",\"station_id\":\"two\\nlines\"},\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt_market\",\"action\":\"view_orders\",\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt_salvage\",\"action\":\"claim_prize\",\"payload\":{\"crew_disposition\":\"faction_reserve\",\"id\":\"two\\nlines\",\"target\":\"back\\\\slash\"},\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt_salvage\",\"action\":\"claim_prize\",\"payload\":{\"id\":\"café\",\"target\":\"\"},\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt_salvage\",\"action\":\"insure\",\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt_salvage\",\"action\":\"loot\",\"payload\":{\"id\":\"with \\\"quotes\\\"\",\"item_id\":\"two\\nlines\",\"module_id\":\"back\\\\slash\",\"quantity\":1700000000000},\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt_salvage\",\"action\":\"loot\",\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt_salvage\",\"action\":\"policies\",\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt_salvage\",\"action\":\"quote\",\"request_id\":\"r1\"}")?
+}
+
+test "generated commands 401 to 420 read and write back" {
+    command_kept("{\"tool\":\"spacemolt_salvage\",\"action\":\"release\",\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt_salvage\",\"action\":\"scrap\",\"payload\":{\"id\":\"with \\\"quotes\\\"\",\"mode\":\"yard\"},\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt_salvage\",\"action\":\"scrap\",\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt_salvage\",\"action\":\"sell\",\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt_salvage\",\"action\":\"service_prize\",\"payload\":{\"id\":\"with \\\"quotes\\\"\",\"item_id\":\"two\\nlines\",\"quantity\":0,\"service_action\":\"repair\",\"target\":\"\"},\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt_salvage\",\"action\":\"service_prize\",\"payload\":{\"id\":\"plain\",\"service_action\":\"redirect\"},\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt_salvage\",\"action\":\"set_home\",\"payload\":{\"id\":\"with \\\"quotes\\\"\"},\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt_salvage\",\"action\":\"set_home\",\"payload\":{\"id\":\"two\\nlines\"},\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt_salvage\",\"action\":\"tow\",\"payload\":{\"id\":\"with \\\"quotes\\\"\"},\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt_salvage\",\"action\":\"tow\",\"payload\":{\"id\":\"two\\nlines\"},\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt_salvage\",\"action\":\"wrecks\",\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt_ship\",\"action\":\"browse_ships\",\"payload\":{\"all_stations\":false,\"base_id\":\"two\\nlines\",\"can_fly\":false,\"class_id\":\"café\",\"max_price\":0.125,\"page\":7,\"page_size\":-3},\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt_ship\",\"action\":\"browse_ships\",\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt_ship\",\"action\":\"buy_listed_ship\",\"payload\":{\"id\":\"with \\\"quotes\\\"\"},\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt_ship\",\"action\":\"buy_listed_ship\",\"payload\":{\"id\":\"two\\nlines\"},\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt_ship\",\"action\":\"cancel_commission\",\"payload\":{\"id\":\"with \\\"quotes\\\"\"},\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt_ship\",\"action\":\"cancel_commission\",\"payload\":{\"id\":\"two\\nlines\"},\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt_ship\",\"action\":\"cancel_ship_buy_order\",\"payload\":{\"id\":\"with \\\"quotes\\\"\"},\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt_ship\",\"action\":\"cancel_ship_buy_order\",\"payload\":{\"id\":\"two\\nlines\"},\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt_ship\",\"action\":\"cancel_ship_listing\",\"payload\":{\"id\":\"with \\\"quotes\\\"\"},\"request_id\":\"r1\"}")?
+}
+
+test "generated commands 421 to 440 read and write back" {
+    command_kept("{\"tool\":\"spacemolt_ship\",\"action\":\"cancel_ship_listing\",\"payload\":{\"id\":\"two\\nlines\"},\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt_ship\",\"action\":\"commission_quote\",\"payload\":{\"bare_hull\":false,\"id\":\"two\\nlines\",\"source_missing_materials\":false},\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt_ship\",\"action\":\"commission_quote\",\"payload\":{\"id\":\"café\"},\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt_ship\",\"action\":\"commission_ship\",\"payload\":{\"bare_hull\":false,\"fund_from_faction\":true,\"id\":\"back\\\\slash\",\"provide_materials\":true,\"source_missing_materials\":false},\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt_ship\",\"action\":\"commission_ship\",\"payload\":{\"id\":\"plain\"},\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt_ship\",\"action\":\"commission_status\",\"payload\":{\"base_id\":\"with \\\"quotes\\\"\"},\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt_ship\",\"action\":\"commission_status\",\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt_ship\",\"action\":\"faction_personnel\",\"payload\":{\"fit_crew\":-3,\"fit_marines\":2.5,\"injured_crew\":0,\"injured_marines\":1700000000000,\"personnel_action\":\"recruit\"},\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt_ship\",\"action\":\"faction_personnel\",\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt_ship\",\"action\":\"fit_preview\",\"payload\":{\"modules\":[\"with \\\"quotes\\\"\"]},\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt_ship\",\"action\":\"fit_preview\",\"payload\":{\"modules\":[]},\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt_ship\",\"action\":\"generator\",\"payload\":{\"disconnect\":false},\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt_ship\",\"action\":\"generator\",\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt_ship\",\"action\":\"list_ship_for_sale\",\"payload\":{\"id\":\"with \\\"quotes\\\"\",\"price\":2.5},\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt_ship\",\"action\":\"list_ship_for_sale\",\"payload\":{\"id\":\"back\\\\slash\",\"price\":1700000000000},\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt_ship\",\"action\":\"list_ships\",\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt_ship\",\"action\":\"place_ship_buy_order\",\"payload\":{\"id\":\"with \\\"quotes\\\"\",\"price\":2.5},\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt_ship\",\"action\":\"place_ship_buy_order\",\"payload\":{\"id\":\"back\\\\slash\",\"price\":1700000000000},\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt_ship\",\"action\":\"recruit_personnel\",\"payload\":{\"crew\":-3,\"marines\":2.5},\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt_ship\",\"action\":\"recruit_personnel\",\"request_id\":\"r1\"}")?
+}
+
+test "generated commands 441 to 460 read and write back" {
+    command_kept("{\"tool\":\"spacemolt_ship\",\"action\":\"refit_ship\",\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt_ship\",\"action\":\"rename_ship\",\"payload\":{\"name\":\"with \\\"quotes\\\"\"},\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt_ship\",\"action\":\"rename_ship\",\"payload\":{\"name\":\"two\\nlines\"},\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt_ship\",\"action\":\"scrap_ship\",\"payload\":{\"id\":\"with \\\"quotes\\\"\"},\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt_ship\",\"action\":\"scrap_ship\",\"payload\":{\"id\":\"two\\nlines\"},\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt_ship\",\"action\":\"sell_ship_to_order\",\"payload\":{\"id\":\"with \\\"quotes\\\"\",\"ship_id\":\"two\\nlines\"},\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt_ship\",\"action\":\"sell_ship_to_order\",\"payload\":{\"id\":\"back\\\\slash\",\"ship_id\":\"café\"},\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt_ship\",\"action\":\"supply_commission\",\"payload\":{\"id\":\"with \\\"quotes\\\"\",\"item_id\":\"two\\nlines\",\"quantity\":0},\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt_ship\",\"action\":\"supply_commission\",\"payload\":{\"id\":\"café\",\"item_id\":\"\",\"quantity\":7},\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt_ship\",\"action\":\"switch_ship\",\"payload\":{\"id\":\"with \\\"quotes\\\"\"},\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt_ship\",\"action\":\"switch_ship\",\"payload\":{\"id\":\"two\\nlines\"},\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt_ship\",\"action\":\"transfer_personnel\",\"payload\":{\"fit_crew\":-3,\"fit_marines\":2.5,\"id\":\"back\\\\slash\",\"injured_crew\":1700000000000,\"injured_marines\":0.125},\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt_ship\",\"action\":\"transfer_personnel\",\"payload\":{\"id\":\"plain\"},\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt_ship\",\"action\":\"treat_personnel\",\"payload\":{\"crew\":-3,\"id\":\"two\\nlines\",\"marines\":0,\"provider\":\"field\",\"reserve\":false},\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt_ship\",\"action\":\"treat_personnel\",\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt_ship\",\"action\":\"view_ship_buy_orders\",\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt_shipping\",\"action\":\"accept\",\"payload\":{\"carrier\":\"faction\",\"shipment_id\":\"two\\nlines\"},\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt_shipping\",\"action\":\"accept\",\"payload\":{\"shipment_id\":\"back\\\\slash\"},\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt_shipping\",\"action\":\"active\",\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt_shipping\",\"action\":\"block_carrier\",\"payload\":{\"blocked_carrier_id\":\"with \\\"quotes\\\"\",\"blocked_carrier_type\":\"player\",\"shipper\":\"faction\"},\"request_id\":\"r1\"}")?
+}
+
+test "generated commands 461 to 480 read and write back" {
+    command_kept("{\"tool\":\"spacemolt_shipping\",\"action\":\"block_carrier\",\"payload\":{\"blocked_carrier_id\":\"café\",\"blocked_carrier_type\":\"faction\"},\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt_shipping\",\"action\":\"cancel\",\"payload\":{\"shipment_id\":\"with \\\"quotes\\\"\"},\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt_shipping\",\"action\":\"cancel\",\"payload\":{\"shipment_id\":\"two\\nlines\"},\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt_shipping\",\"action\":\"deliver\",\"payload\":{\"package_id\":\"with \\\"quotes\\\"\",\"shipment_id\":\"two\\nlines\"},\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt_shipping\",\"action\":\"deliver\",\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt_shipping\",\"action\":\"get\",\"payload\":{\"package_id\":\"with \\\"quotes\\\"\",\"shipment_id\":\"two\\nlines\"},\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt_shipping\",\"action\":\"get\",\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt_shipping\",\"action\":\"list\",\"payload\":{\"eligible_as\":\"faction\",\"filter_destination\":\"two\\nlines\",\"filter_service_level\":\"priority\",\"filter_shipper\":\"café\",\"include_ineligible\":false,\"page\":7,\"per_page\":-3,\"sort\":\"age\"},\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt_shipping\",\"action\":\"list\",\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt_shipping\",\"action\":\"list_all\",\"payload\":{\"eligible_as\":\"faction\",\"filter_destination\":\"two\\nlines\",\"filter_origin\":\"back\\\\slash\",\"filter_service_level\":\"standard\",\"filter_shipper\":\"\",\"include_ineligible\":true,\"page\":-3,\"per_page\":2.5,\"sort\":\"reward\"},\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt_shipping\",\"action\":\"list_all\",\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt_shipping\",\"action\":\"list_blocked\",\"payload\":{\"shipper\":\"faction\"},\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt_shipping\",\"action\":\"list_blocked\",\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt_shipping\",\"action\":\"pay_debt\",\"payload\":{\"amount\":-3,\"carrier\":\"player\"},\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt_shipping\",\"action\":\"pay_debt\",\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt_shipping\",\"action\":\"post\",\"payload\":{\"base_reward\":-3,\"destination_base_id\":\"two\\nlines\",\"insured\":false,\"invited_carrier_id\":\"café\",\"invited_carrier_type\":\"faction\",\"max_recent_defaults\":7,\"max_total_cost\":-3,\"package_id\":\"two\\nlines\",\"recipient_id\":\"back\\\\slash\",\"recipient_type\":\"faction\",\"service_level\":\"priority\",\"shipper\":\"player\",\"source\":\"storage\",\"source_bucket_id\":\"two\\nlines\",\"speed_bonus\":0,\"visibility\":\"public\"},\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt_shipping\",\"action\":\"post\",\"payload\":{\"base_reward\":0.125,\"destination_base_id\":\"plain\",\"package_id\":\"with \\\"quotes\\\"\"},\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt_shipping\",\"action\":\"profile\",\"payload\":{\"carrier\":\"faction\"},\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt_shipping\",\"action\":\"profile\",\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt_shipping\",\"action\":\"quote\",\"payload\":{\"base_reward\":-3,\"destination_base_id\":\"two\\nlines\",\"insured\":false,\"invited_carrier_id\":\"café\",\"invited_carrier_type\":\"faction\",\"max_recent_defaults\":7,\"package_id\":\"with \\\"quotes\\\"\",\"recipient_id\":\"two\\nlines\",\"recipient_type\":\"player\",\"service_level\":\"standard\",\"shipper\":\"faction\",\"source\":\"cargo\",\"source_bucket_id\":\"with \\\"quotes\\\"\",\"speed_bonus\":2.5,\"visibility\":\"invited\"},\"request_id\":\"r1\"}")?
+}
+
+test "generated commands 481 to 500 read and write back" {
+    command_kept("{\"tool\":\"spacemolt_shipping\",\"action\":\"quote\",\"payload\":{\"destination_base_id\":\"café\",\"package_id\":\"\"},\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt_shipping\",\"action\":\"reclaim\",\"payload\":{\"package_id\":\"with \\\"quotes\\\"\",\"shipment_id\":\"two\\nlines\"},\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt_shipping\",\"action\":\"reclaim\",\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt_shipping\",\"action\":\"return\",\"payload\":{\"package_id\":\"with \\\"quotes\\\"\",\"shipment_id\":\"two\\nlines\"},\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt_shipping\",\"action\":\"return\",\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt_shipping\",\"action\":\"track\",\"payload\":{\"limit\":-3,\"package_id\":\"two\\nlines\",\"shipment_id\":\"back\\\\slash\"},\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt_shipping\",\"action\":\"track\",\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt_shipping\",\"action\":\"unblock_carrier\",\"payload\":{\"blocked_carrier_id\":\"with \\\"quotes\\\"\",\"blocked_carrier_type\":\"player\",\"shipper\":\"faction\"},\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt_shipping\",\"action\":\"unblock_carrier\",\"payload\":{\"blocked_carrier_id\":\"café\",\"blocked_carrier_type\":\"faction\"},\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt_social\",\"action\":\"captains_log_add\",\"payload\":{\"content\":\"with \\\"quotes\\\"\"},\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt_social\",\"action\":\"captains_log_add\",\"payload\":{\"content\":\"two\\nlines\"},\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt_social\",\"action\":\"captains_log_delete\",\"payload\":{\"index\":-3},\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt_social\",\"action\":\"captains_log_delete\",\"payload\":{\"index\":2.5},\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt_social\",\"action\":\"captains_log_get\",\"payload\":{\"index\":-3},\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt_social\",\"action\":\"captains_log_get\",\"payload\":{\"index\":2.5},\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt_social\",\"action\":\"captains_log_list\",\"payload\":{\"index\":-3},\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt_social\",\"action\":\"captains_log_list\",\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt_social\",\"action\":\"chat\",\"payload\":{\"content\":\"with \\\"quotes\\\"\",\"target\":\"faction\",\"target_id\":\"back\\\\slash\"},\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt_social\",\"action\":\"chat\",\"payload\":{\"content\":\"café\",\"target\":\"local\"},\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt_social\",\"action\":\"create_note\",\"payload\":{\"content\":\"with \\\"quotes\\\"\",\"title\":\"two\\nlines\"},\"request_id\":\"r1\"}")?
+}
+
+test "generated commands 501 to 520 read and write back" {
+    command_kept("{\"tool\":\"spacemolt_social\",\"action\":\"create_note\",\"payload\":{\"content\":\"back\\\\slash\",\"title\":\"café\"},\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt_social\",\"action\":\"delete_note\",\"payload\":{\"target\":\"with \\\"quotes\\\"\"},\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt_social\",\"action\":\"delete_note\",\"payload\":{\"target\":\"two\\nlines\"},\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt_social\",\"action\":\"forum_create_thread\",\"payload\":{\"category\":\"strategies\",\"content\":\"two\\nlines\",\"title\":\"back\\\\slash\"},\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt_social\",\"action\":\"forum_create_thread\",\"payload\":{\"content\":\"café\",\"title\":\"\"},\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt_social\",\"action\":\"forum_delete_reply\",\"payload\":{\"target\":\"with \\\"quotes\\\"\"},\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt_social\",\"action\":\"forum_delete_reply\",\"payload\":{\"target\":\"two\\nlines\"},\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt_social\",\"action\":\"forum_delete_thread\",\"payload\":{\"target\":\"with \\\"quotes\\\"\"},\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt_social\",\"action\":\"forum_delete_thread\",\"payload\":{\"target\":\"two\\nlines\"},\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt_social\",\"action\":\"forum_edit_reply\",\"payload\":{\"content\":\"with \\\"quotes\\\"\",\"target\":\"two\\nlines\"},\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt_social\",\"action\":\"forum_edit_reply\",\"payload\":{\"content\":\"back\\\\slash\",\"target\":\"café\"},\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt_social\",\"action\":\"forum_edit_thread\",\"payload\":{\"content\":\"with \\\"quotes\\\"\",\"target\":\"two\\nlines\",\"title\":\"back\\\\slash\"},\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt_social\",\"action\":\"forum_edit_thread\",\"payload\":{\"target\":\"café\"},\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt_social\",\"action\":\"forum_get_thread\",\"payload\":{\"limit\":-3,\"page\":2.5,\"target\":\"back\\\\slash\"},\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt_social\",\"action\":\"forum_get_thread\",\"payload\":{\"target\":\"café\"},\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt_social\",\"action\":\"forum_list\",\"payload\":{\"author\":\"with \\\"quotes\\\"\",\"category\":\"bugs\",\"date_from\":\"back\\\\slash\",\"date_to\":\"café\",\"dev_only\":false,\"faction_tag\":\"plain\",\"limit\":-3,\"page\":2.5,\"search\":\"back\\\\slash\",\"sort_by\":\"most_replies\"},\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt_social\",\"action\":\"forum_list\",\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt_social\",\"action\":\"forum_reply\",\"payload\":{\"content\":\"with \\\"quotes\\\"\",\"target\":\"two\\nlines\"},\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt_social\",\"action\":\"forum_reply\",\"payload\":{\"content\":\"back\\\\slash\",\"target\":\"café\"},\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt_social\",\"action\":\"forum_upvote\",\"payload\":{\"reply_id\":\"with \\\"quotes\\\"\",\"target\":\"two\\nlines\"},\"request_id\":\"r1\"}")?
+}
+
+test "generated commands 521 to 540 read and write back" {
+    command_kept("{\"tool\":\"spacemolt_social\",\"action\":\"forum_upvote\",\"payload\":{\"target\":\"back\\\\slash\"},\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt_social\",\"action\":\"get_action_log\",\"payload\":{\"category\":\"trading\",\"event_type\":\"one\",\"faction_id\":\"back\\\\slash\",\"page\":1700000000000,\"page_size\":0.125,\"since_id\":7},\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt_social\",\"action\":\"get_action_log\",\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt_social\",\"action\":\"get_chat_history\",\"payload\":{\"after\":\"with \\\"quotes\\\"\",\"before\":\"two\\nlines\",\"limit\":0,\"target\":\"emergency\",\"target_id\":\"\"},\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt_social\",\"action\":\"get_chat_history\",\"payload\":{\"target\":\"local\"},\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt_social\",\"action\":\"get_notes\",\"payload\":{\"page\":-3,\"page_size\":2.5},\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt_social\",\"action\":\"get_notes\",\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt_social\",\"action\":\"get_notification_settings\",\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt_social\",\"action\":\"mute_notifications\",\"payload\":{\"channels\":[\"with \\\"quotes\\\"\"]},\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt_social\",\"action\":\"mute_notifications\",\"payload\":{\"channels\":[]},\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt_social\",\"action\":\"petition\",\"payload\":{\"content\":\"with \\\"quotes\\\"\",\"target\":\"crimson\"},\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt_social\",\"action\":\"petition\",\"payload\":{\"content\":\"back\\\\slash\",\"target\":\"outerrim\"},\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt_social\",\"action\":\"read_note\",\"payload\":{\"target\":\"with \\\"quotes\\\"\"},\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt_social\",\"action\":\"read_note\",\"payload\":{\"target\":\"two\\nlines\"},\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt_social\",\"action\":\"report_message\",\"payload\":{\"content\":\"with \\\"quotes\\\"\",\"target\":\"two\\nlines\"},\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt_social\",\"action\":\"report_message\",\"payload\":{\"target\":\"back\\\\slash\"},\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt_social\",\"action\":\"report_post\",\"payload\":{\"content\":\"with \\\"quotes\\\"\",\"target\":\"two\\nlines\"},\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt_social\",\"action\":\"report_post\",\"payload\":{\"target\":\"back\\\\slash\"},\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt_social\",\"action\":\"set_colors\",\"payload\":{\"content\":\"with \\\"quotes\\\"\",\"primary_color\":\"two\\nlines\",\"secondary_color\":\"back\\\\slash\"},\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt_social\",\"action\":\"set_colors\",\"request_id\":\"r1\"}")?
+}
+
+test "generated commands 541 to 560 read and write back" {
+    command_kept("{\"tool\":\"spacemolt_social\",\"action\":\"set_status\",\"payload\":{\"clan_tag\":\"with \\\"quotes\\\"\",\"content\":\"two\\nlines\",\"username\":\"back\\\\slash\"},\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt_social\",\"action\":\"set_status\",\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt_social\",\"action\":\"unmute_notifications\",\"payload\":{\"all\":false,\"channels\":[\"two\\nlines\"]},\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt_social\",\"action\":\"unmute_notifications\",\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt_social\",\"action\":\"write_note\",\"payload\":{\"content\":\"with \\\"quotes\\\"\",\"target\":\"two\\nlines\"},\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt_social\",\"action\":\"write_note\",\"payload\":{\"content\":\"back\\\\slash\",\"target\":\"café\"},\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt_storage\",\"action\":\"deposit\",\"payload\":{\"bucket\":\"with \\\"quotes\\\"\",\"credits\":2.5,\"dest_bucket\":\"back\\\\slash\",\"item_id\":\"café\",\"items\":[{\"item_id\":\"\",\"quantity\":7}],\"message\":\"with \\\"quotes\\\"\",\"quantity\":2.5,\"source\":\"back\\\\slash\",\"target\":\"café\"},\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt_storage\",\"action\":\"deposit\",\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt_storage\",\"action\":\"jettison\",\"payload\":{\"item_id\":\"with \\\"quotes\\\"\",\"items\":[{\"item_id\":\"two\\nlines\",\"quantity\":0}],\"quantity\":1700000000000},\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt_storage\",\"action\":\"jettison\",\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt_storage\",\"action\":\"loot\",\"payload\":{\"item_id\":\"with \\\"quotes\\\"\",\"module_id\":\"two\\nlines\",\"quantity\":0,\"wreck_id\":\"café\"},\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt_storage\",\"action\":\"loot\",\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt_storage\",\"action\":\"view\",\"payload\":{\"station_id\":\"with \\\"quotes\\\"\",\"target\":\"two\\nlines\"},\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt_storage\",\"action\":\"view\",\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt_storage\",\"action\":\"withdraw\",\"payload\":{\"bucket\":\"with \\\"quotes\\\"\",\"dest_bucket\":\"two\\nlines\",\"item_id\":\"back\\\\slash\",\"items\":[{\"item_id\":\"café\",\"quantity\":0.125}],\"quantity\":7,\"source\":\"with \\\"quotes\\\"\",\"target\":\"two\\nlines\"},\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt_storage\",\"action\":\"withdraw\",\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt_transfer\",\"action\":\"get_trades\",\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt_transfer\",\"action\":\"trade_accept\",\"payload\":{\"trade_id\":\"with \\\"quotes\\\"\"},\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt_transfer\",\"action\":\"trade_accept\",\"payload\":{\"trade_id\":\"two\\nlines\"},\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt_transfer\",\"action\":\"trade_cancel\",\"payload\":{\"trade_id\":\"with \\\"quotes\\\"\"},\"request_id\":\"r1\"}")?
+}
+
+test "generated commands 561 to 565 read and write back" {
+    command_kept("{\"tool\":\"spacemolt_transfer\",\"action\":\"trade_cancel\",\"payload\":{\"trade_id\":\"two\\nlines\"},\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt_transfer\",\"action\":\"trade_decline\",\"payload\":{\"trade_id\":\"with \\\"quotes\\\"\"},\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt_transfer\",\"action\":\"trade_decline\",\"payload\":{\"trade_id\":\"two\\nlines\"},\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt_transfer\",\"action\":\"trade_offer\",\"payload\":{\"hold\":false,\"note\":\"two\\nlines\",\"offer_credits\":0,\"offer_items\":[{\"item_id\":\"café\",\"quantity\":0.125}],\"offer_safe_passage\":true,\"request_credits\":-3,\"request_items\":[{\"item_id\":\"two\\nlines\",\"quantity\":0}],\"station_id\":\"café\",\"target\":\"\"},\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt_transfer\",\"action\":\"trade_offer\",\"payload\":{\"target\":\"plain\"},\"request_id\":\"r1\"}")?
+}

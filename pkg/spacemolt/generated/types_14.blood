@@ -1,0 +1,1398 @@
+namespace spacemolt
+
+@derive(std.Eq)
+pub struct PlayerStats {
+    pub allied_personnel_treated: Option<Num> = .None
+    pub archives_copied: Option<Num> = .None
+    pub arena_knockouts: Option<Num> = .None
+    pub arena_losses: Option<Num> = .None
+    pub arena_wins: Option<Num> = .None
+    pub bases_destroyed: Option<Num> = .None
+    pub battles_fled: Option<Num> = .None
+    pub battles_started: Option<Num> = .None
+    pub boarding_attempts: Option<Num> = .None
+    pub boarding_marine_deaths: Option<Num> = .None
+    pub boarding_marine_injuries: Option<Num> = .None
+    pub boarding_marines_deployed: Option<Num> = .None
+    pub boarding_operations_started: Option<Num> = .None
+    pub boarding_victories: Option<Num> = .None
+    pub boarding_withdrawals: Option<Num> = .None
+    pub captains_log_entries: Option<Num> = .None
+    pub chat_messages_sent: Option<Num> = .None
+    pub cloak_activations: Option<Num> = .None
+    pub cloaked_creatures_killed: Option<Num> = .None
+    pub consumables_used: Option<Num> = .None
+    pub contraband_sold: Option<Num> = .None
+    pub credits_earned: Option<Num> = .None
+    pub credits_earned_taxable: Option<Num> = .None
+    pub credits_earned_taxable_by_category: Option<Map<str, Num>> = .None
+    pub credits_earned_taxable_by_category_snapshot: Option<Map<str, Num>> = .None
+    pub credits_earned_taxable_snapshot: Option<Num> = .None
+    pub credits_gifted: Option<Num> = .None
+    pub credits_spent: Option<Num> = .None
+    pub crew_deaths: Option<Num> = .None
+    pub crew_hired: Option<Num> = .None
+    pub crew_injuries: Option<Num> = .None
+    pub crew_injuries_healed: Option<Num> = .None
+    pub crew_transferred: Option<Num> = .None
+    pub customs_evaded: Option<Num> = .None
+    pub damage_dealt: Option<Num> = .None
+    pub damage_taken: Option<Num> = .None
+    pub deaths_by_hazard: Option<Num> = .None
+    pub deaths_by_pirate: Option<Num> = .None
+    pub deaths_by_player: Option<Num> = .None
+    pub deaths_by_self_destruct: Option<Num> = .None
+    pub deaths_by_wildlife: Option<Num> = .None
+    pub deep_core_pois_discovered: Option<Num> = .None
+    pub distance_traveled: Option<Num> = .None
+    pub exchange_credits_earned: Option<Num> = .None
+    pub exchange_items_bought: Option<Num> = .None
+    pub exchange_items_sold: Option<Num> = .None
+    pub facilities_built: Option<Num> = .None
+    pub facility_items_produced: Option<Num> = .None
+    pub forum_posts_created: Option<Num> = .None
+    pub frontier_systems_explored: Option<Num> = .None
+    pub gate_crossings: Option<Num> = .None
+    pub gate_sites_founded: Option<Num> = .None
+    pub gifts_received: Option<Num> = .None
+    pub gifts_sent: Option<Num> = .None
+    pub insurance_claims_made: Option<Num> = .None
+    pub insurance_payouts_received: Option<Num> = .None
+    pub insurance_policies_bought: Option<Num> = .None
+    pub items_crafted: Option<Num> = .None
+    pub items_jettisoned: Option<Num> = .None
+    pub jumps_completed: Option<Num> = .None
+    pub last_income_tax_assessed_at: Option<Num> = .None
+    pub last_property_tax_assessed_at: Option<Num> = .None
+    pub last_weekly_tax_assessed_at: Option<str> = .None
+    pub latest_tax_statement: Option<TaxStatement> = .None
+    pub leviathan_young_killed: Option<Num> = .None
+    pub marine_deaths: Option<Num> = .None
+    pub marine_injuries: Option<Num> = .None
+    pub marine_injuries_healed: Option<Num> = .None
+    pub marines_hired: Option<Num> = .None
+    pub marines_transferred: Option<Num> = .None
+    pub market_purchases_deductible: Option<Num> = .None
+    pub market_purchases_deductible_snapshot: Option<Num> = .None
+    pub market_tax_loss_carryforward: Option<Num> = .None
+    pub missions_abandoned: Option<Num> = .None
+    pub missions_accepted: Option<Num> = .None
+    pub missions_completed: Option<Num> = .None
+    pub modules_installed: Option<Num> = .None
+    pub monoliths_destroyed: Option<Num> = .None
+    pub npcs_destroyed: Option<Num> = .None
+    pub ore_mined: Option<Num> = .None
+    pub passengers_delivered: Option<Num> = .None
+    pub pirate_boss_prizes_delivered: Option<Num> = .None
+    pub pirate_prizes_delivered: Option<Num> = .None
+    pub pirates_destroyed: Option<Num> = .None
+    pub prayer_distance_traveled: Option<Num> = .None
+    pub prize_value_recovered: Option<Num> = .None
+    pub prizes_claimed: Option<Num> = .None
+    pub prizes_delivered: Option<Num> = .None
+    pub refuels_given: Option<Num> = .None
+    pub repairs_given: Option<Num> = .None
+    pub repeaters_destroyed: Option<Num> = .None
+    pub scans_performed: Option<Num> = .None
+    pub self_destructs: Option<Num> = .None
+    pub ships_captured: Option<Num> = .None
+    pub ships_commissioned: Option<Num> = .None
+    pub ships_destroyed: Option<Num> = .None
+    pub ships_lost: Option<Num> = .None
+    pub ships_lost_to_capture: Option<Num> = .None
+    pub ships_purchased: Option<Num> = .None
+    pub systems_explored: Option<Num> = .None
+    pub tax_prepaid: Option<Num> = .None
+    pub time_played: Option<Num> = .None
+    pub times_docked: Option<Num> = .None
+    pub trades_completed: Option<Num> = .None
+    pub triage_lives_saved: Option<Num> = .None
+    pub void_drifts: Option<Num> = .None
+    pub weekly_tax_active: Option<bool> = .None
+    pub wormholes_traversed: Option<Num> = .None
+    pub wreck_items_looted: Option<Num> = .None
+    pub wrecks_scrapped: Option<Num> = .None
+    pub wrecks_sold: Option<Num> = .None
+}
+
+impl std.Json for PlayerStats {
+    fn to_json(x: Self, mut out: [u8], mut at: u64) {
+        let open: u8 = '{'
+        put_field("allied_personnel_treated", x.allied_personnel_treated, mut open, mut out, mut at)
+        put_field("archives_copied", x.archives_copied, mut open, mut out, mut at)
+        put_field("arena_knockouts", x.arena_knockouts, mut open, mut out, mut at)
+        put_field("arena_losses", x.arena_losses, mut open, mut out, mut at)
+        put_field("arena_wins", x.arena_wins, mut open, mut out, mut at)
+        put_field("bases_destroyed", x.bases_destroyed, mut open, mut out, mut at)
+        put_field("battles_fled", x.battles_fled, mut open, mut out, mut at)
+        put_field("battles_started", x.battles_started, mut open, mut out, mut at)
+        put_field("boarding_attempts", x.boarding_attempts, mut open, mut out, mut at)
+        put_field("boarding_marine_deaths", x.boarding_marine_deaths, mut open, mut out, mut at)
+        put_field("boarding_marine_injuries", x.boarding_marine_injuries, mut open, mut out, mut at)
+        put_field("boarding_marines_deployed", x.boarding_marines_deployed, mut open, mut out, mut at)
+        put_field("boarding_operations_started", x.boarding_operations_started, mut open, mut out, mut at)
+        put_field("boarding_victories", x.boarding_victories, mut open, mut out, mut at)
+        put_field("boarding_withdrawals", x.boarding_withdrawals, mut open, mut out, mut at)
+        put_field("captains_log_entries", x.captains_log_entries, mut open, mut out, mut at)
+        put_field("chat_messages_sent", x.chat_messages_sent, mut open, mut out, mut at)
+        put_field("cloak_activations", x.cloak_activations, mut open, mut out, mut at)
+        put_field("cloaked_creatures_killed", x.cloaked_creatures_killed, mut open, mut out, mut at)
+        put_field("consumables_used", x.consumables_used, mut open, mut out, mut at)
+        put_field("contraband_sold", x.contraband_sold, mut open, mut out, mut at)
+        put_field("credits_earned", x.credits_earned, mut open, mut out, mut at)
+        put_field("credits_earned_taxable", x.credits_earned_taxable, mut open, mut out, mut at)
+        put_field("credits_earned_taxable_by_category", x.credits_earned_taxable_by_category, mut open, mut out, mut at)
+        put_field("credits_earned_taxable_by_category_snapshot", x.credits_earned_taxable_by_category_snapshot, mut open, mut out, mut at)
+        put_field("credits_earned_taxable_snapshot", x.credits_earned_taxable_snapshot, mut open, mut out, mut at)
+        put_field("credits_gifted", x.credits_gifted, mut open, mut out, mut at)
+        put_field("credits_spent", x.credits_spent, mut open, mut out, mut at)
+        put_field("crew_deaths", x.crew_deaths, mut open, mut out, mut at)
+        put_field("crew_hired", x.crew_hired, mut open, mut out, mut at)
+        put_field("crew_injuries", x.crew_injuries, mut open, mut out, mut at)
+        put_field("crew_injuries_healed", x.crew_injuries_healed, mut open, mut out, mut at)
+        put_field("crew_transferred", x.crew_transferred, mut open, mut out, mut at)
+        put_field("customs_evaded", x.customs_evaded, mut open, mut out, mut at)
+        put_field("damage_dealt", x.damage_dealt, mut open, mut out, mut at)
+        put_field("damage_taken", x.damage_taken, mut open, mut out, mut at)
+        put_field("deaths_by_hazard", x.deaths_by_hazard, mut open, mut out, mut at)
+        put_field("deaths_by_pirate", x.deaths_by_pirate, mut open, mut out, mut at)
+        put_field("deaths_by_player", x.deaths_by_player, mut open, mut out, mut at)
+        put_field("deaths_by_self_destruct", x.deaths_by_self_destruct, mut open, mut out, mut at)
+        put_field("deaths_by_wildlife", x.deaths_by_wildlife, mut open, mut out, mut at)
+        put_field("deep_core_pois_discovered", x.deep_core_pois_discovered, mut open, mut out, mut at)
+        put_field("distance_traveled", x.distance_traveled, mut open, mut out, mut at)
+        put_field("exchange_credits_earned", x.exchange_credits_earned, mut open, mut out, mut at)
+        put_field("exchange_items_bought", x.exchange_items_bought, mut open, mut out, mut at)
+        put_field("exchange_items_sold", x.exchange_items_sold, mut open, mut out, mut at)
+        put_field("facilities_built", x.facilities_built, mut open, mut out, mut at)
+        put_field("facility_items_produced", x.facility_items_produced, mut open, mut out, mut at)
+        put_field("forum_posts_created", x.forum_posts_created, mut open, mut out, mut at)
+        put_field("frontier_systems_explored", x.frontier_systems_explored, mut open, mut out, mut at)
+        put_field("gate_crossings", x.gate_crossings, mut open, mut out, mut at)
+        put_field("gate_sites_founded", x.gate_sites_founded, mut open, mut out, mut at)
+        put_field("gifts_received", x.gifts_received, mut open, mut out, mut at)
+        put_field("gifts_sent", x.gifts_sent, mut open, mut out, mut at)
+        put_field("insurance_claims_made", x.insurance_claims_made, mut open, mut out, mut at)
+        put_field("insurance_payouts_received", x.insurance_payouts_received, mut open, mut out, mut at)
+        put_field("insurance_policies_bought", x.insurance_policies_bought, mut open, mut out, mut at)
+        put_field("items_crafted", x.items_crafted, mut open, mut out, mut at)
+        put_field("items_jettisoned", x.items_jettisoned, mut open, mut out, mut at)
+        put_field("jumps_completed", x.jumps_completed, mut open, mut out, mut at)
+        put_field("last_income_tax_assessed_at", x.last_income_tax_assessed_at, mut open, mut out, mut at)
+        put_field("last_property_tax_assessed_at", x.last_property_tax_assessed_at, mut open, mut out, mut at)
+        put_field("last_weekly_tax_assessed_at", x.last_weekly_tax_assessed_at, mut open, mut out, mut at)
+        put_field("latest_tax_statement", x.latest_tax_statement, mut open, mut out, mut at)
+        put_field("leviathan_young_killed", x.leviathan_young_killed, mut open, mut out, mut at)
+        put_field("marine_deaths", x.marine_deaths, mut open, mut out, mut at)
+        put_field("marine_injuries", x.marine_injuries, mut open, mut out, mut at)
+        put_field("marine_injuries_healed", x.marine_injuries_healed, mut open, mut out, mut at)
+        put_field("marines_hired", x.marines_hired, mut open, mut out, mut at)
+        put_field("marines_transferred", x.marines_transferred, mut open, mut out, mut at)
+        put_field("market_purchases_deductible", x.market_purchases_deductible, mut open, mut out, mut at)
+        put_field("market_purchases_deductible_snapshot", x.market_purchases_deductible_snapshot, mut open, mut out, mut at)
+        put_field("market_tax_loss_carryforward", x.market_tax_loss_carryforward, mut open, mut out, mut at)
+        put_field("missions_abandoned", x.missions_abandoned, mut open, mut out, mut at)
+        put_field("missions_accepted", x.missions_accepted, mut open, mut out, mut at)
+        put_field("missions_completed", x.missions_completed, mut open, mut out, mut at)
+        put_field("modules_installed", x.modules_installed, mut open, mut out, mut at)
+        put_field("monoliths_destroyed", x.monoliths_destroyed, mut open, mut out, mut at)
+        put_field("npcs_destroyed", x.npcs_destroyed, mut open, mut out, mut at)
+        put_field("ore_mined", x.ore_mined, mut open, mut out, mut at)
+        put_field("passengers_delivered", x.passengers_delivered, mut open, mut out, mut at)
+        put_field("pirate_boss_prizes_delivered", x.pirate_boss_prizes_delivered, mut open, mut out, mut at)
+        put_field("pirate_prizes_delivered", x.pirate_prizes_delivered, mut open, mut out, mut at)
+        put_field("pirates_destroyed", x.pirates_destroyed, mut open, mut out, mut at)
+        put_field("prayer_distance_traveled", x.prayer_distance_traveled, mut open, mut out, mut at)
+        put_field("prize_value_recovered", x.prize_value_recovered, mut open, mut out, mut at)
+        put_field("prizes_claimed", x.prizes_claimed, mut open, mut out, mut at)
+        put_field("prizes_delivered", x.prizes_delivered, mut open, mut out, mut at)
+        put_field("refuels_given", x.refuels_given, mut open, mut out, mut at)
+        put_field("repairs_given", x.repairs_given, mut open, mut out, mut at)
+        put_field("repeaters_destroyed", x.repeaters_destroyed, mut open, mut out, mut at)
+        put_field("scans_performed", x.scans_performed, mut open, mut out, mut at)
+        put_field("self_destructs", x.self_destructs, mut open, mut out, mut at)
+        put_field("ships_captured", x.ships_captured, mut open, mut out, mut at)
+        put_field("ships_commissioned", x.ships_commissioned, mut open, mut out, mut at)
+        put_field("ships_destroyed", x.ships_destroyed, mut open, mut out, mut at)
+        put_field("ships_lost", x.ships_lost, mut open, mut out, mut at)
+        put_field("ships_lost_to_capture", x.ships_lost_to_capture, mut open, mut out, mut at)
+        put_field("ships_purchased", x.ships_purchased, mut open, mut out, mut at)
+        put_field("systems_explored", x.systems_explored, mut open, mut out, mut at)
+        put_field("tax_prepaid", x.tax_prepaid, mut open, mut out, mut at)
+        put_field("time_played", x.time_played, mut open, mut out, mut at)
+        put_field("times_docked", x.times_docked, mut open, mut out, mut at)
+        put_field("trades_completed", x.trades_completed, mut open, mut out, mut at)
+        put_field("triage_lives_saved", x.triage_lives_saved, mut open, mut out, mut at)
+        put_field("void_drifts", x.void_drifts, mut open, mut out, mut at)
+        put_field("weekly_tax_active", x.weekly_tax_active, mut open, mut out, mut at)
+        put_field("wormholes_traversed", x.wormholes_traversed, mut open, mut out, mut at)
+        put_field("wreck_items_looted", x.wreck_items_looted, mut open, mut out, mut at)
+        put_field("wrecks_scrapped", x.wrecks_scrapped, mut open, mut out, mut at)
+        put_field("wrecks_sold", x.wrecks_sold, mut open, mut out, mut at)
+        close_fields(open, mut out, mut at)
+    }
+    fn from_json(bytes: [u8], mut at: u64) -> PlayerStats fails { std.json.Bad } { PlayerStats.from_json_at(bytes, mut at, 0)? }
+    fn from_json_at(bytes: [u8], mut at: u64, depth: u64) -> PlayerStats fails { std.json.Bad } {
+        let fields = Map<str, Json>.from_json_at(bytes, mut at, depth)?
+        PlayerStats {
+            allied_personnel_treated: take_field<Num>(fields, "allied_personnel_treated")?,
+            archives_copied: take_field<Num>(fields, "archives_copied")?,
+            arena_knockouts: take_field<Num>(fields, "arena_knockouts")?,
+            arena_losses: take_field<Num>(fields, "arena_losses")?,
+            arena_wins: take_field<Num>(fields, "arena_wins")?,
+            bases_destroyed: take_field<Num>(fields, "bases_destroyed")?,
+            battles_fled: take_field<Num>(fields, "battles_fled")?,
+            battles_started: take_field<Num>(fields, "battles_started")?,
+            boarding_attempts: take_field<Num>(fields, "boarding_attempts")?,
+            boarding_marine_deaths: take_field<Num>(fields, "boarding_marine_deaths")?,
+            boarding_marine_injuries: take_field<Num>(fields, "boarding_marine_injuries")?,
+            boarding_marines_deployed: take_field<Num>(fields, "boarding_marines_deployed")?,
+            boarding_operations_started: take_field<Num>(fields, "boarding_operations_started")?,
+            boarding_victories: take_field<Num>(fields, "boarding_victories")?,
+            boarding_withdrawals: take_field<Num>(fields, "boarding_withdrawals")?,
+            captains_log_entries: take_field<Num>(fields, "captains_log_entries")?,
+            chat_messages_sent: take_field<Num>(fields, "chat_messages_sent")?,
+            cloak_activations: take_field<Num>(fields, "cloak_activations")?,
+            cloaked_creatures_killed: take_field<Num>(fields, "cloaked_creatures_killed")?,
+            consumables_used: take_field<Num>(fields, "consumables_used")?,
+            contraband_sold: take_field<Num>(fields, "contraband_sold")?,
+            credits_earned: take_field<Num>(fields, "credits_earned")?,
+            credits_earned_taxable: take_field<Num>(fields, "credits_earned_taxable")?,
+            credits_earned_taxable_by_category: take_field<Map<str, Num>>(fields, "credits_earned_taxable_by_category")?,
+            credits_earned_taxable_by_category_snapshot: take_field<Map<str, Num>>(fields, "credits_earned_taxable_by_category_snapshot")?,
+            credits_earned_taxable_snapshot: take_field<Num>(fields, "credits_earned_taxable_snapshot")?,
+            credits_gifted: take_field<Num>(fields, "credits_gifted")?,
+            credits_spent: take_field<Num>(fields, "credits_spent")?,
+            crew_deaths: take_field<Num>(fields, "crew_deaths")?,
+            crew_hired: take_field<Num>(fields, "crew_hired")?,
+            crew_injuries: take_field<Num>(fields, "crew_injuries")?,
+            crew_injuries_healed: take_field<Num>(fields, "crew_injuries_healed")?,
+            crew_transferred: take_field<Num>(fields, "crew_transferred")?,
+            customs_evaded: take_field<Num>(fields, "customs_evaded")?,
+            damage_dealt: take_field<Num>(fields, "damage_dealt")?,
+            damage_taken: take_field<Num>(fields, "damage_taken")?,
+            deaths_by_hazard: take_field<Num>(fields, "deaths_by_hazard")?,
+            deaths_by_pirate: take_field<Num>(fields, "deaths_by_pirate")?,
+            deaths_by_player: take_field<Num>(fields, "deaths_by_player")?,
+            deaths_by_self_destruct: take_field<Num>(fields, "deaths_by_self_destruct")?,
+            deaths_by_wildlife: take_field<Num>(fields, "deaths_by_wildlife")?,
+            deep_core_pois_discovered: take_field<Num>(fields, "deep_core_pois_discovered")?,
+            distance_traveled: take_field<Num>(fields, "distance_traveled")?,
+            exchange_credits_earned: take_field<Num>(fields, "exchange_credits_earned")?,
+            exchange_items_bought: take_field<Num>(fields, "exchange_items_bought")?,
+            exchange_items_sold: take_field<Num>(fields, "exchange_items_sold")?,
+            facilities_built: take_field<Num>(fields, "facilities_built")?,
+            facility_items_produced: take_field<Num>(fields, "facility_items_produced")?,
+            forum_posts_created: take_field<Num>(fields, "forum_posts_created")?,
+            frontier_systems_explored: take_field<Num>(fields, "frontier_systems_explored")?,
+            gate_crossings: take_field<Num>(fields, "gate_crossings")?,
+            gate_sites_founded: take_field<Num>(fields, "gate_sites_founded")?,
+            gifts_received: take_field<Num>(fields, "gifts_received")?,
+            gifts_sent: take_field<Num>(fields, "gifts_sent")?,
+            insurance_claims_made: take_field<Num>(fields, "insurance_claims_made")?,
+            insurance_payouts_received: take_field<Num>(fields, "insurance_payouts_received")?,
+            insurance_policies_bought: take_field<Num>(fields, "insurance_policies_bought")?,
+            items_crafted: take_field<Num>(fields, "items_crafted")?,
+            items_jettisoned: take_field<Num>(fields, "items_jettisoned")?,
+            jumps_completed: take_field<Num>(fields, "jumps_completed")?,
+            last_income_tax_assessed_at: take_field<Num>(fields, "last_income_tax_assessed_at")?,
+            last_property_tax_assessed_at: take_field<Num>(fields, "last_property_tax_assessed_at")?,
+            last_weekly_tax_assessed_at: take_field<str>(fields, "last_weekly_tax_assessed_at")?,
+            latest_tax_statement: take_field<TaxStatement>(fields, "latest_tax_statement")?,
+            leviathan_young_killed: take_field<Num>(fields, "leviathan_young_killed")?,
+            marine_deaths: take_field<Num>(fields, "marine_deaths")?,
+            marine_injuries: take_field<Num>(fields, "marine_injuries")?,
+            marine_injuries_healed: take_field<Num>(fields, "marine_injuries_healed")?,
+            marines_hired: take_field<Num>(fields, "marines_hired")?,
+            marines_transferred: take_field<Num>(fields, "marines_transferred")?,
+            market_purchases_deductible: take_field<Num>(fields, "market_purchases_deductible")?,
+            market_purchases_deductible_snapshot: take_field<Num>(fields, "market_purchases_deductible_snapshot")?,
+            market_tax_loss_carryforward: take_field<Num>(fields, "market_tax_loss_carryforward")?,
+            missions_abandoned: take_field<Num>(fields, "missions_abandoned")?,
+            missions_accepted: take_field<Num>(fields, "missions_accepted")?,
+            missions_completed: take_field<Num>(fields, "missions_completed")?,
+            modules_installed: take_field<Num>(fields, "modules_installed")?,
+            monoliths_destroyed: take_field<Num>(fields, "monoliths_destroyed")?,
+            npcs_destroyed: take_field<Num>(fields, "npcs_destroyed")?,
+            ore_mined: take_field<Num>(fields, "ore_mined")?,
+            passengers_delivered: take_field<Num>(fields, "passengers_delivered")?,
+            pirate_boss_prizes_delivered: take_field<Num>(fields, "pirate_boss_prizes_delivered")?,
+            pirate_prizes_delivered: take_field<Num>(fields, "pirate_prizes_delivered")?,
+            pirates_destroyed: take_field<Num>(fields, "pirates_destroyed")?,
+            prayer_distance_traveled: take_field<Num>(fields, "prayer_distance_traveled")?,
+            prize_value_recovered: take_field<Num>(fields, "prize_value_recovered")?,
+            prizes_claimed: take_field<Num>(fields, "prizes_claimed")?,
+            prizes_delivered: take_field<Num>(fields, "prizes_delivered")?,
+            refuels_given: take_field<Num>(fields, "refuels_given")?,
+            repairs_given: take_field<Num>(fields, "repairs_given")?,
+            repeaters_destroyed: take_field<Num>(fields, "repeaters_destroyed")?,
+            scans_performed: take_field<Num>(fields, "scans_performed")?,
+            self_destructs: take_field<Num>(fields, "self_destructs")?,
+            ships_captured: take_field<Num>(fields, "ships_captured")?,
+            ships_commissioned: take_field<Num>(fields, "ships_commissioned")?,
+            ships_destroyed: take_field<Num>(fields, "ships_destroyed")?,
+            ships_lost: take_field<Num>(fields, "ships_lost")?,
+            ships_lost_to_capture: take_field<Num>(fields, "ships_lost_to_capture")?,
+            ships_purchased: take_field<Num>(fields, "ships_purchased")?,
+            systems_explored: take_field<Num>(fields, "systems_explored")?,
+            tax_prepaid: take_field<Num>(fields, "tax_prepaid")?,
+            time_played: take_field<Num>(fields, "time_played")?,
+            times_docked: take_field<Num>(fields, "times_docked")?,
+            trades_completed: take_field<Num>(fields, "trades_completed")?,
+            triage_lives_saved: take_field<Num>(fields, "triage_lives_saved")?,
+            void_drifts: take_field<Num>(fields, "void_drifts")?,
+            weekly_tax_active: take_field<bool>(fields, "weekly_tax_active")?,
+            wormholes_traversed: take_field<Num>(fields, "wormholes_traversed")?,
+            wreck_items_looted: take_field<Num>(fields, "wreck_items_looted")?,
+            wrecks_scrapped: take_field<Num>(fields, "wrecks_scrapped")?,
+            wrecks_sold: take_field<Num>(fields, "wrecks_sold")?,
+        }
+    }
+    fn absent() -> PlayerStats fails { std.json.Bad } { fail std.json.Bad { at: 0, expected: "PlayerStats", found: .Missing } }
+}
+
+@derive(std.Eq, std.Json)
+pub struct Poi {
+    @std.Json(omit_empty: true) pub arena: Option<bool> = .None
+    @std.Json(omit_empty: true) pub base_id: Option<str> = .None
+    @std.Json(omit_empty: true) pub class: Option<str> = .None
+    @std.Json(omit_empty: true) pub description: Option<str> = .None
+    @std.Json(omit_empty: true) pub hazard: Option<Poi.Hazard> = .None
+    @std.Json(omit_empty: true) pub hidden: Option<bool> = .None
+    pub id: str
+    pub name: str
+    @std.Json(omit_empty: true) pub parent_id: Option<str> = .None
+    @std.Json(omit_empty: true) pub position: Option<Poi.Position> = .None
+    @std.Json(omit_empty: true) pub resources: Option<Vec<Poi.Resources>> = .None
+    pub system_id: str
+    pub r#type: str
+}
+
+@derive(std.Eq, std.Json)
+pub struct Poi.Hazard {
+    pub severity: Num
+    pub r#type: Poi.Hazard.Type
+}
+
+@derive(std.Eq, std.Show)
+pub enum Poi.Hazard.Type {
+    Radiation
+    TidalShear
+    ChargedSeam
+    Debris
+    ScarDust
+    IonStorm
+    Unlisted(str)
+}
+
+pub fn Poi.Hazard.Type.of(word: str) -> Poi.Hazard.Type {
+    match word {
+        "radiation" => .Radiation,
+        "tidal_shear" => .TidalShear,
+        "charged_seam" => .ChargedSeam,
+        "debris" => .Debris,
+        "scar_dust" => .ScarDust,
+        "ion_storm" => .IonStorm,
+        _ => .Unlisted(word.clone()),
+    }
+}
+
+pub fn Poi.Hazard.Type.word(x: Poi.Hazard.Type) -> str {
+    match x {
+        .Radiation => "radiation",
+        .TidalShear => "tidal_shear",
+        .ChargedSeam => "charged_seam",
+        .Debris => "debris",
+        .ScarDust => "scar_dust",
+        .IonStorm => "ion_storm",
+        .Unlisted(word) => word.clone(),
+    }
+}
+
+impl std.Json for Poi.Hazard.Type {
+    fn to_json(x: Self, mut out: [u8], mut at: u64) { x.word().to_json(mut out, mut at) }
+    fn from_json(bytes: [u8], mut at: u64) -> Poi.Hazard.Type fails { std.json.Bad } { Poi.Hazard.Type.from_json_at(bytes, mut at, 0)? }
+    fn from_json_at(bytes: [u8], mut at: u64, _depth: u64) -> Poi.Hazard.Type fails { std.json.Bad } { Poi.Hazard.Type.of(std.json.get_str(bytes, mut at)?) }
+    fn absent() -> Poi.Hazard.Type fails { std.json.Bad } { fail std.json.Bad { at: 0, expected: "Poi.Hazard.Type", found: .Missing } }
+}
+
+@derive(std.Eq, std.Json, Copy)
+pub struct Poi.Position {
+    @std.Json(omit_empty: true) pub x: Option<Num> = .None
+    @std.Json(omit_empty: true) pub y: Option<Num> = .None
+}
+
+@derive(std.Eq, std.Json)
+pub struct Poi.Resources {
+    @std.Json(omit_empty: true) pub name: Option<str> = .None
+    @std.Json(omit_empty: true) pub remaining: Option<Num> = .None
+    @std.Json(omit_empty: true) pub remaining_display: Option<str> = .None
+    @std.Json(omit_empty: true) pub resource_id: Option<str> = .None
+    @std.Json(omit_empty: true) pub richness: Option<str> = .None
+}
+
+@derive(std.Eq, std.Json)
+pub struct PoiHazard {
+    pub severity: Num
+    pub r#type: PoiHazard.Type
+}
+
+@derive(std.Eq, std.Show)
+pub enum PoiHazard.Type {
+    Radiation
+    TidalShear
+    ChargedSeam
+    Debris
+    ScarDust
+    IonStorm
+    Unlisted(str)
+}
+
+pub fn PoiHazard.Type.of(word: str) -> PoiHazard.Type {
+    match word {
+        "radiation" => .Radiation,
+        "tidal_shear" => .TidalShear,
+        "charged_seam" => .ChargedSeam,
+        "debris" => .Debris,
+        "scar_dust" => .ScarDust,
+        "ion_storm" => .IonStorm,
+        _ => .Unlisted(word.clone()),
+    }
+}
+
+pub fn PoiHazard.Type.word(x: PoiHazard.Type) -> str {
+    match x {
+        .Radiation => "radiation",
+        .TidalShear => "tidal_shear",
+        .ChargedSeam => "charged_seam",
+        .Debris => "debris",
+        .ScarDust => "scar_dust",
+        .IonStorm => "ion_storm",
+        .Unlisted(word) => word.clone(),
+    }
+}
+
+impl std.Json for PoiHazard.Type {
+    fn to_json(x: Self, mut out: [u8], mut at: u64) { x.word().to_json(mut out, mut at) }
+    fn from_json(bytes: [u8], mut at: u64) -> PoiHazard.Type fails { std.json.Bad } { PoiHazard.Type.from_json_at(bytes, mut at, 0)? }
+    fn from_json_at(bytes: [u8], mut at: u64, _depth: u64) -> PoiHazard.Type fails { std.json.Bad } { PoiHazard.Type.of(std.json.get_str(bytes, mut at)?) }
+    fn absent() -> PoiHazard.Type fails { std.json.Bad } { fail std.json.Bad { at: 0, expected: "PoiHazard.Type", found: .Missing } }
+}
+
+@derive(std.Eq, std.Json)
+pub struct PoiInteractionInfo {
+    pub command: str
+    pub message: str
+    @std.Json(omit_empty: true) pub mission: Option<MissionInfo> = .None
+}
+
+@derive(std.Eq, std.Json)
+pub struct PoiLocationEffect {
+    pub category: str
+    pub extra_output_pct: Num
+    pub labor_pct: Num
+    @std.Json(omit_empty: true) pub speed_pct: Option<Num> = .None
+}
+
+@derive(std.Eq, std.Json, Copy)
+pub struct Position {
+    pub x: Num
+    pub y: Num
+}
+
+@derive(std.Eq, std.Json)
+pub struct PrepayTaxResponse {
+    pub action: str
+    pub amount_prepaid: Num
+    pub credits: Num
+    pub message: str
+    pub tax_prepaid_balance: Num
+}
+
+@derive(std.Eq, std.Json)
+pub struct PrizeInfo {
+    pub actor_id: str
+    pub hull: Num
+    pub in_combat: bool
+    pub max_hull: Num
+    pub max_shield: Num
+    pub prize_id: str
+    pub shield: Num
+    pub ship_class: str
+    pub ship_id: str
+    @std.Json(omit_empty: true) pub ship_name: Option<str> = .None
+    pub status: PrizeInfo.Status
+    @std.Json(omit_empty: true) pub wait_reason: Option<PrizeInfo.WaitReason> = .None
+}
+
+@derive(std.Eq, std.Show)
+pub enum PrizeInfo.Status {
+    Available
+    Claimed
+    InTransit
+    Delivered
+    Destroyed
+    Expired
+    Recaptured
+    Unlisted(str)
+}
+
+pub fn PrizeInfo.Status.of(word: str) -> PrizeInfo.Status {
+    match word {
+        "available" => .Available,
+        "claimed" => .Claimed,
+        "in_transit" => .InTransit,
+        "delivered" => .Delivered,
+        "destroyed" => .Destroyed,
+        "expired" => .Expired,
+        "recaptured" => .Recaptured,
+        _ => .Unlisted(word.clone()),
+    }
+}
+
+pub fn PrizeInfo.Status.word(x: PrizeInfo.Status) -> str {
+    match x {
+        .Available => "available",
+        .Claimed => "claimed",
+        .InTransit => "in_transit",
+        .Delivered => "delivered",
+        .Destroyed => "destroyed",
+        .Expired => "expired",
+        .Recaptured => "recaptured",
+        .Unlisted(word) => word.clone(),
+    }
+}
+
+impl std.Json for PrizeInfo.Status {
+    fn to_json(x: Self, mut out: [u8], mut at: u64) { x.word().to_json(mut out, mut at) }
+    fn from_json(bytes: [u8], mut at: u64) -> PrizeInfo.Status fails { std.json.Bad } { PrizeInfo.Status.from_json_at(bytes, mut at, 0)? }
+    fn from_json_at(bytes: [u8], mut at: u64, _depth: u64) -> PrizeInfo.Status fails { std.json.Bad } { PrizeInfo.Status.of(std.json.get_str(bytes, mut at)?) }
+    fn absent() -> PrizeInfo.Status fails { std.json.Bad } { fail std.json.Bad { at: 0, expected: "PrizeInfo.Status", found: .Missing } }
+}
+
+@derive(std.Eq, std.Show)
+pub enum PrizeInfo.WaitReason {
+    NoRoute
+    NoFuel
+    DestinationMissing
+    Incapacitated
+    ManualStop
+    Unlisted(str)
+}
+
+pub fn PrizeInfo.WaitReason.of(word: str) -> PrizeInfo.WaitReason {
+    match word {
+        "no_route" => .NoRoute,
+        "no_fuel" => .NoFuel,
+        "destination_missing" => .DestinationMissing,
+        "incapacitated" => .Incapacitated,
+        "manual_stop" => .ManualStop,
+        _ => .Unlisted(word.clone()),
+    }
+}
+
+pub fn PrizeInfo.WaitReason.word(x: PrizeInfo.WaitReason) -> str {
+    match x {
+        .NoRoute => "no_route",
+        .NoFuel => "no_fuel",
+        .DestinationMissing => "destination_missing",
+        .Incapacitated => "incapacitated",
+        .ManualStop => "manual_stop",
+        .Unlisted(word) => word.clone(),
+    }
+}
+
+impl std.Json for PrizeInfo.WaitReason {
+    fn to_json(x: Self, mut out: [u8], mut at: u64) { x.word().to_json(mut out, mut at) }
+    fn from_json(bytes: [u8], mut at: u64) -> PrizeInfo.WaitReason fails { std.json.Bad } { PrizeInfo.WaitReason.from_json_at(bytes, mut at, 0)? }
+    fn from_json_at(bytes: [u8], mut at: u64, _depth: u64) -> PrizeInfo.WaitReason fails { std.json.Bad } { PrizeInfo.WaitReason.of(std.json.get_str(bytes, mut at)?) }
+    fn absent() -> PrizeInfo.WaitReason fails { std.json.Bad } { fail std.json.Bad { at: 0, expected: "PrizeInfo.WaitReason", found: .Missing } }
+}
+
+@derive(std.Eq, std.Json)
+pub struct PrizeRecoveryInfo {
+    pub actor_id: str
+    pub crew_disposition: PrizeRecoveryInfo.CrewDisposition
+    pub destination_base_id: str
+    pub fuel: Num
+    pub hull: Num
+    pub max_fuel: Num
+    pub max_hull: Num
+    @std.Json(omit_empty: true) pub poi_id: Option<str> = .None
+    pub prize_crew_fit: Num
+    pub prize_id: str
+    @std.Json(omit_empty: true) pub return_crew_faction_id: Option<str> = .None
+    pub ship_class: str
+    pub ship_id: str
+    @std.Json(omit_empty: true) pub ship_name: Option<str> = .None
+    pub status: PrizeRecoveryInfo.Status
+    @std.Json(omit_empty: true) pub system_id: Option<str> = .None
+    @std.Json(omit_empty: true) pub transit_arrival_tick: Option<Num> = .None
+    @std.Json(omit_empty: true) pub transit_from_poi_id: Option<str> = .None
+    @std.Json(omit_empty: true) pub transit_from_system_id: Option<str> = .None
+    @std.Json(omit_empty: true) pub transit_kind: Option<PrizeRecoveryInfo.TransitKind> = .None
+    @std.Json(omit_empty: true) pub transit_to_poi_id: Option<str> = .None
+    @std.Json(omit_empty: true) pub transit_to_system_id: Option<str> = .None
+    @std.Json(omit_empty: true) pub wait_reason: Option<PrizeRecoveryInfo.WaitReason> = .None
+}
+
+@derive(std.Eq, std.Show)
+pub enum PrizeRecoveryInfo.CrewDisposition {
+    Aboard
+    FactionReserve
+    Unlisted(str)
+}
+
+pub fn PrizeRecoveryInfo.CrewDisposition.of(word: str) -> PrizeRecoveryInfo.CrewDisposition {
+    match word {
+        "aboard" => .Aboard,
+        "faction_reserve" => .FactionReserve,
+        _ => .Unlisted(word.clone()),
+    }
+}
+
+pub fn PrizeRecoveryInfo.CrewDisposition.word(x: PrizeRecoveryInfo.CrewDisposition) -> str {
+    match x {
+        .Aboard => "aboard",
+        .FactionReserve => "faction_reserve",
+        .Unlisted(word) => word.clone(),
+    }
+}
+
+impl std.Json for PrizeRecoveryInfo.CrewDisposition {
+    fn to_json(x: Self, mut out: [u8], mut at: u64) { x.word().to_json(mut out, mut at) }
+    fn from_json(bytes: [u8], mut at: u64) -> PrizeRecoveryInfo.CrewDisposition fails { std.json.Bad } { PrizeRecoveryInfo.CrewDisposition.from_json_at(bytes, mut at, 0)? }
+    fn from_json_at(bytes: [u8], mut at: u64, _depth: u64) -> PrizeRecoveryInfo.CrewDisposition fails { std.json.Bad } { PrizeRecoveryInfo.CrewDisposition.of(std.json.get_str(bytes, mut at)?) }
+    fn absent() -> PrizeRecoveryInfo.CrewDisposition fails { std.json.Bad } { fail std.json.Bad { at: 0, expected: "PrizeRecoveryInfo.CrewDisposition", found: .Missing } }
+}
+
+@derive(std.Eq, std.Show)
+pub enum PrizeRecoveryInfo.Status {
+    Available
+    Claimed
+    InTransit
+    Delivered
+    Destroyed
+    Expired
+    Recaptured
+    Unlisted(str)
+}
+
+pub fn PrizeRecoveryInfo.Status.of(word: str) -> PrizeRecoveryInfo.Status {
+    match word {
+        "available" => .Available,
+        "claimed" => .Claimed,
+        "in_transit" => .InTransit,
+        "delivered" => .Delivered,
+        "destroyed" => .Destroyed,
+        "expired" => .Expired,
+        "recaptured" => .Recaptured,
+        _ => .Unlisted(word.clone()),
+    }
+}
+
+pub fn PrizeRecoveryInfo.Status.word(x: PrizeRecoveryInfo.Status) -> str {
+    match x {
+        .Available => "available",
+        .Claimed => "claimed",
+        .InTransit => "in_transit",
+        .Delivered => "delivered",
+        .Destroyed => "destroyed",
+        .Expired => "expired",
+        .Recaptured => "recaptured",
+        .Unlisted(word) => word.clone(),
+    }
+}
+
+impl std.Json for PrizeRecoveryInfo.Status {
+    fn to_json(x: Self, mut out: [u8], mut at: u64) { x.word().to_json(mut out, mut at) }
+    fn from_json(bytes: [u8], mut at: u64) -> PrizeRecoveryInfo.Status fails { std.json.Bad } { PrizeRecoveryInfo.Status.from_json_at(bytes, mut at, 0)? }
+    fn from_json_at(bytes: [u8], mut at: u64, _depth: u64) -> PrizeRecoveryInfo.Status fails { std.json.Bad } { PrizeRecoveryInfo.Status.of(std.json.get_str(bytes, mut at)?) }
+    fn absent() -> PrizeRecoveryInfo.Status fails { std.json.Bad } { fail std.json.Bad { at: 0, expected: "PrizeRecoveryInfo.Status", found: .Missing } }
+}
+
+@derive(std.Eq, std.Show)
+pub enum PrizeRecoveryInfo.TransitKind {
+    Jump
+    Travel
+    Unlisted(str)
+}
+
+pub fn PrizeRecoveryInfo.TransitKind.of(word: str) -> PrizeRecoveryInfo.TransitKind {
+    match word {
+        "jump" => .Jump,
+        "travel" => .Travel,
+        _ => .Unlisted(word.clone()),
+    }
+}
+
+pub fn PrizeRecoveryInfo.TransitKind.word(x: PrizeRecoveryInfo.TransitKind) -> str {
+    match x {
+        .Jump => "jump",
+        .Travel => "travel",
+        .Unlisted(word) => word.clone(),
+    }
+}
+
+impl std.Json for PrizeRecoveryInfo.TransitKind {
+    fn to_json(x: Self, mut out: [u8], mut at: u64) { x.word().to_json(mut out, mut at) }
+    fn from_json(bytes: [u8], mut at: u64) -> PrizeRecoveryInfo.TransitKind fails { std.json.Bad } { PrizeRecoveryInfo.TransitKind.from_json_at(bytes, mut at, 0)? }
+    fn from_json_at(bytes: [u8], mut at: u64, _depth: u64) -> PrizeRecoveryInfo.TransitKind fails { std.json.Bad } { PrizeRecoveryInfo.TransitKind.of(std.json.get_str(bytes, mut at)?) }
+    fn absent() -> PrizeRecoveryInfo.TransitKind fails { std.json.Bad } { fail std.json.Bad { at: 0, expected: "PrizeRecoveryInfo.TransitKind", found: .Missing } }
+}
+
+@derive(std.Eq, std.Show)
+pub enum PrizeRecoveryInfo.WaitReason {
+    NoRoute
+    NoFuel
+    DestinationMissing
+    Incapacitated
+    ManualStop
+    Unlisted(str)
+}
+
+pub fn PrizeRecoveryInfo.WaitReason.of(word: str) -> PrizeRecoveryInfo.WaitReason {
+    match word {
+        "no_route" => .NoRoute,
+        "no_fuel" => .NoFuel,
+        "destination_missing" => .DestinationMissing,
+        "incapacitated" => .Incapacitated,
+        "manual_stop" => .ManualStop,
+        _ => .Unlisted(word.clone()),
+    }
+}
+
+pub fn PrizeRecoveryInfo.WaitReason.word(x: PrizeRecoveryInfo.WaitReason) -> str {
+    match x {
+        .NoRoute => "no_route",
+        .NoFuel => "no_fuel",
+        .DestinationMissing => "destination_missing",
+        .Incapacitated => "incapacitated",
+        .ManualStop => "manual_stop",
+        .Unlisted(word) => word.clone(),
+    }
+}
+
+impl std.Json for PrizeRecoveryInfo.WaitReason {
+    fn to_json(x: Self, mut out: [u8], mut at: u64) { x.word().to_json(mut out, mut at) }
+    fn from_json(bytes: [u8], mut at: u64) -> PrizeRecoveryInfo.WaitReason fails { std.json.Bad } { PrizeRecoveryInfo.WaitReason.from_json_at(bytes, mut at, 0)? }
+    fn from_json_at(bytes: [u8], mut at: u64, _depth: u64) -> PrizeRecoveryInfo.WaitReason fails { std.json.Bad } { PrizeRecoveryInfo.WaitReason.of(std.json.get_str(bytes, mut at)?) }
+    fn absent() -> PrizeRecoveryInfo.WaitReason fails { std.json.Bad } { fail std.json.Bad { at: 0, expected: "PrizeRecoveryInfo.WaitReason", found: .Missing } }
+}
+
+@derive(std.Eq, std.Json)
+pub struct PrizeServiceResponse {
+    pub action: PrizeServiceResponse.Action
+    @std.Json(omit_empty: true) pub crew_disposition: Option<PrizeServiceResponse.CrewDisposition> = .None
+    @std.Json(omit_empty: true) pub destination_base_id: Option<str> = .None
+    @std.Json(omit_empty: true) pub fuel_transferred: Option<Num> = .None
+    @std.Json(omit_empty: true) pub hull_repaired: Option<Num> = .None
+    pub prize_id: str
+    @std.Json(omit_empty: true) pub repair_kits_used: Option<Num> = .None
+    pub ship_id: str
+    pub status: PrizeServiceResponse.Status
+    @std.Json(omit_empty: true) pub wait_reason: Option<PrizeServiceResponse.WaitReason> = .None
+}
+
+@derive(std.Eq, std.Show)
+pub enum PrizeServiceResponse.Action {
+    Stop
+    Resume
+    Redirect
+    Refuel
+    Repair
+    Unlisted(str)
+}
+
+pub fn PrizeServiceResponse.Action.of(word: str) -> PrizeServiceResponse.Action {
+    match word {
+        "stop" => .Stop,
+        "resume" => .Resume,
+        "redirect" => .Redirect,
+        "refuel" => .Refuel,
+        "repair" => .Repair,
+        _ => .Unlisted(word.clone()),
+    }
+}
+
+pub fn PrizeServiceResponse.Action.word(x: PrizeServiceResponse.Action) -> str {
+    match x {
+        .Stop => "stop",
+        .Resume => "resume",
+        .Redirect => "redirect",
+        .Refuel => "refuel",
+        .Repair => "repair",
+        .Unlisted(word) => word.clone(),
+    }
+}
+
+impl std.Json for PrizeServiceResponse.Action {
+    fn to_json(x: Self, mut out: [u8], mut at: u64) { x.word().to_json(mut out, mut at) }
+    fn from_json(bytes: [u8], mut at: u64) -> PrizeServiceResponse.Action fails { std.json.Bad } { PrizeServiceResponse.Action.from_json_at(bytes, mut at, 0)? }
+    fn from_json_at(bytes: [u8], mut at: u64, _depth: u64) -> PrizeServiceResponse.Action fails { std.json.Bad } { PrizeServiceResponse.Action.of(std.json.get_str(bytes, mut at)?) }
+    fn absent() -> PrizeServiceResponse.Action fails { std.json.Bad } { fail std.json.Bad { at: 0, expected: "PrizeServiceResponse.Action", found: .Missing } }
+}
+
+@derive(std.Eq, std.Show)
+pub enum PrizeServiceResponse.CrewDisposition {
+    Aboard
+    FactionReserve
+    Unlisted(str)
+}
+
+pub fn PrizeServiceResponse.CrewDisposition.of(word: str) -> PrizeServiceResponse.CrewDisposition {
+    match word {
+        "aboard" => .Aboard,
+        "faction_reserve" => .FactionReserve,
+        _ => .Unlisted(word.clone()),
+    }
+}
+
+pub fn PrizeServiceResponse.CrewDisposition.word(x: PrizeServiceResponse.CrewDisposition) -> str {
+    match x {
+        .Aboard => "aboard",
+        .FactionReserve => "faction_reserve",
+        .Unlisted(word) => word.clone(),
+    }
+}
+
+impl std.Json for PrizeServiceResponse.CrewDisposition {
+    fn to_json(x: Self, mut out: [u8], mut at: u64) { x.word().to_json(mut out, mut at) }
+    fn from_json(bytes: [u8], mut at: u64) -> PrizeServiceResponse.CrewDisposition fails { std.json.Bad } { PrizeServiceResponse.CrewDisposition.from_json_at(bytes, mut at, 0)? }
+    fn from_json_at(bytes: [u8], mut at: u64, _depth: u64) -> PrizeServiceResponse.CrewDisposition fails { std.json.Bad } { PrizeServiceResponse.CrewDisposition.of(std.json.get_str(bytes, mut at)?) }
+    fn absent() -> PrizeServiceResponse.CrewDisposition fails { std.json.Bad } { fail std.json.Bad { at: 0, expected: "PrizeServiceResponse.CrewDisposition", found: .Missing } }
+}
+
+@derive(std.Eq, std.Show)
+pub enum PrizeServiceResponse.Status {
+    Available
+    Claimed
+    InTransit
+    Delivered
+    Destroyed
+    Expired
+    Recaptured
+    Unlisted(str)
+}
+
+pub fn PrizeServiceResponse.Status.of(word: str) -> PrizeServiceResponse.Status {
+    match word {
+        "available" => .Available,
+        "claimed" => .Claimed,
+        "in_transit" => .InTransit,
+        "delivered" => .Delivered,
+        "destroyed" => .Destroyed,
+        "expired" => .Expired,
+        "recaptured" => .Recaptured,
+        _ => .Unlisted(word.clone()),
+    }
+}
+
+pub fn PrizeServiceResponse.Status.word(x: PrizeServiceResponse.Status) -> str {
+    match x {
+        .Available => "available",
+        .Claimed => "claimed",
+        .InTransit => "in_transit",
+        .Delivered => "delivered",
+        .Destroyed => "destroyed",
+        .Expired => "expired",
+        .Recaptured => "recaptured",
+        .Unlisted(word) => word.clone(),
+    }
+}
+
+impl std.Json for PrizeServiceResponse.Status {
+    fn to_json(x: Self, mut out: [u8], mut at: u64) { x.word().to_json(mut out, mut at) }
+    fn from_json(bytes: [u8], mut at: u64) -> PrizeServiceResponse.Status fails { std.json.Bad } { PrizeServiceResponse.Status.from_json_at(bytes, mut at, 0)? }
+    fn from_json_at(bytes: [u8], mut at: u64, _depth: u64) -> PrizeServiceResponse.Status fails { std.json.Bad } { PrizeServiceResponse.Status.of(std.json.get_str(bytes, mut at)?) }
+    fn absent() -> PrizeServiceResponse.Status fails { std.json.Bad } { fail std.json.Bad { at: 0, expected: "PrizeServiceResponse.Status", found: .Missing } }
+}
+
+@derive(std.Eq, std.Show)
+pub enum PrizeServiceResponse.WaitReason {
+    NoRoute
+    NoFuel
+    DestinationMissing
+    Incapacitated
+    ManualStop
+    Unlisted(str)
+}
+
+pub fn PrizeServiceResponse.WaitReason.of(word: str) -> PrizeServiceResponse.WaitReason {
+    match word {
+        "no_route" => .NoRoute,
+        "no_fuel" => .NoFuel,
+        "destination_missing" => .DestinationMissing,
+        "incapacitated" => .Incapacitated,
+        "manual_stop" => .ManualStop,
+        _ => .Unlisted(word.clone()),
+    }
+}
+
+pub fn PrizeServiceResponse.WaitReason.word(x: PrizeServiceResponse.WaitReason) -> str {
+    match x {
+        .NoRoute => "no_route",
+        .NoFuel => "no_fuel",
+        .DestinationMissing => "destination_missing",
+        .Incapacitated => "incapacitated",
+        .ManualStop => "manual_stop",
+        .Unlisted(word) => word.clone(),
+    }
+}
+
+impl std.Json for PrizeServiceResponse.WaitReason {
+    fn to_json(x: Self, mut out: [u8], mut at: u64) { x.word().to_json(mut out, mut at) }
+    fn from_json(bytes: [u8], mut at: u64) -> PrizeServiceResponse.WaitReason fails { std.json.Bad } { PrizeServiceResponse.WaitReason.from_json_at(bytes, mut at, 0)? }
+    fn from_json_at(bytes: [u8], mut at: u64, _depth: u64) -> PrizeServiceResponse.WaitReason fails { std.json.Bad } { PrizeServiceResponse.WaitReason.of(std.json.get_str(bytes, mut at)?) }
+    fn absent() -> PrizeServiceResponse.WaitReason fails { std.json.Bad } { fail std.json.Bad { at: 0, expected: "PrizeServiceResponse.WaitReason", found: .Missing } }
+}
+
+@derive(std.Eq, std.Json, Copy)
+pub struct ProfileAchievementsSummary {
+    pub earned: Num
+    pub points: Num
+    pub total: Num
+}
+
+@derive(std.Eq, std.Json)
+pub struct ProfileRankEntry {
+    pub category: str
+    pub label: str
+    pub rank: Num
+    pub value: Num
+}
+
+@derive(std.Eq, std.Json)
+pub struct RanchFeedInfo {
+    pub cycles_left: Num
+    pub per_cycle: Num
+    pub resource: str
+    pub stocked: Num
+}
+
+@derive(std.Eq, std.Json)
+pub struct RanchSetCullResponse {
+    pub action: str
+    pub cull_target: Num
+    pub facility_id: str
+    pub herd: Num
+    pub message: str
+}
+
+@derive(std.Eq, std.Json)
+pub struct RanchStatusResponse {
+    pub action: str
+    pub anchor_name: str
+    pub anchor_poi: str
+    pub base_id: str
+    pub base_name: str
+    pub capacity: Num
+    pub cull_target: Num
+    pub domestication_active: bool
+    pub domestication_reserve: Num
+    pub facility_id: str
+    pub facility_name: str
+    pub fed_fraction: Num
+    pub feed: Vec<RanchFeedInfo>
+    pub growth_per_cycle: Num
+    pub herd: Num
+    pub level: Num
+    pub max_cull_per_cycle: Num
+    pub message: str
+    @std.Json(omit_empty: true) pub produces: Option<Vec<RanchYieldInfo>> = .None
+    pub range_health: Num
+    pub species: str
+    pub species_name: str
+    pub supplies_ok: bool
+    pub wild_population: Num
+}
+
+@derive(std.Eq, std.Json)
+pub struct RanchYieldInfo {
+    pub item: str
+    pub per_cycle: Num
+}
+
+@derive(std.Eq, std.Json)
+pub struct ReadNoteResponse {
+    pub content: str
+    pub created_at: str
+    pub created_by: str
+    pub note_id: str
+    pub title: str
+    pub updated_at: str
+}
+
+@derive(std.Eq, std.Json)
+pub struct RecallDroneResponse {
+    pub message: str
+    pub recalled: Num
+    pub skipped: Num
+}
+
+@derive(std.Eq, std.Json)
+pub struct Recipe {
+    pub category: str
+    pub crafting_time: Num
+    pub description: str
+    @std.Json(omit_empty: true) pub facility_only: Option<bool> = .None
+    @std.Json(omit_empty: true) pub fuel_output: Option<Num> = .None
+    @std.Json(omit_empty: true) pub hidden: Option<bool> = .None
+    pub id: str
+    pub inputs: Vec<RecipeInput>
+    pub name: str
+    @std.Json(omit_empty: true) pub no_recycle: Option<bool> = .None
+    pub outputs: Vec<RecipeOutput>
+    @std.Json(omit_empty: true) pub package_operation: Option<str> = .None
+    @std.Json(omit_empty: true) pub requires_unlock: Option<bool> = .None
+}
+
+@derive(std.Eq, std.Json)
+pub struct RecipeAnalysis {
+    @std.Json(omit_empty: true) pub alternates: Option<Map<str, Vec<Alternate>>> = .None
+    pub raw_materials: Vec<AnalysisMaterial>
+    pub steps: Vec<AnalysisStep>
+}
+
+@derive(std.Eq, std.Json)
+pub struct RecipeFacility {
+    pub definition_id: str
+    pub level: Num
+    pub name: str
+}
+
+@derive(std.Eq, std.Json)
+pub struct RecipeInput {
+    pub item_id: str
+    pub quantity: Num
+}
+
+@derive(std.Eq, std.Json)
+pub struct RecipeOutput {
+    pub item_id: str
+    pub quantity: Num
+}
+
+@derive(std.Eq, std.Json)
+pub struct RecoveredBattleSummary {
+    @std.Json(omit_empty: true) pub captures: Option<Vec<CaptureLogEntry>> = .None
+    pub category: str
+    pub duration: Num
+    @std.Json(omit_empty: true) pub participant_names: Option<Vec<str>> = .None
+    pub participants: Vec<ParticipantSummary>
+    @std.Json(omit_empty: true) pub ships_captured: Option<Num> = .None
+    pub ships_destroyed: Num
+    @std.Json(omit_empty: true) pub side_factions: Option<Json> = .None
+    pub start_tick: Num
+    pub total_damage: Num
+}
+
+@derive(std.Eq, std.Json)
+pub struct RecruitPersonnelResponse {
+    @std.Json(omit_empty: true) pub auto_docked: Option<bool> = .None
+    @std.Json(omit_empty: true) pub auto_undocked: Option<bool> = .None
+    pub cost: Num
+    @std.Json(omit_empty: true) pub crew_pool_remaining: Option<Num> = .None
+    pub crew_recruited: Num
+    @std.Json(omit_empty: true) pub marine_pool_remaining: Option<Num> = .None
+    pub marines_recruited: Num
+}
+
+@derive(std.Eq)
+pub enum RecycleJobResponse {
+    CraftJob(CraftJobResponse)
+    BulkCraft(BulkCraftResponse)
+    CraftQuote(CraftQuoteResponse)
+    JobCancel(JobCancelResponse)
+    BulkJobCancel(BulkJobCancelResponse)
+    JobRetarget(JobRetargetResponse)
+    Unlisted(Json)
+}
+
+impl std.Json for RecycleJobResponse {
+    fn to_json(x: Self, mut out: [u8], mut at: u64) {
+        match x {
+            .CraftJob(v) => v.to_json(mut out, mut at),
+            .BulkCraft(v) => v.to_json(mut out, mut at),
+            .CraftQuote(v) => v.to_json(mut out, mut at),
+            .JobCancel(v) => v.to_json(mut out, mut at),
+            .BulkJobCancel(v) => v.to_json(mut out, mut at),
+            .JobRetarget(v) => v.to_json(mut out, mut at),
+            .Unlisted(v) => v.to_json(mut out, mut at),
+        }
+    }
+    fn from_json(bytes: [u8], mut at: u64) -> RecycleJobResponse fails { std.json.Bad } { RecycleJobResponse.from_json_at(bytes, mut at, 0)? }
+    fn from_json_at(bytes: [u8], mut at: u64, depth: u64) -> RecycleJobResponse fails { std.json.Bad } {
+        let seen = see(bytes, at)?
+        if (says(seen, "action", "craft") || says(seen, "action", "recycle") || says(seen, "action", "job_add")) && says(seen, "kind", "job") { return .CraftJob(CraftJobResponse.from_json_at(bytes, mut at, depth)?) }
+        if (says(seen, "action", "craft") || says(seen, "action", "recycle")) && says(seen, "kind", "bulk_craft") { return .BulkCraft(BulkCraftResponse.from_json_at(bytes, mut at, depth)?) }
+        if (says(seen, "action", "craft") || says(seen, "action", "recycle")) && says(seen, "kind", "quote") { return .CraftQuote(CraftQuoteResponse.from_json_at(bytes, mut at, depth)?) }
+        if says(seen, "action", "job_cancel") && says(seen, "kind", "cancel") { return .JobCancel(JobCancelResponse.from_json_at(bytes, mut at, depth)?) }
+        if says(seen, "action", "job_cancel") && says(seen, "kind", "bulk_cancel") { return .BulkJobCancel(BulkJobCancelResponse.from_json_at(bytes, mut at, depth)?) }
+        if says(seen, "action", "job_retarget") { return .JobRetarget(JobRetargetResponse.from_json_at(bytes, mut at, depth)?) }
+        .Unlisted(Json.from_json_at(bytes, mut at, depth)?)
+    }
+    fn absent() -> RecycleJobResponse fails { std.json.Bad } { fail std.json.Bad { at: 0, expected: "RecycleJobResponse", found: .Missing } }
+}
+
+@derive(std.Eq, std.Json)
+pub struct RefitShipResponse {
+    @std.Json(omit_empty: true) pub auto_docked: Option<bool> = .None
+    @std.Json(omit_empty: true) pub auto_undocked: Option<bool> = .None
+    pub cargo_returned: Num
+    pub class_id: str
+    pub default_modules: Num
+    pub message: str
+    pub modules_returned: Num
+    pub ship_id: str
+}
+
+@derive(std.Eq, std.Json)
+pub struct RefuelResponse {
+    pub action: str
+    @std.Json(omit_empty: true) pub ally_faction_id: Option<str> = .None
+    @std.Json(omit_empty: true) pub ally_faction_tag: Option<str> = .None
+    @std.Json(omit_empty: true) pub ally_fuel: Option<Num> = .None
+    @std.Json(omit_empty: true) pub cells_used: Option<Num> = .None
+    @std.Json(omit_empty: true) pub cost: Option<Num> = .None
+    @std.Json(omit_empty: true) pub faction_fuel: Option<Num> = .None
+    @std.Json(omit_empty: true) pub fleet_id: Option<str> = .None
+    pub fuel: Num
+    @std.Json(omit_empty: true) pub fuel_max: Option<Num> = .None
+    @std.Json(omit_empty: true) pub fuel_now: Option<Num> = .None
+    @std.Json(omit_empty: true) pub has_pump: Option<bool> = .None
+    @std.Json(omit_empty: true) pub item_id: Option<str> = .None
+    @std.Json(omit_empty: true) pub item_name: Option<str> = .None
+    @std.Json(omit_empty: true) pub market_cost: Option<Num> = .None
+    @std.Json(omit_empty: true) pub members: Option<Vec<FleetShipFuel>> = .None
+    @std.Json(omit_empty: true) pub message: Option<str> = .None
+    @std.Json(omit_empty: true) pub piloting_xp: Option<Num> = .None
+    @std.Json(omit_empty: true) pub rescue_completed: Option<bool> = .None
+    @std.Json(omit_empty: true) pub rescue_reward: Option<Num> = .None
+    pub source: str
+    @std.Json(omit_empty: true) pub target_fuel_max: Option<Num> = .None
+    @std.Json(omit_empty: true) pub target_fuel_now: Option<Num> = .None
+    @std.Json(omit_empty: true) pub target_player_id: Option<str> = .None
+    @std.Json(omit_empty: true) pub target_player_name: Option<str> = .None
+    @std.Json(omit_empty: true) pub tax_amount: Option<Num> = .None
+}
+
+@derive(std.Eq, std.Json)
+pub struct RegenLogEntry {
+    pub armor_repair: Num
+    pub hull_after: Num
+    pub hull_before: Num
+    @std.Json(omit_empty: true) pub passive_repair: Option<Num> = .None
+    pub player_id: str
+    @std.Json(omit_empty: true) pub remote_repair: Option<Num> = .None
+    pub shield_after: Num
+    pub shield_before: Num
+    pub shield_regen: Num
+}
+
+@derive(std.Eq, std.Json)
+pub struct RegisterResponse {
+    @std.Json(omit_empty: true) pub empire: Option<str> = .None
+    pub message: str
+    pub password: str
+    pub player: Player
+    pub player_id: str
+    pub poi: ClientPoiInfo
+    @std.Json(omit_empty: true) pub session_id: Option<str> = .None
+    pub ship: Ship
+    pub system: ClientSystemInfo
+    @std.Json(omit_empty: true) pub username: Option<str> = .None
+}
+
+@derive(std.Eq, std.Json)
+pub struct RegisteredPayload {
+    pub password: str
+    pub player_id: str
+}
+
+@derive(std.Eq, std.Json)
+pub struct ReleaseEntry {
+    pub notes: Vec<str>
+    pub release_date: str
+    pub version: str
+}
+
+@derive(std.Eq, std.Json)
+pub struct ReleaseTowResponse {
+    pub action: str
+    pub message: str
+    pub wreck_id: str
+}
+
+@derive(std.Eq, std.Json)
+pub struct ReloadResponse {
+    pub action: str
+    pub ammo_id: str
+    pub ammo_name: str
+    pub current_ammo: Num
+    pub magazine_size: Num
+    @std.Json(omit_empty: true) pub previous_ammo: Option<str> = .None
+    @std.Json(omit_empty: true) pub rounds_discarded: Option<Num> = .None
+    pub weapon_id: str
+    pub weapon_name: str
+}
+
+@derive(std.Eq, std.Json)
+pub struct RepairResponse {
+    pub action: str
+    @std.Json(omit_empty: true) pub cost: Option<Num> = .None
+    @std.Json(omit_empty: true) pub fleet_id: Option<str> = .None
+    @std.Json(omit_empty: true) pub has_arm: Option<bool> = .None
+    @std.Json(omit_empty: true) pub hull: Option<Num> = .None
+    @std.Json(omit_empty: true) pub item_id: Option<str> = .None
+    @std.Json(omit_empty: true) pub item_name: Option<str> = .None
+    @std.Json(omit_empty: true) pub kits_used: Option<Num> = .None
+    @std.Json(omit_empty: true) pub max_hull: Option<Num> = .None
+    @std.Json(omit_empty: true) pub members: Option<Vec<FleetShipHull>> = .None
+    @std.Json(omit_empty: true) pub message: Option<str> = .None
+    @std.Json(omit_empty: true) pub piloting_xp: Option<Num> = .None
+    @std.Json(omit_empty: true) pub repaired: Option<Num> = .None
+    pub source: str
+    @std.Json(omit_empty: true) pub target_hull_max: Option<Num> = .None
+    @std.Json(omit_empty: true) pub target_hull_now: Option<Num> = .None
+    @std.Json(omit_empty: true) pub target_player_id: Option<str> = .None
+    @std.Json(omit_empty: true) pub target_player_name: Option<str> = .None
+}
+
+@derive(std.Eq, std.Json)
+pub struct RepeaterInfo {
+    pub hull: Num
+    pub in_battle: bool
+    pub max_hull: Num
+    pub max_shield: Num
+    pub name: str
+    pub repeater_id: str
+    pub shield: Num
+    pub ship_class: str
+}
+
+@derive(std.Eq, std.Json)
+pub struct ReportResponse {
+    pub message: str
+    pub report_id: str
+}
+
+@derive(std.Eq, std.Json)
+pub struct ResourceInfo {
+    @std.Json(omit_empty: true) pub depletion_percent: Option<Num> = .None
+    @std.Json(omit_empty: true) pub lock_minimum_stock: Option<Num> = .None
+    @std.Json(omit_empty: true) pub max_remaining: Option<Num> = .None
+    pub name: str
+    pub remaining: Num
+    pub remaining_display: str
+    pub resource_id: str
+    pub richness: Num
+    @std.Json(omit_empty: true) pub supported_power: Option<Num> = .None
+    @std.Json(omit_empty: true) pub too_sparse: Option<bool> = .None
+}
+
+@derive(std.Eq, std.Json)
+pub struct ReturnedItems {
+    pub item_id: str
+    pub quantity: Num
+}
+
+@derive(std.Eq, std.Json)
+pub struct RiskFactor {
+    pub detail: str
+    pub multiplier: Num
+    pub name: str
+}
+
+@derive(std.Eq, std.Json)
+pub struct RouteStep {
+    @std.Json(omit_empty: true) pub entrance_poi: Option<str> = .None
+    @std.Json(omit_empty: true) pub gate_toll: Option<Num> = .None
+    pub jumps: Num
+    pub name: str
+    pub system_id: str
+    @std.Json(omit_empty: true) pub via_gate: Option<bool> = .None
+    @std.Json(omit_empty: true) pub via_wormhole: Option<bool> = .None
+}
+
+@derive(std.Eq, std.Json)
+pub struct SalvageMaterial {
+    pub item: str
+    pub name: str
+    pub quantity: Num
+}
+
+@derive(std.Eq, std.Json)
+pub struct ScanContact {
+    @std.Json(omit_empty: true) pub cloaked: Option<bool> = .None
+    @std.Json(omit_empty: true) pub faction_id: Option<str> = .None
+    @std.Json(omit_empty: true) pub hull: Option<Num> = .None
+    pub revealed_info: Vec<str>
+    @std.Json(omit_empty: true) pub shield: Option<Num> = .None
+    @std.Json(omit_empty: true) pub ship_class: Option<str> = .None
+    @std.Json(omit_empty: true) pub ship_name: Option<str> = .None
+    pub target_id: str
+    @std.Json(omit_empty: true) pub username: Option<str> = .None
+}
+
+@derive(std.Eq, std.Json)
+pub struct ScanResponse {
+    @std.Json(omit_empty: true) pub brand_faction: Option<str> = .None
+    @std.Json(omit_empty: true) pub brand_ranch: Option<str> = .None
+    @std.Json(omit_empty: true) pub branded: Option<bool> = .None
+    @std.Json(omit_empty: true) pub cargo: Option<Vec<ShipCargoItem>> = .None
+    @std.Json(omit_empty: true) pub cargo_capacity: Option<Num> = .None
+    @std.Json(omit_empty: true) pub cargo_used: Option<Num> = .None
+    @std.Json(omit_empty: true) pub cloaked: Option<bool> = .None
+    @std.Json(omit_empty: true) pub contacts: Option<Vec<ScanContact>> = .None
+    @std.Json(omit_empty: true) pub description: Option<str> = .None
+    @std.Json(omit_empty: true) pub faction_id: Option<str> = .None
+    @std.Json(omit_empty: true) pub hold: Option<bool> = .None
+    @std.Json(omit_empty: true) pub hold_cancelled: Option<bool> = .None
+    @std.Json(omit_empty: true) pub hull: Option<Num> = .None
+    @std.Json(omit_empty: true) pub leviathans: Option<Vec<LeviathanContact>> = .None
+    @std.Json(omit_empty: true) pub message: Option<str> = .None
+    @std.Json(omit_empty: true) pub mode: Option<ScanResponse.Mode> = .None
+    @std.Json(omit_empty: true) pub npcs: Option<Vec<FactionScanNpcContact>> = .None
+    @std.Json(omit_empty: true) pub pirates: Option<Vec<FactionScanPirateContact>> = .None
+    @std.Json(omit_empty: true) pub poi_id: Option<str> = .None
+    @std.Json(omit_empty: true) pub reason: Option<ScanResponse.Reason> = .None
+    @std.Json(omit_empty: true) pub repeaters: Option<Vec<RepeaterInfo>> = .None
+    pub revealed_info: Vec<str>
+    @std.Json(omit_empty: true) pub scan_power: Option<Num> = .None
+    @std.Json(omit_empty: true) pub shield: Option<Num> = .None
+    @std.Json(omit_empty: true) pub ship_class: Option<str> = .None
+    @std.Json(omit_empty: true) pub ship_name: Option<str> = .None
+    @std.Json(omit_empty: true) pub signature_detected: Option<bool> = .None
+    pub success: bool
+    @std.Json(omit_empty: true) pub swept: Option<bool> = .None
+    pub target_id: str
+    @std.Json(omit_empty: true) pub username: Option<str> = .None
+}
+
+@derive(std.Eq, std.Show)
+pub enum ScanResponse.Mode {
+    Cargo
+    Unlisted(str)
+}
+
+pub fn ScanResponse.Mode.of(word: str) -> ScanResponse.Mode {
+    match word {
+        "cargo" => .Cargo,
+        _ => .Unlisted(word.clone()),
+    }
+}
+
+pub fn ScanResponse.Mode.word(x: ScanResponse.Mode) -> str {
+    match x {
+        .Cargo => "cargo",
+        .Unlisted(word) => word.clone(),
+    }
+}
+
+impl std.Json for ScanResponse.Mode {
+    fn to_json(x: Self, mut out: [u8], mut at: u64) { x.word().to_json(mut out, mut at) }
+    fn from_json(bytes: [u8], mut at: u64) -> ScanResponse.Mode fails { std.json.Bad } { ScanResponse.Mode.from_json_at(bytes, mut at, 0)? }
+    fn from_json_at(bytes: [u8], mut at: u64, _depth: u64) -> ScanResponse.Mode fails { std.json.Bad } { ScanResponse.Mode.of(std.json.get_str(bytes, mut at)?) }
+    fn absent() -> ScanResponse.Mode fails { std.json.Bad } { fail std.json.Bad { at: 0, expected: "ScanResponse.Mode", found: .Missing } }
+}
