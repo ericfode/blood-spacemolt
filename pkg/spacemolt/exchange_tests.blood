@@ -1,0 +1,96 @@
+namespace spacemolt
+
+@derive(std.Eq, std.Json)
+priv struct ReplayStep {
+    priv r#do: str
+    @std.Json(omit_empty: true) priv id: Option<str> = .None
+    @std.Json(omit_empty: true) priv kind: Option<str> = .None
+    @std.Json(omit_empty: true) priv frame: Option<Frame> = .None
+}
+
+priv fn exchange_replayed(steps: [(str, str)]) needs { std.test.Asserts } fails { std.json.Bad } {
+    let exchange = Exchange.new()
+    for (text, want) in steps {
+        let step = std.json.decode<ReplayStep>(text)?
+        let id = step.id ?? ""
+        let mutation = step.kind == .Some("mutation")
+        let was: Vec<Waiting> = []
+        for w in exchange.waiting() { was.push(w.clone()) }
+        let got = match step.r#do {
+            "send" => if exchange.send(id, if mutation { .Mutation } else { .Query }) { "" } else { "refused send" },
+            "forget" => if exchange.forget(id) is .Some(_) { "$id forgotten" } else { "" },
+            "close" => closed_text(exchange.close()),
+            _ => if step.frame is .Some(frame) { arrival_text(exchange.arrive(frame), was) } else { "no frame" },
+        }
+        std.test.assert_eq(text, got, want)
+    }
+}
+
+priv fn closed_text(lost: Vec<Waiting>) -> str {
+    let lines: Vec<str> = []
+    for w in lost { lines.push("${w.request_id} closed") }
+    lines.sort()
+    let out = ""
+    for i in 0..lines.len() {
+        if i > 0 { out.push("; ") }
+        out.push(lines[i])
+    }
+    out
+}
+
+priv fn arrival_text(arrival: Arrival, was: Vec<Waiting>) -> str {
+    match arrival {
+        .Unmatched { .. } => "unmatched",
+        .Ignored { .. } => "",
+        .Accepted { request_id, ack } => "$request_id accepted ${ack.command}",
+        .Settled { request_id, outcome } => "$request_id ${outcome_text(outcome, request_id, was)}",
+    }
+}
+
+priv fn outcome_text(outcome: Outcome, id: str, was: Vec<Waiting>) -> str {
+    match outcome {
+        .Answered(body) => {
+            let mutation = false
+            for w in was { if w.request_id == id { mutation = w.mutation } }
+            if !mutation { return "answered ${std.json.encode(body)}" }
+            if body.structured is .Some(j) { "answered {\"structuredContent\":${j.view()}}" } else { "answered {\"structuredContent\":null}" }
+        },
+        .Done(done) => "done ${done.command} ${std.json.encode(done.tick)} ${std.json.encode(done.result)}",
+        .Refused(refused) => "refused ${refused.code}",
+        .Failed(failed) => "refused ${failed.code} ${failed.command} ${std.json.encode(failed.tick)}",
+        .Unreadable { .. } => "unreadable",
+    }
+}
+
+test "unlike the published library, a request_id in use or empty is refused and the first request stands" {
+    let exchange = Exchange.new()
+    assert exchange.send("a", .Mutation)
+    assert !exchange.send("a", .Query) && !exchange.send("", .Query)
+    assert exchange.waiting().len() == 1 && exchange.waiting()[0].mutation
+}
+
+test "unlike the published library, a null or missing part of a result is not a failure" {
+    for body in ["{}", "{\"result\":null,\"structuredContent\":null}"] {
+        let exchange = Exchange.new()
+        let _ = exchange.send("a", .Query)
+        let arrival = exchange.arrive(Frame { r#type: "result", request_id: .Some("a"), payload: .Some(Json.parse(body)?) })
+        assert arrival is .Settled { outcome: .Answered(_), .. }
+    }
+}
+
+test "an answer after a reconnect is handed on with its command and tick" {
+    let exchange = Exchange.new()
+    let _ = exchange.send("a", .Mutation)
+    let queued = Frame { r#type: "result", request_id: .Some("a"), payload: .Some(Json.parse("{\"result\":\"\",\"structuredContent\":{\"pending\":true}}")?) }
+    assert exchange.arrive(queued) is .Accepted { .. }
+    let lost = exchange.close()
+    assert lost == [Waiting { request_id: "a", mutation: true, accepted: true }]
+    let late = Frame { r#type: "action_result", request_id: .Some("a"), payload: .Some(Json.parse("{\"command\":\"jump\",\"tick\":9,\"result\":{}}")?) }
+    let arrival = exchange.arrive(late)
+    assert arrival is .Unmatched { .. }
+    if arrival is .Unmatched { frame } {
+        let message = frame.message()?
+        assert message is .ActionResult(_)
+        if message is .ActionResult(done) { assert done.command == "jump" && done.tick == .Int(9) }
+    }
+}

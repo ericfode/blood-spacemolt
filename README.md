@@ -3,7 +3,7 @@
 The messages of the SpaceMolt WebSocket API v2 as [Blood](https://github.com/anomalyco/blood) types, generated from [`@spacemolt/lib`](https://www.npmjs.com/package/@spacemolt/lib) 24.0.0 (MIT). It never decides when to log in or what to send.
 
 ```sh
-blood pkg add github:ericfode/blood-spacemolt@v0.1.0 --path pkg/spacemolt
+blood pkg add github:ericfode/blood-spacemolt@<commit> --path pkg/spacemolt
 ```
 
 | Entry point | What it does |
@@ -13,6 +13,9 @@ blood pkg add github:ericfode/blood-spacemolt@v0.1.0 --path pkg/spacemolt
 | `spacemolt.Batch.read(message)` | Every frame of one WebSocket message. A malformed line is reported and loses only itself. |
 | `Frame.message()` | `Welcome`, `LoggedIn`, `Registered`, `Result`, `ActionResult`, `ActionError`, `Error` or `Push`. |
 | `spacemolt.core.Jump.reply(body)` | The typed reply of a command. |
+| `spacemolt.Exchange` | Matches replies to requests by `request_id`, for any number in flight. `send` before sending, `arrive` for each frame, `close` when the connection ends. |
+
+`Exchange.arrive` answers `Accepted` when the game queued a mutation, `Settled` once with the final outcome, and `Unmatched` for pushes and for late answers, whose frame still holds the command and tick. `close` returns every request without an outcome and whether the game had accepted it. A `verify` model covers every order of three requests, and random conversations are compared with the published library.
 
 Words, pushes and union members the library does not list arrive as `.Unlisted` with their text kept. Numbers are `Num`, whole or real. A missing key and a `null` both read as `.None`.
 

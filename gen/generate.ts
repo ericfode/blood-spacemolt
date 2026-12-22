@@ -3,6 +3,7 @@ import { dirname, join } from "node:path"
 import { fileURLToPath } from "node:url"
 import { ACTIONS } from "@spacemolt/lib"
 import { declText, quoted, typeText } from "./emit.ts"
+import { type Exchange, exchanges } from "./exchanges.ts"
 import { type Published, refusals } from "./published.ts"
 import { Samples } from "./samples.ts"
 import { type Decl, type Field, pascal, Schema, type Shape } from "./schema.ts"
@@ -18,8 +19,9 @@ const REPLIES = new Set(["action_error", "action_result", "error"])
 const TYPES_PER_FILE = 60
 const SAMPLES_PER_TEST = 20
 
-const main = (): void => {
-  const { files, published } = generate()
+const main = async (): Promise<void> => {
+  const { files: generated, published } = generate()
+  const files = new Map([...generated, ["exchange_replay_tests.blood", exchangeFile(await exchanges(lib))]])
   const refused = refusals(lib, published)
   if (refused.length > 0) throw new Error(`the published types refuse ${refused.length} samples:\n${refused.join("\n")}`)
   if (process.argv.includes("--check")) return check(files)
@@ -93,6 +95,14 @@ const commandSamples = (tools: readonly Tool[]): readonly Published[] => tools.f
 const pushSamples = (schema: Schema, typed: Typed, notifications: readonly (readonly [string, string])[]): readonly Published[] =>
   pushRows(notifications).flatMap(({ word, type }) => new Samples(schema.decls).of(type)
     .map(({ value: payload }) => ({ type, is: typed(type), value: payload, text: JSON.stringify({ type: word, payload }) })))
+
+const exchangeFile = (played: readonly Exchange[]): string =>
+  `namespace spacemolt\n\n${played.map(({ steps, heard }, at) => `test "exchange ${at + 1} goes as in the published library" {
+    exchange_replayed([
+${steps.map((step, i) => `        (${quoted(JSON.stringify(step))}, ${quoted(heard[i]!)}),`).join("\n")}
+    ])?
+}
+`).join("\n")}`
 
 const testFile = (what: string, calls: readonly string[], before = 0): string => {
   const tests: string[] = []
@@ -262,4 +272,4 @@ ${rows.map(({ variant, word, type }) => `        "${word}" => .${variant}(payloa
 `
 }
 
-main()
+await main()

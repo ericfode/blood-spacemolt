@@ -98,6 +98,13 @@ pub struct ResultBody {
     @std.Json(rename: "structuredContent", omit_empty: true) pub structured: Option<Json> = .None
 }
 
+priv fn ResultBody.read(f: Frame) -> ResultBody fails { std.json.Bad } {
+    let .Some(payload) = f.payload else { fail std.json.Bad { at: 0, expected: "payload", found: .Missing } }
+    let body = payload.read<ResultBody>()?
+    if body.structured is .Some(j) && !(j.cursor().kind()? is .Object) { fail std.json.Bad { at: 0, expected: "structuredContent", field: .Some("structuredContent"), found: .Other } }
+    body
+}
+
 @derive(std.Eq)
 pub enum Message {
     Welcome(WelcomePayload)
@@ -146,7 +153,7 @@ pub fn Frame.message(f: Frame) -> Message fails { std.json.Bad } {
         "welcome" => .Welcome(payload.read<WelcomePayload>()?),
         "logged_in" => .LoggedIn(payload.read<LoggedInPayload>()?),
         "registered" => .Registered(payload.read<RegisteredPayload>()?),
-        "result" => .Result(payload.read<ResultBody>()?),
+        "result" => .Result(ResultBody.read(f)?),
         "action_result" => .ActionResult(payload.read<NotificationActionResult>()?),
         "action_error" => .ActionError(payload.read<NotificationActionError>()?),
         "error" => .Error(payload.read<NotificationError>()?),
