@@ -1,0 +1,254 @@
+namespace spacemolt.fake.server
+
+priv fn dialled(server: Server) -> spacemolt.link.Route fails { http.WsError } { spacemolt.link.Route.new("ws://game.test/ws/v2", server.addr())? }
+
+priv fn login(pilot: str) -> str {
+    std.json.encode(spacemolt.Request.of(.Auth(.Login(spacemolt.auth.Login { username: pilot.clone(), password: "secret" })), "in"))
+}
+
+priv fn jump(id: str) -> str { std.json.encode(spacemolt.Request.of(.Core(.Jump(spacemolt.core.Jump { id: "sol" })), id)) }
+
+priv fn told(event: spacemolt.link.Event) -> str {
+    match event.happened {
+        .Opened => "opened",
+        .Ended(ending) => "$ending",
+        .Heard(text) => {
+            let out = ""
+            for f in spacemolt.Batch.read(text).frames { out.push("${f.r#type} ") }
+            out
+        },
+    }
+}
+
+priv fn turn(mut server: Server, mut links: spacemolt.link.Links, mut heard: Vec<str>) needs { std.sys.Net, std.sys.Poll, std.sys.Clock, std.sys.Random } fails { std.sys.IoError } {
+    let events: Vec<spacemolt.link.Event> = []
+    server.step(1)?
+    links.poll(1, mut events)?
+    for e in events { heard.push(told(e)) }
+}
+
+priv fn until(mut server: Server, mut links: spacemolt.link.Links, mut heard: Vec<str>, want: u64) needs { std.sys.Net, std.sys.Poll, std.sys.Clock, std.sys.Random } fails { std.sys.IoError } {
+    let turns: u64 = 0
+    while heard.len() < want && turns < 5000 {
+        turn(mut server, mut links, mut heard)?
+        turns += 1
+    }
+}
+
+priv fn play(rules: spacemolt.fake.Rules) -> Server needs { std.sys.Net, std.sys.Poll } fails { std.sys.IoError } {
+    Server.open(spacemolt.fake.Game.new(rules, 1), 0, .None)?
+}
+
+priv fn client(terms: spacemolt.link.Terms) -> spacemolt.link.Links needs { std.sys.Poll } fails { std.sys.IoError } {
+    spacemolt.link.Links.open(terms, tls.TrustStore.new())?
+}
+
+test "a pilot connects, signs in, acts and hangs up" {
+    provide { std.sys.Host } {
+        let server = play(spacemolt.fake.Rules { tick_ms: 20 })?
+        defer server.close()
+        let links = client(spacemolt.link.Terms {})?
+        defer links.close()
+        let heard: Vec<str> = []
+        let id = links.dial(dialled(server)?)
+        assert links.send(id, "early") == .NotOpen
+        until(mut server, mut links, mut heard, 2)?
+        assert links.is_open(id) && links.count() == 1
+        assert links.send(id, login("ada")) == .Queued
+        until(mut server, mut links, mut heard, 3)?
+        assert links.send(id, jump("j")) == .Queued
+        until(mut server, mut links, mut heard, 5)?
+        links.hang_up(id, 1000, "done")
+        until(mut server, mut links, mut heard, 6)?
+        assert heard == ["opened", "welcome ", "logged_in ", "result ", "action_result ", "Ending.ByUs"]
+        assert links.count() == 0 && server.game.connected() == 0
+        assert links.send(id, "late") == .NotOpen
+        let again = links.dial(dialled(server)?)
+        assert again != id && links.send(id, "stale") == .NotOpen
+        links.hang_up(id, 1000, "stale")
+        until(mut server, mut links, mut heard, 8)?
+        assert links.is_open(again)
+    }
+}
+
+test "the server's close code and reason arrive" {
+    provide { std.sys.Host } {
+        let server = play(spacemolt.fake.Rules { connections_a_minute: 2, retry_after_s: 7, sign_in_within_ms: 300 })?
+        defer server.close()
+        let links = client(spacemolt.link.Terms {})?
+        defer links.close()
+        let heard: Vec<str> = []
+        let first = links.dial(dialled(server)?)
+        until(mut server, mut links, mut heard, 2)?
+        links.send(first, login("ada"))
+        until(mut server, mut links, mut heard, 3)?
+        let second = links.dial(dialled(server)?)
+        until(mut server, mut links, mut heard, 5)?
+        links.send(second, login("ada"))
+        until(mut server, mut links, mut heard, 7)?
+        assert heard.contains("Ending.ByServer { code: 4001, reason: session_replaced }")
+        links.dial(dialled(server)?)
+        until(mut server, mut links, mut heard, 9)?
+        assert heard[8] == "Ending.ByServer { code: 4003, reason: connection_rate_limited retry_after=7 }"
+        assert links.count() == 1 && links.is_open(second)
+        server.game.set_rules(spacemolt.fake.Rules { sign_in_within_ms: 30 })
+        links.dial(dialled(server)?)
+        until(mut server, mut links, mut heard, 12)?
+        assert heard[11] == "Ending.ByServer { code: 4002, reason: auth_timeout }"
+    }
+}
+
+test "a cut connection, a refused upgrade and a closed port each end once" {
+    provide { std.sys.Host } {
+        let shut = play(spacemolt.fake.Rules {})?
+        let nobody = shut.addr()
+        shut.close()
+        let server = play(spacemolt.fake.Rules {})?
+        defer server.close()
+        let links = client(spacemolt.link.Terms {})?
+        defer links.close()
+        let heard: Vec<str> = []
+        links.dial(dialled(server)?)
+        until(mut server, mut links, mut heard, 2)?
+        server.cut(1)
+        until(mut server, mut links, mut heard, 3)?
+        assert heard[2] == "Ending.Cut" || heard[2].starts_with("Ending.Broken")
+        links.dial(spacemolt.link.Route.new("ws://game.test/elsewhere", server.addr())?)
+        until(mut server, mut links, mut heard, 4)?
+        assert heard[3] == "Ending.Refused { status: 404 }"
+        links.dial(spacemolt.link.Route.new("ws://game.test/ws/v2", nobody)?)
+        for _ in 0..50 {
+            let events: Vec<spacemolt.link.Event> = []
+            links.poll(1, mut events)?
+            for e in events { heard.push(told(e)) }
+        }
+        assert heard.len() == 5 && heard[4].starts_with("Ending.Broken")
+        assert links.count() == 0
+    }
+}
+
+test "a server that never answers is given up on" {
+    provide { std.sys.Host } {
+        let server = play(spacemolt.fake.Rules {})?
+        defer server.close()
+        let links = client(spacemolt.link.Terms { open_within_ms: 40, close_within_ms: 30, ping_after_ms: 30, answer_ping_within_ms: 30 })?
+        defer links.close()
+        let heard: Vec<str> = []
+        links.dial(dialled(server)?)
+        alone(mut links, mut heard, 1)?
+        assert heard == ["Ending.OpenedTooSlowly"]
+        links.dial(dialled(server)?)
+        until(mut server, mut links, mut heard, 3)?
+        for _ in 0..80 { turn(mut server, mut links, mut heard)? }
+        assert heard.len() == 3
+        alone(mut links, mut heard, 4)?
+        assert heard[3] == "Ending.Silent"
+        let id = links.dial(dialled(server)?)
+        until(mut server, mut links, mut heard, 6)?
+        links.hang_up(id, 1000, "")
+        links.hang_up(id, 1000, "")
+        alone_once(mut links, mut heard)?
+        assert heard.len() == 6 && links.count() == 1
+        alone(mut links, mut heard, 7)?
+        assert heard[6] == "Ending.ByUs" && links.count() == 0
+    }
+}
+
+test "a pilot who cannot keep up is told the link is full, and nothing queued is lost" {
+    provide { std.sys.Host } {
+        let server = play(spacemolt.fake.Rules {})?
+        defer server.close()
+        let links = client(spacemolt.link.Terms { max_unsent_bytes: 200000 })?
+        defer links.close()
+        let heard: Vec<str> = []
+        let id = links.dial(dialled(server)?)
+        until(mut server, mut links, mut heard, 2)?
+        links.send(id, login("ada"))
+        until(mut server, mut links, mut heard, 3)?
+        let queued: u64 = 0
+        while queued < 5000 && links.send(id, chat("m$queued")) is .Queued { queued += 1 }
+        assert queued > 1 && queued < 5000
+        assert links.send(id, chat("over")) == .Full
+        let turns: u64 = 0
+        while server.game.heard().len() < queued + 1 && turns < 5000 {
+            turn(mut server, mut links, mut heard)?
+            turns += 1
+        }
+        let said = server.game.heard()
+        assert said.len() == queued + 1
+        for i in 0..queued { assert said[i + 1].request.request_id == .Some("m$i") }
+        assert links.send(id, jump("after")) == .Queued
+    }
+}
+
+test "the same conversation runs over TLS, and a stranger's certificate is refused" {
+    provide { std.sys.Host } {
+        let key: Vec<u8> = std.text.from_hex(KEY)?
+        let identity = tls.ServerIdentity { chain: [std.text.from_hex(LEAF)?], key: tls.ServerKey.ed25519(tls.array32(key.view_of())), names: ["game.test"] }
+        let shown = tls.TlsServer.from_config(tls.ServerConfig { identities: [identity], fallback: .Some(0), alpn: ["http/1.1"] })?
+        let server = Server.open(spacemolt.fake.Game.new(spacemolt.fake.Rules { tick_ms: 20 }, 1), 0, .Some(shown))?
+        defer server.close()
+        let route = spacemolt.link.Route.new("wss://game.test/ws/v2", server.addr())?
+        let roots = tls.TrustStore.new()
+        let root: Vec<u8> = std.text.from_hex(ROOT)?
+        roots.insert_der(root.view_of())?
+        let links = spacemolt.link.Links.open(spacemolt.link.Terms {}, roots)?
+        defer links.close()
+        let heard: Vec<str> = []
+        let id = links.dial(route)
+        until(mut server, mut links, mut heard, 2)?
+        links.send(id, login("ada"))
+        until(mut server, mut links, mut heard, 3)?
+        server.game.answer("spacemolt", "get_status", .Reply(spacemolt.Json.parse("{\"text\":\"${"y".repeat(200000)}\"}")?))
+        for i in 0..20 { assert links.send(id, chat("m$i")) == .Queued }
+        let answers: u64 = 0
+        let turns: u64 = 0
+        while answers < 20 && turns < 5000 {
+            turn(mut server, mut links, mut heard)?
+            answers = 0
+            for h in heard { answers += std.text.count(h, "result ") }
+            turns += 1
+        }
+        assert answers == 20
+        let said = server.game.heard()
+        for i in 0..20 { assert said[i + 1].request.request_id == .Some("m$i") }
+        server.game.answer("spacemolt", "get_status", .Reply(spacemolt.Json.empty()))
+        server.game.set_rules(spacemolt.fake.Rules { join_messages: false })
+        let before = heard.len()
+        for i in 20..60 { assert links.send(id, status("m$i")) == .Queued }
+        until(mut server, mut links, mut heard, before + 40)?
+        assert heard.len() == before + 40
+        links.hang_up(id, 1000, "done")
+        while links.count() > 0 { turn(mut server, mut links, mut heard)? }
+        assert heard[0..3] == ["opened", "welcome ", "logged_in "]
+        assert heard[heard.len() - 1] == "Ending.ByUs"
+        let wary = client(spacemolt.link.Terms {})?
+        defer wary.close()
+        let refused: Vec<str> = []
+        wary.dial(route)
+        until(mut server, mut wary, mut refused, 1)?
+        assert refused.len() == 1 && refused[0].starts_with("Ending.Broken")
+    }
+}
+
+priv const LEAF: str = "3082017e30820130a00302010202145d176656b88287b24cbcdd79d3af940bb6dc5bf1300506032b657030193117301506035504030c0e46616b652047616d6520526f6f743020170d3236313232323231343335355a180f32313236313132383231343335355a30143112301006035504030c0967616d652e74657374302a300506032b6570032100442daabf033da22bd07eaf56aabd1287a0d2cbb7de03598f9f9320f3b47bef9ba3818c30818930140603551d11040d300b820967616d652e74657374300c0603551d130101ff04023000300e0603551d0f0101ff04040302078030130603551d25040c300a06082b06010505070301301d0603551d0e04160414518a18a5f40ebcd38c49d21d4c34198e6a0bc72a301f0603551d230418301680142327984b95b8125b3affdec97588e4d8ef99530c300506032b6570034100f8af9e913953760c70f672cc39f953496a2430187c02e30c3ea37cbad652ba5f93ec58f48f879918b3a37ef7e8a7378849b098afa7b81d87854f7eca61e9dd03"
+priv const ROOT: str = "308201593082010ba0030201020214331ea72038d996302f304bf12b524bea604b5146300506032b657030193117301506035504030c0e46616b652047616d6520526f6f743020170d3236313232323231343335355a180f32313236313132383231343335355a30193117301506035504030c0e46616b652047616d6520526f6f74302a300506032b657003210011c3677c2b81761847b0878b66261954812606196e0adfc4558d79ebe378a94fa3633061301d0603551d0e041604142327984b95b8125b3affdec97588e4d8ef99530c301f0603551d230418301680142327984b95b8125b3affdec97588e4d8ef99530c300f0603551d130101ff040530030101ff300e0603551d0f0101ff040403020204300506032b65700341008c105569766ab4b84e830dd9796296536b10918d681caf57aea2d88b9a149103f635cded3bbf003032cf7462a67b3e2810eac1882c4ad335970cac6200ec770e"
+priv const KEY: str = "2b00e7a372452c34f6d0b9dd0a6183b0ea92afae87635fa3b564edcc6c0565d5"
+
+priv fn status(id: str) -> str { std.json.encode(spacemolt.Request.of(.Core(.GetStatus(spacemolt.core.GetStatus {})), id)) }
+
+priv fn chat(id: str) -> str { "{\"tool\":\"spacemolt\",\"action\":\"get_status\",\"request_id\":\"$id\",\"payload\":{\"text\":\"${"x".repeat(20000)}\"}}" }
+
+priv fn alone(mut links: spacemolt.link.Links, mut heard: Vec<str>, want: u64) needs { std.sys.Net, std.sys.Poll, std.sys.Clock, std.sys.Random } fails { std.sys.IoError } {
+    let turns: u64 = 0
+    while heard.len() < want && turns < 1000 {
+        alone_once(mut links, mut heard)?
+        turns += 1
+    }
+}
+
+priv fn alone_once(mut links: spacemolt.link.Links, mut heard: Vec<str>) needs { std.sys.Net, std.sys.Poll, std.sys.Clock, std.sys.Random } fails { std.sys.IoError } {
+    let events: Vec<spacemolt.link.Event> = []
+    links.poll(5, mut events)?
+    for e in events { heard.push(told(e)) }
+}

@@ -1,0 +1,103 @@
+namespace spacemolt.fake
+
+priv fn sign_in(id: str, pilot: str) -> str {
+    std.json.encode(spacemolt.Request.of(.Auth(.Login(spacemolt.auth.Login { username: pilot.clone(), password: "secret" })), id))
+}
+
+priv fn jump(id: str) -> str { std.json.encode(spacemolt.Request.of(.Core(.Jump(spacemolt.core.Jump { id: "sol" })), id)) }
+
+priv fn status(id: str) -> str { std.json.encode(spacemolt.Request.of(.Core(.GetStatus(spacemolt.core.GetStatus {})), id)) }
+
+priv fn said(acts: Vec<Act>) -> Vec<str> {
+    let out: Vec<str> = []
+    for act in acts {
+        match act {
+            .Say { conn, text } => for f in spacemolt.Batch.read(text).frames { out.push("$conn ${f.r#type} ${f.request_id ?? "-"}") },
+            .Hang { conn, code, .. } => out.push("$conn hung up $code"),
+            .Cut { conn } => out.push("$conn cut"),
+        }
+    }
+    out
+}
+
+priv fn seated(rules: Rules, seed: u64) -> Game {
+    let game = Game.new(rules, seed)
+    game.join(1, 0)
+    game.hear(1, sign_in("in", "ada"), 0)
+    let _ = game.act(0)
+    game
+}
+
+test "a mutation is queued, then done on the next tick, and a second one waits its turn" {
+    let game = seated(Rules {}, 1)
+    game.hear(1, jump("a"), 10)
+    game.hear(1, jump("b"), 20)
+    assert said(game.act(20)) == ["1 result a", "1 error b"]
+    assert game.next_ms() == .Some(1000)
+    assert said(game.act(1000)) == ["1 action_result a"]
+    game.hear(1, jump("c"), 1001)
+    assert said(game.act(1001)) == ["1 result c"]
+}
+
+test "a query is answered with what the test told the game to say" {
+    let game = seated(Rules {}, 1)
+    game.answer("spacemolt", "get_status", .Reply(spacemolt.Json.parse("{\"credits\":5}")?))
+    game.hear(1, status("q"), 5)
+    let acts = game.act(5)
+    assert acts.len() == 1
+    if acts[0] is .Say { text, .. } { assert text.contains("\"structuredContent\":{\"credits\":5}") } else { std.test.fail_msg("nothing said") }
+    game.answer("spacemolt", "get_status", .Refuse { code: "busy", message: "later" })
+    game.hear(1, status("r"), 6)
+    assert said(game.act(6)) == ["1 error r"]
+}
+
+test "a second sign-in replaces the first connection" {
+    let game = seated(Rules {}, 1)
+    game.join(2, 5)
+    game.hear(2, sign_in("again", "ada"), 5)
+    assert said(game.act(5)) == ["1 hung up 4001", "2 welcome -", "2 logged_in again"]
+    assert game.signed_in() == 1 && game.connected() == 1
+}
+
+test "a connection that never signs in, or comes too often, is hung up" {
+    let game = Game.new(Rules { connections_a_minute: 2 }, 1)
+    game.join(1, 0)
+    game.join(2, 0)
+    game.join(3, 0)
+    assert said(game.act(0)) == ["3 hung up 4003", "1 welcome -", "2 welcome -"]
+    game.hear(1, sign_in("in", "ada"), 1)
+    assert said(game.act(10000)) == ["1 logged_in in", "2 hung up 4002"]
+}
+
+test "nothing but a sign-in is served before a sign-in, and only published commands after it" {
+    let game = Game.new(Rules {}, 1)
+    game.join(1, 0)
+    game.hear(1, status("a"), 0)
+    game.hear(1, sign_in("in", "ada"), 0)
+    game.hear(1, "{\"tool\":\"spacemolt\",\"action\":\"teleport\",\"request_id\":\"b\"}", 0)
+    game.hear(1, "nonsense", 0)
+    assert said(game.act(0)) == ["1 welcome -", "1 error a", "1 logged_in in", "1 error b", "1 error -"]
+}
+
+test "the same seed gives the same faults and every fault happens" {
+    let rules = Rules { reply_within_ms: 50, outcome_within_ms: 50, drop_one_in: 4, repeat_one_in: 4, garble_one_in: 4 }
+    let first = played(rules, 9)
+    assert first == played(rules, 9)
+    assert first != played(rules, 10)
+}
+
+priv fn played(rules: Rules, seed: u64) -> Vec<str> {
+    let game = seated(rules, seed)
+    let out: Vec<str> = []
+    for i in 0..40 {
+        let now = i * 700
+        game.hear(1, status("q$i"), now)
+        for line in said(game.act(now + 600)) { out.push(line.clone()) }
+    }
+    out
+}
+
+test "the busiest minute counts a rolling window" {
+    assert Game.busiest_minute([]) == 0
+    assert Game.busiest_minute([0, 1000, 59999, 60000, 61000]) == 3
+}

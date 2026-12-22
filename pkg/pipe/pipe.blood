@@ -1,0 +1,204 @@
+namespace spacemolt.pipe
+
+pub enum Pipe {
+    Gone
+    Dialing { fd: std.os.Fd, secret: Option<Secret> }
+    Shaking { hs: tls.io.Handshake }
+    Plain { wire: tls.io.Wire }
+    Secure { stream: tls.io.Stream }
+}
+
+pub struct Secret {
+    pub config: tls.ClientConfig
+    pub seed: [u8; 32]
+    pub now: std.time.Timestamp
+}
+
+@derive(std.Eq, std.Show)
+pub enum Step {
+    Moved(u64)
+    Later
+    Ended
+    Failed(str)
+}
+
+pub fn Pipe.dial(addr: std.sys.SocketAddr, move secret: Option<Secret>) -> Pipe needs { std.sys.Net } fails { std.sys.IoError } {
+    let fd = match std.sys.Net.connect_start(addr)? {
+        .Connected { fd } => fd,
+        .InProgress { fd } => fd,
+    }
+    .Dialing { fd, secret }
+}
+
+pub fn Pipe.accepted(move fd: std.os.Fd) -> Pipe { .Plain { wire: tls.io.Wire.new(move fd) } }
+
+pub fn Pipe.accepted_secure(move fd: std.os.Fd, server: tls.TlsServer, seed: [u8; 32]) -> Pipe {
+    .Shaking { hs: tls.io.Handshake.server_manual(server, move fd, seed) }
+}
+
+pub fn Pipe.is_open(p: Pipe) -> bool { p is .Plain { .. } || p is .Secure { .. } }
+
+pub fn Pipe.wants_write(p: Pipe) -> bool {
+    match p {
+        .Gone => false,
+        .Dialing { .. } => true,
+        .Shaking { hs } => hs.wants_write(),
+        .Plain { wire } => wire.wants_write(),
+        .Secure { stream } => stream.wants_write(),
+    }
+}
+
+pub fn Pipe.open(mut p: Pipe) -> Step needs { std.sys.Net } {
+    match std.mem.replace(mut p, .Gone) {
+        .Dialing { fd, secret } => {
+            let finished: Result<(), std.sys.IoError> = try std.sys.Net.connect_finish(fd)
+            if finished is .Err(why) {
+                std.sys.Net.close_quiet(move fd)
+                return .Failed("$why")
+            }
+            match move secret {
+                .None => {
+                    p.put(.Plain { wire: tls.io.Wire.new(move fd) })
+                    .Moved(0)
+                },
+                .Some(s) => {
+                    p.put(.Shaking { hs: tls.io.Handshake.client_manual(s.config, move fd, s.seed, s.now) })
+                    p.open()
+                },
+            }
+        },
+        .Shaking { hs } => {
+            let drive: Result<tls.io.Drive, tls.Error> = try hs.advance()
+            match move drive {
+                .Ok(.Waiting { hs: next }) => {
+                    p.put(.Shaking { hs: next })
+                    .Later
+                },
+                .Ok(.Open { stream }) => {
+                    p.put(.Secure { stream })
+                    .Moved(0)
+                },
+                .Err(why) => .Failed("$why"),
+            }
+        },
+        other => {
+            p.put(other)
+            .Moved(0)
+        },
+    }
+}
+
+pub fn Pipe.read(mut p: Pipe, mut plain: std.bytes.Bytes) -> Step needs { std.sys.Net } {
+    match std.mem.replace(mut p, .Gone) {
+        .Plain { wire } => {
+            let flow = wire.receive()
+            wire.take_read(mut plain)
+            p.put(.Plain { wire })
+            step_of(flow)
+        },
+        .Secure { stream } => {
+            let (next, flow) = stream.read(mut plain)
+            p.put(.Secure { stream: next })
+            step_of(flow)
+        },
+        other => {
+            p.put(other)
+            .Later
+        },
+    }
+}
+
+pub fn Pipe.write(mut p: Pipe, bytes: [u8]) -> Step needs { std.sys.Net } {
+    match std.mem.replace(mut p, .Gone) {
+        .Plain { wire } => {
+            let taken: Step = match wire.flush() {
+                .Pending => .Later,
+                .Failed { error } => .Failed("$error"),
+                .Done => {
+                    wire.queue_write(bytes)
+                    if wire.flush() is .Failed { error } { .Failed("$error") } else { .Moved(bytes.len()) }
+                },
+            }
+            p.put(.Plain { wire })
+            taken
+        },
+        .Secure { stream } => {
+            let (next, flow) = stream.write(bytes)
+            p.put(.Secure { stream: next })
+            step_of(flow)
+        },
+        other => {
+            p.put(other)
+            .Later
+        },
+    }
+}
+
+pub fn Pipe.flush(mut p: Pipe) -> Step needs { std.sys.Net } {
+    match std.mem.replace(mut p, .Gone) {
+        .Plain { wire } => {
+            let done = flushed(wire.flush())
+            p.put(.Plain { wire })
+            done
+        },
+        .Secure { stream } => {
+            let done = flushed(stream.flush())
+            p.put(.Secure { stream })
+            done
+        },
+        other => {
+            p.put(other)
+            .Later
+        },
+    }
+}
+
+pub fn Pipe.put(mut p: Pipe, move next: Pipe) needs { std.sys.Net } { std.mem.replace(mut p, move next).close() }
+
+pub fn Pipe.close(move p: Pipe) needs { std.sys.Net } {
+    match move p {
+        .Gone => {},
+        .Dialing { fd, secret: _ } => std.sys.Net.close_quiet(move fd),
+        .Shaking { hs } => hs.close(),
+        .Plain { wire } => wire.close(),
+        .Secure { stream } => stream.close(),
+    }
+}
+
+pub fn Pipe.watch(p: Pipe, mut poller: std.sys.Poller, token: std.sys.Token, from: std.sys.Interest, to: std.sys.Interest) needs { std.sys.Poll } fails { std.sys.IoError } {
+    match p {
+        .Gone => {},
+        .Dialing { fd, .. } => rewatch(mut poller, fd.borrow(), token, from, to)?,
+        .Shaking { hs } => rewatch(mut poller, hs.borrow_fd(), token, from, to)?,
+        .Plain { wire } => rewatch(mut poller, wire.borrow(), token, from, to)?,
+        .Secure { stream } => rewatch(mut poller, stream.borrow_fd(), token, from, to)?,
+    }
+}
+
+priv fn rewatch(mut poller: std.sys.Poller, fd: std.os.BorrowedFd, token: std.sys.Token, from: std.sys.Interest, to: std.sys.Interest) needs { std.sys.Poll } fails { std.sys.IoError } {
+    if from == to { return }
+    if to.is_empty() {
+        std.sys.Poll.deregister_fd(mut poller, fd)?
+    } else if from.is_empty() {
+        std.sys.Poll.register_fd(mut poller, fd, token, to)?
+    } else {
+        std.sys.Poll.modify_fd(mut poller, fd, token, to)?
+    }
+}
+
+priv fn step_of(flow: tls.io.Flow) -> Step {
+    match flow {
+        .Moved { n } => .Moved(n),
+        .Blocked => .Later,
+        .Ended => .Ended,
+        .Failed { error } => if error is .Truncated { .. } { .Ended } else { .Failed("$error") },
+    }
+}
+
+priv fn flushed(flush: tls.io.Flush) -> Step {
+    match flush {
+        .Done => .Moved(0),
+        .Pending => .Later,
+        .Failed { error } => .Failed("$error"),
+    }
+}

@@ -1,0 +1,10 @@
+Package {
+    name: "spacemolt.link"
+    version: "0.3.0"
+    caps: [.Clock, .Fs, .Net, .Process, .Random, .Scheduler]
+    deps: [
+        Dep { name: "http", source: .Blood, caps: [.Clock, .Fs, .Net, .Process, .Random, .Scheduler] }
+        Dep { name: "tls", source: .Blood, caps: [.Fs] }
+        Dep { name: "spacemolt.pipe", caps: [.Fs, .Net] }
+    ]
+}

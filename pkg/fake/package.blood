@@ -1,0 +1,6 @@
+Package {
+    name: "spacemolt.fake"
+    version: "0.3.0"
+    caps: []
+    deps: [Dep { name: "spacemolt", caps: [] }]
+}
