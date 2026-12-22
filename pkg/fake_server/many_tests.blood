@@ -11,7 +11,7 @@ priv struct Pilot {
     priv astray: u64
 }
 
-priv fn fly(count: u64, asks: u64, rules: spacemolt.fake.Rules, turns: u64) -> (Vec<Pilot>, u64) needs { std.sys.Net, std.sys.Poll, std.sys.Clock, std.sys.Random } fails { std.sys.IoError, http.WsError } {
+priv fn fly(count: u64, asks: u64, together: u64, rules: spacemolt.fake.Rules, turns: u64) -> (Vec<Pilot>, u64) needs { std.sys.Net, std.sys.Poll, std.sys.Clock, std.sys.Random } fails { std.sys.IoError, http.WsError } {
     let server = Server.open(spacemolt.fake.Game.new(rules, 7), 0, .None)?
     defer server.close()
     let links = spacemolt.link.Links.open(spacemolt.link.Terms {}, tls.TrustStore.new())?
@@ -57,13 +57,21 @@ priv fn fly(count: u64, asks: u64, rules: spacemolt.fake.Rules, turns: u64) -> (
                         }
                         if pilots[i].exchange.arrive(frame) is .Settled { .. } { pilots[i].settled += 1 }
                     }
-                    if pilots[i].sent == asks + 2 && pilots[i].settled == asks + 1 { links.hang_up(event.link, 1000, "done") }
+                    if together == 0 && pilots[i].sent == asks + 2 && pilots[i].settled == asks + 1 { links.hang_up(event.link, 1000, "done") }
                 },
             }
         }
         if server.game.signed_in() > most { most = server.game.signed_in() }
+        if together > 0 && most >= together && met(pilots, asks + 1) {
+            for p in pilots { links.hang_up(p.link, 1000, "done") }
+        }
     }
     (pilots, most)
+}
+
+priv fn met(pilots: Vec<Pilot>, settled: u64) -> bool {
+    for p in pilots { if p.settled < settled { return false } }
+    true
 }
 
 priv fn spoken(mut pilot: Pilot, command: spacemolt.Command) -> str {
@@ -75,7 +83,7 @@ priv fn spoken(mut pilot: Pilot, command: spacemolt.Command) -> str {
 
 test "two thousand pilots share one poll loop, and every request of each is settled" {
     provide { std.sys.Host } {
-        let (pilots, most) = fly(2000, 1, spacemolt.fake.Rules { tick_ms: 5000, sign_in_within_ms: 60000, connections_a_minute: 5000 }, 200000)?
+        let (pilots, most) = fly(2000, 1, 2000, spacemolt.fake.Rules { tick_ms: 1000, sign_in_within_ms: 60000, connections_a_minute: 5000 }, 200000)?
         assert most == 2000
         for p in pilots { assert p.opened == 1 && p.ended == 1 && p.astray == 0 && p.settled == 2 }
     }
@@ -87,7 +95,7 @@ test "under delay, loss, repeats, rubbish and cut connections every request is s
             tick_ms: 50, reply_within_ms: 80, outcome_within_ms: 80, drop_one_in: 30, repeat_one_in: 10, garble_one_in: 10, cut_one_in: 15,
             sign_in_within_ms: 3000, connections_a_minute: 5000,
         }
-        let (pilots, _) = fly(200, 5, rules, 3000)?
+        let (pilots, _) = fly(200, 5, 0, rules, 3000)?
         let settled: u64 = 0
         let unanswered: u64 = 0
         for p in pilots {
@@ -131,7 +139,7 @@ priv fn flown(seed: u64, faults: std.sim.NetFaults) -> Vec<Flight> fails { std.s
     provide { std.sim.SimTapeStore, std.sim.SimClockStore, std.sim.SimNetStore, std.sim.NetEnv, std.sim.SimRandom } {
         std.sim.TapeCtrl.seed(seed)
         std.sim.NetCtrl.set_faults(faults)
-        let (pilots, _) = fly(6, 3, spacemolt.fake.Rules { reply_within_ms: 40 }, 20000)?
+        let (pilots, _) = fly(6, 3, 0, spacemolt.fake.Rules { reply_within_ms: 40 }, 20000)?
         let out: Vec<Flight> = []
         for p in pilots { out.push(Flight { opened: p.opened, ended: p.ended, astray: p.astray, complete: p.settled + p.unanswered == p.sent, cut_short: p.settled > 0 && p.unanswered > 1 }) }
         out
