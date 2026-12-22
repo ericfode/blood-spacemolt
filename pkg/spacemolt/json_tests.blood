@@ -1,0 +1,38 @@
+namespace spacemolt
+
+test "a number keeps its whole or real form" {
+    assert std.json.decode<Num>("12")? == .Int(12)
+    assert std.json.decode<Num>("-3.0")? == .Int(-3)
+    assert std.json.decode<Num>("1e3")? == .Int(1000)
+    assert std.json.decode<Num>("2.5")? == .Real(2.5)
+    assert std.json.decode<Num>("9223372036854775807")? == .Int(9223372036854775807)
+    assert std.json.decode<Num>("1e300")? is .Real(_)
+    assert (try std.json.decode<Num>("\"12\"")) is .Err(_)
+    assert (try std.json.decode<Num>("null")) is .Err(_)
+}
+
+test "a missing key and a null both read as none, and none is not written" {
+    assert std.json.decode<UndockResponse>("{\"action\":\"undock\",\"auto_docked\":null,\"unknown\":[1,{}]}")? == UndockResponse { action: "undock" }
+    assert std.json.encode(UndockResponse { action: "undock" }) == "{\"action\":\"undock\"}"
+    assert std.json.decode<PlayerStats>("{\"arena_wins\":null,\"arena_losses\":4,\"unknown\":true}")? == PlayerStats { arena_losses: .Some(.Int(4)) }
+    assert std.json.encode(PlayerStats {}) == "{}"
+}
+
+test "a missing required object is refused by name" {
+    let read = try std.json.decode<LoggedInPayload>("{}")
+    assert read is .Err(_)
+}
+
+test "a word the library does not list is kept" {
+    let word = std.json.decode<OkShipProcessing.Type>("\"singing\"")?
+    assert word == .Unlisted("singing")
+    assert std.json.encode(word) == "\"singing\""
+}
+
+test "an object no union member claims is kept whole" {
+    let text = "{\"action\":\"teleport\",\"x\":[1,2.50,{\"y\":null}]}"
+    let push = std.json.decode<OkPush>(text)?
+    assert push is .Unlisted(_)
+    assert std.json.encode(push) == text
+    assert (try std.json.decode<OkPush>("[]")) is .Err(_)
+}

@@ -1,0 +1,89 @@
+namespace spacemolt.arena
+
+@derive(std.Eq)
+pub enum Command {
+    Accept(Accept)
+    Cancel(Cancel)
+    Challenge(Challenge)
+    Challenges(Challenges)
+    Decline(Decline)
+    Fight(Fight)
+    Status(Status)
+}
+
+pub fn Command.action(c: Command) -> str {
+    match c {
+        .Accept(_) => "accept",
+        .Cancel(_) => "cancel",
+        .Challenge(_) => "challenge",
+        .Challenges(_) => "challenges",
+        .Decline(_) => "decline",
+        .Fight(_) => "fight",
+        .Status(_) => "status",
+    }
+}
+
+pub fn Command.payload(c: Command) -> spacemolt.Json {
+    match c {
+        .Accept(x) => spacemolt.Json.of(x),
+        .Cancel(x) => spacemolt.Json.of(x),
+        .Challenge(x) => spacemolt.Json.of(x),
+        .Challenges(x) => spacemolt.Json.of(x),
+        .Decline(x) => spacemolt.Json.of(x),
+        .Fight(x) => spacemolt.Json.of(x),
+        .Status(x) => spacemolt.Json.of(x),
+    }
+}
+
+pub fn Command.read(action: str, payload: spacemolt.Json) -> Option<Command> fails { std.json.Bad } {
+    match action {
+        "accept" => .Some(.Accept(payload.read<Accept>()?)),
+        "cancel" => .Some(.Cancel(payload.read<Cancel>()?)),
+        "challenge" => .Some(.Challenge(payload.read<Challenge>()?)),
+        "challenges" => .Some(.Challenges(payload.read<Challenges>()?)),
+        "decline" => .Some(.Decline(payload.read<Decline>()?)),
+        "fight" => .Some(.Fight(payload.read<Fight>()?)),
+        "status" => .Some(.Status(payload.read<Status>()?)),
+        _ => .None,
+    }
+}
+
+@derive(std.Eq, std.Json, Copy)
+pub struct Accept {}
+
+pub fn Accept.reply(body: spacemolt.Json) -> spacemolt.ArenaAcceptResponse fails { std.json.Bad } { body.read<spacemolt.ArenaAcceptResponse>()? }
+
+@derive(std.Eq, std.Json, Copy)
+pub struct Cancel {}
+
+pub fn Cancel.reply(body: spacemolt.Json) -> spacemolt.ArenaActionResponse fails { std.json.Bad } { body.read<spacemolt.ArenaActionResponse>()? }
+
+@derive(std.Eq, std.Json)
+pub struct Challenge {
+    pub id: str
+    @std.Json(omit_empty: true) pub max_side_size: Option<spacemolt.Num> = .None
+}
+
+pub fn Challenge.reply(body: spacemolt.Json) -> spacemolt.ArenaChallengeResponse fails { std.json.Bad } { body.read<spacemolt.ArenaChallengeResponse>()? }
+
+@derive(std.Eq, std.Json, Copy)
+pub struct Challenges {}
+
+pub fn Challenges.reply(body: spacemolt.Json) -> spacemolt.ArenaChallengesResponse fails { std.json.Bad } { body.read<spacemolt.ArenaChallengesResponse>()? }
+
+@derive(std.Eq, std.Json, Copy)
+pub struct Decline {}
+
+pub fn Decline.reply(body: spacemolt.Json) -> spacemolt.ArenaActionResponse fails { std.json.Bad } { body.read<spacemolt.ArenaActionResponse>()? }
+
+@derive(std.Eq, std.Json)
+pub struct Fight {
+    pub id: str
+}
+
+pub fn Fight.reply(body: spacemolt.Json) -> spacemolt.ArenaFightResponse fails { std.json.Bad } { body.read<spacemolt.ArenaFightResponse>()? }
+
+@derive(std.Eq, std.Json, Copy)
+pub struct Status {}
+
+pub fn Status.reply(body: spacemolt.Json) -> spacemolt.ArenaStatusResponse fails { std.json.Bad } { body.read<spacemolt.ArenaStatusResponse>()? }

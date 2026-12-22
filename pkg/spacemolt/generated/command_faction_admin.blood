@@ -1,0 +1,194 @@
+namespace spacemolt.faction_admin
+
+@derive(std.Eq)
+pub enum Command {
+    CreateRole(CreateRole)
+    Edit(Edit)
+    EditRole(EditRole)
+    PostMission(PostMission)
+    Promote(Promote)
+    WriteRoom(WriteRoom)
+}
+
+pub fn Command.action(c: Command) -> str {
+    match c {
+        .CreateRole(_) => "create_role",
+        .Edit(_) => "edit",
+        .EditRole(_) => "edit_role",
+        .PostMission(_) => "post_mission",
+        .Promote(_) => "promote",
+        .WriteRoom(_) => "write_room",
+    }
+}
+
+pub fn Command.payload(c: Command) -> spacemolt.Json {
+    match c {
+        .CreateRole(x) => spacemolt.Json.of(x),
+        .Edit(x) => spacemolt.Json.of(x),
+        .EditRole(x) => spacemolt.Json.of(x),
+        .PostMission(x) => spacemolt.Json.of(x),
+        .Promote(x) => spacemolt.Json.of(x),
+        .WriteRoom(x) => spacemolt.Json.of(x),
+    }
+}
+
+pub fn Command.read(action: str, payload: spacemolt.Json) -> Option<Command> fails { std.json.Bad } {
+    match action {
+        "create_role" => .Some(.CreateRole(payload.read<CreateRole>()?)),
+        "edit" => .Some(.Edit(payload.read<Edit>()?)),
+        "edit_role" => .Some(.EditRole(payload.read<EditRole>()?)),
+        "post_mission" => .Some(.PostMission(payload.read<PostMission>()?)),
+        "promote" => .Some(.Promote(payload.read<Promote>()?)),
+        "write_room" => .Some(.WriteRoom(payload.read<WriteRoom>()?)),
+        _ => .None,
+    }
+}
+
+@derive(std.Eq, std.Json)
+pub struct CreateRole {
+    pub name: str
+    @std.Json(omit_empty: true) pub permissions: Option<spacemolt.Json> = .None
+    pub priority: spacemolt.Num
+}
+
+pub fn CreateRole.reply(body: spacemolt.Json) -> spacemolt.FactionCreateRoleResponse fails { std.json.Bad } { body.read<spacemolt.FactionCreateRoleResponse>()? }
+
+@derive(std.Eq, std.Json)
+pub struct Edit {
+    @std.Json(omit_empty: true) pub charter: Option<str> = .None
+    @std.Json(omit_empty: true) pub description: Option<str> = .None
+    @std.Json(omit_empty: true) pub primary_color: Option<str> = .None
+    @std.Json(omit_empty: true) pub secondary_color: Option<str> = .None
+}
+
+pub fn Edit.reply(body: spacemolt.Json) -> spacemolt.FactionEditResponse fails { std.json.Bad } { body.read<spacemolt.FactionEditResponse>()? }
+
+@derive(std.Eq, std.Json)
+pub struct EditRole {
+    @std.Json(omit_empty: true) pub name: Option<str> = .None
+    @std.Json(omit_empty: true) pub permissions: Option<spacemolt.Json> = .None
+    pub role_id: str
+}
+
+pub fn EditRole.reply(body: spacemolt.Json) -> spacemolt.FactionEditRoleResponse fails { std.json.Bad } { body.read<spacemolt.FactionEditRoleResponse>()? }
+
+@derive(std.Eq, std.Json)
+pub struct PostMission {
+    pub description: str
+    @std.Json(omit_empty: true) pub dialog: Option<spacemolt.Json> = .None
+    @std.Json(omit_empty: true) pub expiration_hours: Option<spacemolt.Num> = .None
+    @std.Json(omit_empty: true) pub giver_name: Option<str> = .None
+    @std.Json(omit_empty: true) pub giver_title: Option<str> = .None
+    pub objectives: Vec<PostMission.Objectives>
+    pub rewards: PostMission.Rewards
+    pub title: str
+    @std.Json(omit_empty: true) pub triggers: Option<Vec<str>> = .None
+    pub r#type: str
+}
+
+@derive(std.Eq, std.Json)
+pub struct PostMission.Rewards {
+    @std.Json(omit_empty: true) pub credits: Option<spacemolt.Num> = .None
+    @std.Json(omit_empty: true) pub items: Option<spacemolt.Json> = .None
+}
+
+@derive(std.Eq, std.Json)
+pub struct PostMission.Objectives {
+    pub description: str
+    @std.Json(omit_empty: true) pub item_id: Option<str> = .None
+    @std.Json(omit_empty: true) pub pirate_tier: Option<str> = .None
+    @std.Json(omit_empty: true) pub quantity: Option<spacemolt.Num> = .None
+    @std.Json(omit_empty: true) pub system_id: Option<str> = .None
+    @std.Json(omit_empty: true) pub target_base_id: Option<str> = .None
+    @std.Json(omit_empty: true) pub target_id: Option<str> = .None
+    pub r#type: str
+}
+
+pub fn PostMission.reply(body: spacemolt.Json) -> spacemolt.FactionPostMissionResponse fails { std.json.Bad } { body.read<spacemolt.FactionPostMissionResponse>()? }
+
+@derive(std.Eq, std.Json)
+pub struct Promote {
+    pub player_id: str
+    pub role_id: Promote.RoleId
+}
+
+@derive(std.Eq, std.Show)
+pub enum Promote.RoleId {
+    Recruit
+    Member
+    Officer
+    Leader
+    Unlisted(str)
+}
+
+pub fn Promote.RoleId.of(word: str) -> Promote.RoleId {
+    match word {
+        "recruit" => .Recruit,
+        "member" => .Member,
+        "officer" => .Officer,
+        "leader" => .Leader,
+        _ => .Unlisted(word.clone()),
+    }
+}
+
+pub fn Promote.RoleId.word(x: Promote.RoleId) -> str {
+    match x {
+        .Recruit => "recruit",
+        .Member => "member",
+        .Officer => "officer",
+        .Leader => "leader",
+        .Unlisted(word) => word.clone(),
+    }
+}
+
+impl std.Json for Promote.RoleId {
+    fn to_json(x: Self, mut out: [u8], mut at: u64) { x.word().to_json(mut out, mut at) }
+    fn from_json(bytes: [u8], mut at: u64) -> Promote.RoleId fails { std.json.Bad } { Promote.RoleId.from_json_at(bytes, mut at, 0)? }
+    fn from_json_at(bytes: [u8], mut at: u64, _depth: u64) -> Promote.RoleId fails { std.json.Bad } { Promote.RoleId.of(std.json.get_str(bytes, mut at)?) }
+    fn absent() -> Promote.RoleId fails { std.json.Bad } { fail std.json.Bad { at: 0, expected: "Promote.RoleId", found: .Missing } }
+}
+
+pub fn Promote.reply(body: spacemolt.Json) -> spacemolt.FactionPromoteResponse fails { std.json.Bad } { body.read<spacemolt.FactionPromoteResponse>()? }
+
+@derive(std.Eq, std.Json)
+pub struct WriteRoom {
+    @std.Json(omit_empty: true) pub access: Option<WriteRoom.Access> = .None
+    @std.Json(omit_empty: true) pub description: Option<str> = .None
+    @std.Json(omit_empty: true) pub name: Option<str> = .None
+    @std.Json(omit_empty: true) pub room_id: Option<str> = .None
+}
+
+@derive(std.Eq, std.Show)
+pub enum WriteRoom.Access {
+    Public
+    Members
+    Officers
+    Unlisted(str)
+}
+
+pub fn WriteRoom.Access.of(word: str) -> WriteRoom.Access {
+    match word {
+        "public" => .Public,
+        "members" => .Members,
+        "officers" => .Officers,
+        _ => .Unlisted(word.clone()),
+    }
+}
+
+pub fn WriteRoom.Access.word(x: WriteRoom.Access) -> str {
+    match x {
+        .Public => "public",
+        .Members => "members",
+        .Officers => "officers",
+        .Unlisted(word) => word.clone(),
+    }
+}
+
+impl std.Json for WriteRoom.Access {
+    fn to_json(x: Self, mut out: [u8], mut at: u64) { x.word().to_json(mut out, mut at) }
+    fn from_json(bytes: [u8], mut at: u64) -> WriteRoom.Access fails { std.json.Bad } { WriteRoom.Access.from_json_at(bytes, mut at, 0)? }
+    fn from_json_at(bytes: [u8], mut at: u64, _depth: u64) -> WriteRoom.Access fails { std.json.Bad } { WriteRoom.Access.of(std.json.get_str(bytes, mut at)?) }
+    fn absent() -> WriteRoom.Access fails { std.json.Bad } { fail std.json.Bad { at: 0, expected: "WriteRoom.Access", found: .Missing } }
+}
+
+pub fn WriteRoom.reply(body: spacemolt.Json) -> spacemolt.FactionWriteRoomResponse fails { std.json.Bad } { body.read<spacemolt.FactionWriteRoomResponse>()? }

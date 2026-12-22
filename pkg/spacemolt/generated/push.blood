@@ -1,0 +1,264 @@
+namespace spacemolt
+
+@derive(std.Eq)
+pub enum Push {
+    AchievementUnlocked(NotificationAchievementUnlocked)
+    ArenaChallenge(NotificationArenaChallenge)
+    ArenaObjective(NotificationArenaObjective)
+    BaseDestroyed(NotificationBaseDestroyed)
+    BattleAlert(NotificationBattleAlert)
+    BattleDamage(NotificationBattleDamage)
+    BattleEnded(NotificationBattleEnded)
+    BattleJoined(NotificationBattleJoined)
+    BattleLeft(NotificationBattleLeft)
+    BattleStarted(NotificationBattleStarted)
+    BattleUpdate(NotificationBattleUpdate)
+    ChatMessage(NotificationChatMessage)
+    Cloak(NotificationCloak)
+    CompleteMission(NotificationCompleteMission)
+    CraftingUpdate(NotificationCraftingUpdate)
+    DroneAdrift(NotificationDroneAdrift)
+    DroneDestroyed(NotificationDroneDestroyed)
+    DroneScan(NotificationDroneScan)
+    DroneSurvey(NotificationDroneSurvey)
+    DroneUpdate(NotificationDroneUpdate)
+    ExchangeFill(NotificationExchangeFill)
+    FacilityRentWarning(NotificationFacilityRentWarning)
+    FactionInvite(NotificationFactionInvite)
+    FactionKick(NotificationFactionKick)
+    FactionMobileBaseUpdate(NotificationFactionMobileBaseUpdate)
+    FactionPromote(NotificationFactionPromote)
+    FactionTreaty(NotificationFactionTreaty)
+    FactionWarDeclared(NotificationFactionWarDeclared)
+    FactionWithdrawInvite(NotificationFactionWithdrawInvite)
+    Fleet(FleetPush)
+    GiftReceived(NotificationGiftReceived)
+    HazardWarning(NotificationHazardWarning)
+    HoldUpdate(NotificationHoldUpdate)
+    LocationUpdate(NotificationLocationUpdate)
+    MarketUpdate(NotificationMarketUpdate)
+    MiningYield(NotificationMiningYield)
+    ObservationUpdate(NotificationObservationUpdate)
+    Ok(OkPush)
+    PathfinderStorm(NotificationPathfinderStorm)
+    PersonnelUpdate(NotificationPersonnelUpdate)
+    PilotlessShip(NotificationPilotlessShip)
+    PirateDestroyed(NotificationPirateDestroyed)
+    PirateRadio(NotificationPirateRadio)
+    PlayerDied(NotificationPlayerDied)
+    PlayerKill(NotificationPlayerKill)
+    PrizeUpdate(NotificationPrizeUpdate)
+    RanchPoached(NotificationRanchPoached)
+    Reconnected(NotificationReconnected)
+    RefueledBy(NotificationRefueledBy)
+    RepairedBy(NotificationRepairedBy)
+    ScanDetected(NotificationScanDetected)
+    ServerRestartWarning(NotificationServerRestartWarning)
+    ShipCaptured(NotificationShipCaptured)
+    ShipCommissionComplete(NotificationShipCommissionComplete)
+    SkillLevelUp(NotificationSkillLevelUp)
+    StationRepaired(NotificationStationRepaired)
+    TradeCancelled(NotificationTradeCancelled)
+    TradeComplete(NotificationTradeComplete)
+    TradeDeclined(NotificationTradeDeclined)
+    TradeOfferReceived(NotificationTradeOfferReceived)
+    Unlisted { kind: str, payload: Json }
+}
+
+pub fn Push.kind(p: Push) -> str {
+    match p {
+        .AchievementUnlocked(_) => "achievement_unlocked",
+        .ArenaChallenge(_) => "arena_challenge",
+        .ArenaObjective(_) => "arena_objective",
+        .BaseDestroyed(_) => "base_destroyed",
+        .BattleAlert(_) => "battle_alert",
+        .BattleDamage(_) => "battle_damage",
+        .BattleEnded(_) => "battle_ended",
+        .BattleJoined(_) => "battle_joined",
+        .BattleLeft(_) => "battle_left",
+        .BattleStarted(_) => "battle_started",
+        .BattleUpdate(_) => "battle_update",
+        .ChatMessage(_) => "chat_message",
+        .Cloak(_) => "cloak",
+        .CompleteMission(_) => "complete_mission",
+        .CraftingUpdate(_) => "crafting_update",
+        .DroneAdrift(_) => "drone_adrift",
+        .DroneDestroyed(_) => "drone_destroyed",
+        .DroneScan(_) => "drone_scan",
+        .DroneSurvey(_) => "drone_survey",
+        .DroneUpdate(_) => "drone_update",
+        .ExchangeFill(_) => "exchange_fill",
+        .FacilityRentWarning(_) => "facility_rent_warning",
+        .FactionInvite(_) => "faction_invite",
+        .FactionKick(_) => "faction_kick",
+        .FactionMobileBaseUpdate(_) => "faction_mobile_base_update",
+        .FactionPromote(_) => "faction_promote",
+        .FactionTreaty(_) => "faction_treaty",
+        .FactionWarDeclared(_) => "faction_war_declared",
+        .FactionWithdrawInvite(_) => "faction_withdraw_invite",
+        .Fleet(_) => "fleet",
+        .GiftReceived(_) => "gift_received",
+        .HazardWarning(_) => "hazard_warning",
+        .HoldUpdate(_) => "hold_update",
+        .LocationUpdate(_) => "location_update",
+        .MarketUpdate(_) => "market_update",
+        .MiningYield(_) => "mining_yield",
+        .ObservationUpdate(_) => "observation_update",
+        .Ok(_) => "ok",
+        .PathfinderStorm(_) => "pathfinder_storm",
+        .PersonnelUpdate(_) => "personnel_update",
+        .PilotlessShip(_) => "pilotless_ship",
+        .PirateDestroyed(_) => "pirate_destroyed",
+        .PirateRadio(_) => "pirate_radio",
+        .PlayerDied(_) => "player_died",
+        .PlayerKill(_) => "player_kill",
+        .PrizeUpdate(_) => "prize_update",
+        .RanchPoached(_) => "ranch_poached",
+        .Reconnected(_) => "reconnected",
+        .RefueledBy(_) => "refueled_by",
+        .RepairedBy(_) => "repaired_by",
+        .ScanDetected(_) => "scan_detected",
+        .ServerRestartWarning(_) => "server_restart_warning",
+        .ShipCaptured(_) => "ship_captured",
+        .ShipCommissionComplete(_) => "ship_commission_complete",
+        .SkillLevelUp(_) => "skill_level_up",
+        .StationRepaired(_) => "station_repaired",
+        .TradeCancelled(_) => "trade_cancelled",
+        .TradeComplete(_) => "trade_complete",
+        .TradeDeclined(_) => "trade_declined",
+        .TradeOfferReceived(_) => "trade_offer_received",
+        .Unlisted { kind, .. } => kind.clone(),
+    }
+}
+
+pub fn Push.payload(p: Push) -> Json {
+    match p {
+        .AchievementUnlocked(x) => Json.of(x),
+        .ArenaChallenge(x) => Json.of(x),
+        .ArenaObjective(x) => Json.of(x),
+        .BaseDestroyed(x) => Json.of(x),
+        .BattleAlert(x) => Json.of(x),
+        .BattleDamage(x) => Json.of(x),
+        .BattleEnded(x) => Json.of(x),
+        .BattleJoined(x) => Json.of(x),
+        .BattleLeft(x) => Json.of(x),
+        .BattleStarted(x) => Json.of(x),
+        .BattleUpdate(x) => Json.of(x),
+        .ChatMessage(x) => Json.of(x),
+        .Cloak(x) => Json.of(x),
+        .CompleteMission(x) => Json.of(x),
+        .CraftingUpdate(x) => Json.of(x),
+        .DroneAdrift(x) => Json.of(x),
+        .DroneDestroyed(x) => Json.of(x),
+        .DroneScan(x) => Json.of(x),
+        .DroneSurvey(x) => Json.of(x),
+        .DroneUpdate(x) => Json.of(x),
+        .ExchangeFill(x) => Json.of(x),
+        .FacilityRentWarning(x) => Json.of(x),
+        .FactionInvite(x) => Json.of(x),
+        .FactionKick(x) => Json.of(x),
+        .FactionMobileBaseUpdate(x) => Json.of(x),
+        .FactionPromote(x) => Json.of(x),
+        .FactionTreaty(x) => Json.of(x),
+        .FactionWarDeclared(x) => Json.of(x),
+        .FactionWithdrawInvite(x) => Json.of(x),
+        .Fleet(x) => Json.of(x),
+        .GiftReceived(x) => Json.of(x),
+        .HazardWarning(x) => Json.of(x),
+        .HoldUpdate(x) => Json.of(x),
+        .LocationUpdate(x) => Json.of(x),
+        .MarketUpdate(x) => Json.of(x),
+        .MiningYield(x) => Json.of(x),
+        .ObservationUpdate(x) => Json.of(x),
+        .Ok(x) => Json.of(x),
+        .PathfinderStorm(x) => Json.of(x),
+        .PersonnelUpdate(x) => Json.of(x),
+        .PilotlessShip(x) => Json.of(x),
+        .PirateDestroyed(x) => Json.of(x),
+        .PirateRadio(x) => Json.of(x),
+        .PlayerDied(x) => Json.of(x),
+        .PlayerKill(x) => Json.of(x),
+        .PrizeUpdate(x) => Json.of(x),
+        .RanchPoached(x) => Json.of(x),
+        .Reconnected(x) => Json.of(x),
+        .RefueledBy(x) => Json.of(x),
+        .RepairedBy(x) => Json.of(x),
+        .ScanDetected(x) => Json.of(x),
+        .ServerRestartWarning(x) => Json.of(x),
+        .ShipCaptured(x) => Json.of(x),
+        .ShipCommissionComplete(x) => Json.of(x),
+        .SkillLevelUp(x) => Json.of(x),
+        .StationRepaired(x) => Json.of(x),
+        .TradeCancelled(x) => Json.of(x),
+        .TradeComplete(x) => Json.of(x),
+        .TradeDeclined(x) => Json.of(x),
+        .TradeOfferReceived(x) => Json.of(x),
+        .Unlisted { payload, .. } => payload.clone(),
+    }
+}
+
+pub fn Push.read(kind: str, payload: Json) -> Push fails { std.json.Bad } {
+    match kind {
+        "achievement_unlocked" => .AchievementUnlocked(payload.read<NotificationAchievementUnlocked>()?),
+        "arena_challenge" => .ArenaChallenge(payload.read<NotificationArenaChallenge>()?),
+        "arena_objective" => .ArenaObjective(payload.read<NotificationArenaObjective>()?),
+        "base_destroyed" => .BaseDestroyed(payload.read<NotificationBaseDestroyed>()?),
+        "battle_alert" => .BattleAlert(payload.read<NotificationBattleAlert>()?),
+        "battle_damage" => .BattleDamage(payload.read<NotificationBattleDamage>()?),
+        "battle_ended" => .BattleEnded(payload.read<NotificationBattleEnded>()?),
+        "battle_joined" => .BattleJoined(payload.read<NotificationBattleJoined>()?),
+        "battle_left" => .BattleLeft(payload.read<NotificationBattleLeft>()?),
+        "battle_started" => .BattleStarted(payload.read<NotificationBattleStarted>()?),
+        "battle_update" => .BattleUpdate(payload.read<NotificationBattleUpdate>()?),
+        "chat_message" => .ChatMessage(payload.read<NotificationChatMessage>()?),
+        "cloak" => .Cloak(payload.read<NotificationCloak>()?),
+        "complete_mission" => .CompleteMission(payload.read<NotificationCompleteMission>()?),
+        "crafting_update" => .CraftingUpdate(payload.read<NotificationCraftingUpdate>()?),
+        "drone_adrift" => .DroneAdrift(payload.read<NotificationDroneAdrift>()?),
+        "drone_destroyed" => .DroneDestroyed(payload.read<NotificationDroneDestroyed>()?),
+        "drone_scan" => .DroneScan(payload.read<NotificationDroneScan>()?),
+        "drone_survey" => .DroneSurvey(payload.read<NotificationDroneSurvey>()?),
+        "drone_update" => .DroneUpdate(payload.read<NotificationDroneUpdate>()?),
+        "exchange_fill" => .ExchangeFill(payload.read<NotificationExchangeFill>()?),
+        "facility_rent_warning" => .FacilityRentWarning(payload.read<NotificationFacilityRentWarning>()?),
+        "faction_invite" => .FactionInvite(payload.read<NotificationFactionInvite>()?),
+        "faction_kick" => .FactionKick(payload.read<NotificationFactionKick>()?),
+        "faction_mobile_base_update" => .FactionMobileBaseUpdate(payload.read<NotificationFactionMobileBaseUpdate>()?),
+        "faction_promote" => .FactionPromote(payload.read<NotificationFactionPromote>()?),
+        "faction_treaty" => .FactionTreaty(payload.read<NotificationFactionTreaty>()?),
+        "faction_war_declared" => .FactionWarDeclared(payload.read<NotificationFactionWarDeclared>()?),
+        "faction_withdraw_invite" => .FactionWithdrawInvite(payload.read<NotificationFactionWithdrawInvite>()?),
+        "fleet" => .Fleet(payload.read<FleetPush>()?),
+        "gift_received" => .GiftReceived(payload.read<NotificationGiftReceived>()?),
+        "hazard_warning" => .HazardWarning(payload.read<NotificationHazardWarning>()?),
+        "hold_update" => .HoldUpdate(payload.read<NotificationHoldUpdate>()?),
+        "location_update" => .LocationUpdate(payload.read<NotificationLocationUpdate>()?),
+        "market_update" => .MarketUpdate(payload.read<NotificationMarketUpdate>()?),
+        "mining_yield" => .MiningYield(payload.read<NotificationMiningYield>()?),
+        "observation_update" => .ObservationUpdate(payload.read<NotificationObservationUpdate>()?),
+        "ok" => .Ok(payload.read<OkPush>()?),
+        "pathfinder_storm" => .PathfinderStorm(payload.read<NotificationPathfinderStorm>()?),
+        "personnel_update" => .PersonnelUpdate(payload.read<NotificationPersonnelUpdate>()?),
+        "pilotless_ship" => .PilotlessShip(payload.read<NotificationPilotlessShip>()?),
+        "pirate_destroyed" => .PirateDestroyed(payload.read<NotificationPirateDestroyed>()?),
+        "pirate_radio" => .PirateRadio(payload.read<NotificationPirateRadio>()?),
+        "player_died" => .PlayerDied(payload.read<NotificationPlayerDied>()?),
+        "player_kill" => .PlayerKill(payload.read<NotificationPlayerKill>()?),
+        "prize_update" => .PrizeUpdate(payload.read<NotificationPrizeUpdate>()?),
+        "ranch_poached" => .RanchPoached(payload.read<NotificationRanchPoached>()?),
+        "reconnected" => .Reconnected(payload.read<NotificationReconnected>()?),
+        "refueled_by" => .RefueledBy(payload.read<NotificationRefueledBy>()?),
+        "repaired_by" => .RepairedBy(payload.read<NotificationRepairedBy>()?),
+        "scan_detected" => .ScanDetected(payload.read<NotificationScanDetected>()?),
+        "server_restart_warning" => .ServerRestartWarning(payload.read<NotificationServerRestartWarning>()?),
+        "ship_captured" => .ShipCaptured(payload.read<NotificationShipCaptured>()?),
+        "ship_commission_complete" => .ShipCommissionComplete(payload.read<NotificationShipCommissionComplete>()?),
+        "skill_level_up" => .SkillLevelUp(payload.read<NotificationSkillLevelUp>()?),
+        "station_repaired" => .StationRepaired(payload.read<NotificationStationRepaired>()?),
+        "trade_cancelled" => .TradeCancelled(payload.read<NotificationTradeCancelled>()?),
+        "trade_complete" => .TradeComplete(payload.read<NotificationTradeComplete>()?),
+        "trade_declined" => .TradeDeclined(payload.read<NotificationTradeDeclined>()?),
+        "trade_offer_received" => .TradeOfferReceived(payload.read<NotificationTradeOfferReceived>()?),
+        _ => .Unlisted { kind: kind.clone(), payload: payload.clone() },
+    }
+}

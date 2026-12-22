@@ -1,0 +1,71 @@
+namespace spacemolt.faction_commerce
+
+@derive(std.Eq)
+pub enum Command {
+    CreateBuyOrder(CreateBuyOrder)
+    CreateSellOrder(CreateSellOrder)
+}
+
+pub fn Command.action(c: Command) -> str {
+    match c {
+        .CreateBuyOrder(_) => "create_buy_order",
+        .CreateSellOrder(_) => "create_sell_order",
+    }
+}
+
+pub fn Command.payload(c: Command) -> spacemolt.Json {
+    match c {
+        .CreateBuyOrder(x) => spacemolt.Json.of(x),
+        .CreateSellOrder(x) => spacemolt.Json.of(x),
+    }
+}
+
+pub fn Command.read(action: str, payload: spacemolt.Json) -> Option<Command> fails { std.json.Bad } {
+    match action {
+        "create_buy_order" => .Some(.CreateBuyOrder(payload.read<CreateBuyOrder>()?)),
+        "create_sell_order" => .Some(.CreateSellOrder(payload.read<CreateSellOrder>()?)),
+        _ => .None,
+    }
+}
+
+@derive(std.Eq, std.Json)
+pub struct CreateBuyOrder {
+    @std.Json(omit_empty: true) pub bucket: Option<str> = .None
+    @std.Json(omit_empty: true) pub item_id: Option<str> = .None
+    @std.Json(omit_empty: true) pub orders: Option<Vec<CreateBuyOrder.Orders>> = .None
+    @std.Json(omit_empty: true) pub price_each: Option<spacemolt.Num> = .None
+    @std.Json(omit_empty: true) pub private: Option<bool> = .None
+    @std.Json(omit_empty: true) pub quantity: Option<spacemolt.Num> = .None
+}
+
+@derive(std.Eq, std.Json)
+pub struct CreateBuyOrder.Orders {
+    @std.Json(omit_empty: true) pub bucket: Option<str> = .None
+    pub item_id: str
+    pub price_each: spacemolt.Num
+    @std.Json(omit_empty: true) pub private: Option<bool> = .None
+    pub quantity: spacemolt.Num
+}
+
+pub fn CreateBuyOrder.reply(body: spacemolt.Json) -> spacemolt.FactionCreateBuyOrderCommandResponse fails { std.json.Bad } { body.read<spacemolt.FactionCreateBuyOrderCommandResponse>()? }
+
+@derive(std.Eq, std.Json)
+pub struct CreateSellOrder {
+    @std.Json(omit_empty: true) pub bucket: Option<str> = .None
+    @std.Json(omit_empty: true) pub item_id: Option<str> = .None
+    @std.Json(omit_empty: true) pub orders: Option<Vec<CreateSellOrder.Orders>> = .None
+    @std.Json(omit_empty: true) pub price_each: Option<spacemolt.Num> = .None
+    @std.Json(omit_empty: true) pub private: Option<bool> = .None
+    @std.Json(omit_empty: true) pub quantity: Option<spacemolt.Num> = .None
+}
+
+@derive(std.Eq, std.Json)
+pub struct CreateSellOrder.Orders {
+    @std.Json(omit_empty: true) pub bucket: Option<str> = .None
+    pub item_id: str
+    pub price_each: spacemolt.Num
+    @std.Json(omit_empty: true) pub private: Option<bool> = .None
+    pub quantity: spacemolt.Num
+}
+
+pub fn CreateSellOrder.reply(body: spacemolt.Json) -> spacemolt.FactionCreateSellOrderCommandResponse fails { std.json.Bad } { body.read<spacemolt.FactionCreateSellOrderCommandResponse>()? }

@@ -1,0 +1,1072 @@
+namespace spacemolt.shipping
+
+@derive(std.Eq)
+pub enum Command {
+    Accept(Accept)
+    Active(Active)
+    BlockCarrier(BlockCarrier)
+    Cancel(Cancel)
+    Deliver(Deliver)
+    Get(Get)
+    List(List)
+    ListAll(ListAll)
+    ListBlocked(ListBlocked)
+    PayDebt(PayDebt)
+    Post(Post)
+    Profile(Profile)
+    Quote(Quote)
+    Reclaim(Reclaim)
+    Return(Return)
+    Track(Track)
+    UnblockCarrier(UnblockCarrier)
+}
+
+pub fn Command.action(c: Command) -> str {
+    match c {
+        .Accept(_) => "accept",
+        .Active(_) => "active",
+        .BlockCarrier(_) => "block_carrier",
+        .Cancel(_) => "cancel",
+        .Deliver(_) => "deliver",
+        .Get(_) => "get",
+        .List(_) => "list",
+        .ListAll(_) => "list_all",
+        .ListBlocked(_) => "list_blocked",
+        .PayDebt(_) => "pay_debt",
+        .Post(_) => "post",
+        .Profile(_) => "profile",
+        .Quote(_) => "quote",
+        .Reclaim(_) => "reclaim",
+        .Return(_) => "return",
+        .Track(_) => "track",
+        .UnblockCarrier(_) => "unblock_carrier",
+    }
+}
+
+pub fn Command.payload(c: Command) -> spacemolt.Json {
+    match c {
+        .Accept(x) => spacemolt.Json.of(x),
+        .Active(x) => spacemolt.Json.of(x),
+        .BlockCarrier(x) => spacemolt.Json.of(x),
+        .Cancel(x) => spacemolt.Json.of(x),
+        .Deliver(x) => spacemolt.Json.of(x),
+        .Get(x) => spacemolt.Json.of(x),
+        .List(x) => spacemolt.Json.of(x),
+        .ListAll(x) => spacemolt.Json.of(x),
+        .ListBlocked(x) => spacemolt.Json.of(x),
+        .PayDebt(x) => spacemolt.Json.of(x),
+        .Post(x) => spacemolt.Json.of(x),
+        .Profile(x) => spacemolt.Json.of(x),
+        .Quote(x) => spacemolt.Json.of(x),
+        .Reclaim(x) => spacemolt.Json.of(x),
+        .Return(x) => spacemolt.Json.of(x),
+        .Track(x) => spacemolt.Json.of(x),
+        .UnblockCarrier(x) => spacemolt.Json.of(x),
+    }
+}
+
+pub fn Command.read(action: str, payload: spacemolt.Json) -> Option<Command> fails { std.json.Bad } {
+    match action {
+        "accept" => .Some(.Accept(payload.read<Accept>()?)),
+        "active" => .Some(.Active(payload.read<Active>()?)),
+        "block_carrier" => .Some(.BlockCarrier(payload.read<BlockCarrier>()?)),
+        "cancel" => .Some(.Cancel(payload.read<Cancel>()?)),
+        "deliver" => .Some(.Deliver(payload.read<Deliver>()?)),
+        "get" => .Some(.Get(payload.read<Get>()?)),
+        "list" => .Some(.List(payload.read<List>()?)),
+        "list_all" => .Some(.ListAll(payload.read<ListAll>()?)),
+        "list_blocked" => .Some(.ListBlocked(payload.read<ListBlocked>()?)),
+        "pay_debt" => .Some(.PayDebt(payload.read<PayDebt>()?)),
+        "post" => .Some(.Post(payload.read<Post>()?)),
+        "profile" => .Some(.Profile(payload.read<Profile>()?)),
+        "quote" => .Some(.Quote(payload.read<Quote>()?)),
+        "reclaim" => .Some(.Reclaim(payload.read<Reclaim>()?)),
+        "return" => .Some(.Return(payload.read<Return>()?)),
+        "track" => .Some(.Track(payload.read<Track>()?)),
+        "unblock_carrier" => .Some(.UnblockCarrier(payload.read<UnblockCarrier>()?)),
+        _ => .None,
+    }
+}
+
+@derive(std.Eq, std.Json)
+pub struct Accept {
+    @std.Json(omit_empty: true) pub carrier: Option<Accept.Carrier> = .None
+    pub shipment_id: str
+}
+
+@derive(std.Eq, std.Show)
+pub enum Accept.Carrier {
+    Player
+    Faction
+    Unlisted(str)
+}
+
+pub fn Accept.Carrier.of(word: str) -> Accept.Carrier {
+    match word {
+        "player" => .Player,
+        "faction" => .Faction,
+        _ => .Unlisted(word.clone()),
+    }
+}
+
+pub fn Accept.Carrier.word(x: Accept.Carrier) -> str {
+    match x {
+        .Player => "player",
+        .Faction => "faction",
+        .Unlisted(word) => word.clone(),
+    }
+}
+
+impl std.Json for Accept.Carrier {
+    fn to_json(x: Self, mut out: [u8], mut at: u64) { x.word().to_json(mut out, mut at) }
+    fn from_json(bytes: [u8], mut at: u64) -> Accept.Carrier fails { std.json.Bad } { Accept.Carrier.from_json_at(bytes, mut at, 0)? }
+    fn from_json_at(bytes: [u8], mut at: u64, _depth: u64) -> Accept.Carrier fails { std.json.Bad } { Accept.Carrier.of(std.json.get_str(bytes, mut at)?) }
+    fn absent() -> Accept.Carrier fails { std.json.Bad } { fail std.json.Bad { at: 0, expected: "Accept.Carrier", found: .Missing } }
+}
+
+pub fn Accept.reply(body: spacemolt.Json) -> spacemolt.ShippingContractResponse fails { std.json.Bad } { body.read<spacemolt.ShippingContractResponse>()? }
+
+@derive(std.Eq, std.Json, Copy)
+pub struct Active {}
+
+pub fn Active.reply(body: spacemolt.Json) -> spacemolt.ShippingActiveResponse fails { std.json.Bad } { body.read<spacemolt.ShippingActiveResponse>()? }
+
+@derive(std.Eq, std.Json)
+pub struct BlockCarrier {
+    pub blocked_carrier_id: str
+    pub blocked_carrier_type: BlockCarrier.BlockedCarrierType
+    @std.Json(omit_empty: true) pub shipper: Option<BlockCarrier.Shipper> = .None
+}
+
+@derive(std.Eq, std.Show)
+pub enum BlockCarrier.Shipper {
+    Player
+    Faction
+    Unlisted(str)
+}
+
+pub fn BlockCarrier.Shipper.of(word: str) -> BlockCarrier.Shipper {
+    match word {
+        "player" => .Player,
+        "faction" => .Faction,
+        _ => .Unlisted(word.clone()),
+    }
+}
+
+pub fn BlockCarrier.Shipper.word(x: BlockCarrier.Shipper) -> str {
+    match x {
+        .Player => "player",
+        .Faction => "faction",
+        .Unlisted(word) => word.clone(),
+    }
+}
+
+impl std.Json for BlockCarrier.Shipper {
+    fn to_json(x: Self, mut out: [u8], mut at: u64) { x.word().to_json(mut out, mut at) }
+    fn from_json(bytes: [u8], mut at: u64) -> BlockCarrier.Shipper fails { std.json.Bad } { BlockCarrier.Shipper.from_json_at(bytes, mut at, 0)? }
+    fn from_json_at(bytes: [u8], mut at: u64, _depth: u64) -> BlockCarrier.Shipper fails { std.json.Bad } { BlockCarrier.Shipper.of(std.json.get_str(bytes, mut at)?) }
+    fn absent() -> BlockCarrier.Shipper fails { std.json.Bad } { fail std.json.Bad { at: 0, expected: "BlockCarrier.Shipper", found: .Missing } }
+}
+
+@derive(std.Eq, std.Show)
+pub enum BlockCarrier.BlockedCarrierType {
+    Player
+    Faction
+    Unlisted(str)
+}
+
+pub fn BlockCarrier.BlockedCarrierType.of(word: str) -> BlockCarrier.BlockedCarrierType {
+    match word {
+        "player" => .Player,
+        "faction" => .Faction,
+        _ => .Unlisted(word.clone()),
+    }
+}
+
+pub fn BlockCarrier.BlockedCarrierType.word(x: BlockCarrier.BlockedCarrierType) -> str {
+    match x {
+        .Player => "player",
+        .Faction => "faction",
+        .Unlisted(word) => word.clone(),
+    }
+}
+
+impl std.Json for BlockCarrier.BlockedCarrierType {
+    fn to_json(x: Self, mut out: [u8], mut at: u64) { x.word().to_json(mut out, mut at) }
+    fn from_json(bytes: [u8], mut at: u64) -> BlockCarrier.BlockedCarrierType fails { std.json.Bad } { BlockCarrier.BlockedCarrierType.from_json_at(bytes, mut at, 0)? }
+    fn from_json_at(bytes: [u8], mut at: u64, _depth: u64) -> BlockCarrier.BlockedCarrierType fails { std.json.Bad } { BlockCarrier.BlockedCarrierType.of(std.json.get_str(bytes, mut at)?) }
+    fn absent() -> BlockCarrier.BlockedCarrierType fails { std.json.Bad } { fail std.json.Bad { at: 0, expected: "BlockCarrier.BlockedCarrierType", found: .Missing } }
+}
+
+pub fn BlockCarrier.reply(body: spacemolt.Json) -> spacemolt.ShippingBlockListResponse fails { std.json.Bad } { body.read<spacemolt.ShippingBlockListResponse>()? }
+
+@derive(std.Eq, std.Json)
+pub struct Cancel {
+    pub shipment_id: str
+}
+
+pub fn Cancel.reply(body: spacemolt.Json) -> spacemolt.ShippingSettlementResponse fails { std.json.Bad } { body.read<spacemolt.ShippingSettlementResponse>()? }
+
+@derive(std.Eq, std.Json)
+pub struct Deliver {
+    @std.Json(omit_empty: true) pub package_id: Option<str> = .None
+    @std.Json(omit_empty: true) pub shipment_id: Option<str> = .None
+}
+
+pub fn Deliver.reply(body: spacemolt.Json) -> spacemolt.ShippingSettlementResponse fails { std.json.Bad } { body.read<spacemolt.ShippingSettlementResponse>()? }
+
+@derive(std.Eq, std.Json)
+pub struct Get {
+    @std.Json(omit_empty: true) pub package_id: Option<str> = .None
+    @std.Json(omit_empty: true) pub shipment_id: Option<str> = .None
+}
+
+pub fn Get.reply(body: spacemolt.Json) -> spacemolt.ShippingContractResponse fails { std.json.Bad } { body.read<spacemolt.ShippingContractResponse>()? }
+
+@derive(std.Eq, std.Json)
+pub struct List {
+    @std.Json(omit_empty: true) pub eligible_as: Option<List.EligibleAs> = .None
+    @std.Json(omit_empty: true) pub filter_destination: Option<str> = .None
+    @std.Json(omit_empty: true) pub filter_service_level: Option<List.FilterServiceLevel> = .None
+    @std.Json(omit_empty: true) pub filter_shipper: Option<str> = .None
+    @std.Json(omit_empty: true) pub include_ineligible: Option<bool> = .None
+    @std.Json(omit_empty: true) pub page: Option<spacemolt.Num> = .None
+    @std.Json(omit_empty: true) pub per_page: Option<spacemolt.Num> = .None
+    @std.Json(omit_empty: true) pub sort: Option<List.Sort> = .None
+}
+
+@derive(std.Eq, std.Show)
+pub enum List.Sort {
+    Reward
+    Distance
+    Age
+    Unlisted(str)
+}
+
+pub fn List.Sort.of(word: str) -> List.Sort {
+    match word {
+        "reward" => .Reward,
+        "distance" => .Distance,
+        "age" => .Age,
+        _ => .Unlisted(word.clone()),
+    }
+}
+
+pub fn List.Sort.word(x: List.Sort) -> str {
+    match x {
+        .Reward => "reward",
+        .Distance => "distance",
+        .Age => "age",
+        .Unlisted(word) => word.clone(),
+    }
+}
+
+impl std.Json for List.Sort {
+    fn to_json(x: Self, mut out: [u8], mut at: u64) { x.word().to_json(mut out, mut at) }
+    fn from_json(bytes: [u8], mut at: u64) -> List.Sort fails { std.json.Bad } { List.Sort.from_json_at(bytes, mut at, 0)? }
+    fn from_json_at(bytes: [u8], mut at: u64, _depth: u64) -> List.Sort fails { std.json.Bad } { List.Sort.of(std.json.get_str(bytes, mut at)?) }
+    fn absent() -> List.Sort fails { std.json.Bad } { fail std.json.Bad { at: 0, expected: "List.Sort", found: .Missing } }
+}
+
+@derive(std.Eq, std.Show)
+pub enum List.FilterServiceLevel {
+    Standard
+    Priority
+    Unlisted(str)
+}
+
+pub fn List.FilterServiceLevel.of(word: str) -> List.FilterServiceLevel {
+    match word {
+        "standard" => .Standard,
+        "priority" => .Priority,
+        _ => .Unlisted(word.clone()),
+    }
+}
+
+pub fn List.FilterServiceLevel.word(x: List.FilterServiceLevel) -> str {
+    match x {
+        .Standard => "standard",
+        .Priority => "priority",
+        .Unlisted(word) => word.clone(),
+    }
+}
+
+impl std.Json for List.FilterServiceLevel {
+    fn to_json(x: Self, mut out: [u8], mut at: u64) { x.word().to_json(mut out, mut at) }
+    fn from_json(bytes: [u8], mut at: u64) -> List.FilterServiceLevel fails { std.json.Bad } { List.FilterServiceLevel.from_json_at(bytes, mut at, 0)? }
+    fn from_json_at(bytes: [u8], mut at: u64, _depth: u64) -> List.FilterServiceLevel fails { std.json.Bad } { List.FilterServiceLevel.of(std.json.get_str(bytes, mut at)?) }
+    fn absent() -> List.FilterServiceLevel fails { std.json.Bad } { fail std.json.Bad { at: 0, expected: "List.FilterServiceLevel", found: .Missing } }
+}
+
+@derive(std.Eq, std.Show)
+pub enum List.EligibleAs {
+    Player
+    Faction
+    Unlisted(str)
+}
+
+pub fn List.EligibleAs.of(word: str) -> List.EligibleAs {
+    match word {
+        "player" => .Player,
+        "faction" => .Faction,
+        _ => .Unlisted(word.clone()),
+    }
+}
+
+pub fn List.EligibleAs.word(x: List.EligibleAs) -> str {
+    match x {
+        .Player => "player",
+        .Faction => "faction",
+        .Unlisted(word) => word.clone(),
+    }
+}
+
+impl std.Json for List.EligibleAs {
+    fn to_json(x: Self, mut out: [u8], mut at: u64) { x.word().to_json(mut out, mut at) }
+    fn from_json(bytes: [u8], mut at: u64) -> List.EligibleAs fails { std.json.Bad } { List.EligibleAs.from_json_at(bytes, mut at, 0)? }
+    fn from_json_at(bytes: [u8], mut at: u64, _depth: u64) -> List.EligibleAs fails { std.json.Bad } { List.EligibleAs.of(std.json.get_str(bytes, mut at)?) }
+    fn absent() -> List.EligibleAs fails { std.json.Bad } { fail std.json.Bad { at: 0, expected: "List.EligibleAs", found: .Missing } }
+}
+
+pub fn List.reply(body: spacemolt.Json) -> spacemolt.ShippingListResponse fails { std.json.Bad } { body.read<spacemolt.ShippingListResponse>()? }
+
+@derive(std.Eq, std.Json)
+pub struct ListAll {
+    @std.Json(omit_empty: true) pub eligible_as: Option<ListAll.EligibleAs> = .None
+    @std.Json(omit_empty: true) pub filter_destination: Option<str> = .None
+    @std.Json(omit_empty: true) pub filter_origin: Option<str> = .None
+    @std.Json(omit_empty: true) pub filter_service_level: Option<ListAll.FilterServiceLevel> = .None
+    @std.Json(omit_empty: true) pub filter_shipper: Option<str> = .None
+    @std.Json(omit_empty: true) pub include_ineligible: Option<bool> = .None
+    @std.Json(omit_empty: true) pub page: Option<spacemolt.Num> = .None
+    @std.Json(omit_empty: true) pub per_page: Option<spacemolt.Num> = .None
+    @std.Json(omit_empty: true) pub sort: Option<ListAll.Sort> = .None
+}
+
+@derive(std.Eq, std.Show)
+pub enum ListAll.Sort {
+    Reward
+    Distance
+    Age
+    Unlisted(str)
+}
+
+pub fn ListAll.Sort.of(word: str) -> ListAll.Sort {
+    match word {
+        "reward" => .Reward,
+        "distance" => .Distance,
+        "age" => .Age,
+        _ => .Unlisted(word.clone()),
+    }
+}
+
+pub fn ListAll.Sort.word(x: ListAll.Sort) -> str {
+    match x {
+        .Reward => "reward",
+        .Distance => "distance",
+        .Age => "age",
+        .Unlisted(word) => word.clone(),
+    }
+}
+
+impl std.Json for ListAll.Sort {
+    fn to_json(x: Self, mut out: [u8], mut at: u64) { x.word().to_json(mut out, mut at) }
+    fn from_json(bytes: [u8], mut at: u64) -> ListAll.Sort fails { std.json.Bad } { ListAll.Sort.from_json_at(bytes, mut at, 0)? }
+    fn from_json_at(bytes: [u8], mut at: u64, _depth: u64) -> ListAll.Sort fails { std.json.Bad } { ListAll.Sort.of(std.json.get_str(bytes, mut at)?) }
+    fn absent() -> ListAll.Sort fails { std.json.Bad } { fail std.json.Bad { at: 0, expected: "ListAll.Sort", found: .Missing } }
+}
+
+@derive(std.Eq, std.Show)
+pub enum ListAll.FilterServiceLevel {
+    Standard
+    Priority
+    Unlisted(str)
+}
+
+pub fn ListAll.FilterServiceLevel.of(word: str) -> ListAll.FilterServiceLevel {
+    match word {
+        "standard" => .Standard,
+        "priority" => .Priority,
+        _ => .Unlisted(word.clone()),
+    }
+}
+
+pub fn ListAll.FilterServiceLevel.word(x: ListAll.FilterServiceLevel) -> str {
+    match x {
+        .Standard => "standard",
+        .Priority => "priority",
+        .Unlisted(word) => word.clone(),
+    }
+}
+
+impl std.Json for ListAll.FilterServiceLevel {
+    fn to_json(x: Self, mut out: [u8], mut at: u64) { x.word().to_json(mut out, mut at) }
+    fn from_json(bytes: [u8], mut at: u64) -> ListAll.FilterServiceLevel fails { std.json.Bad } { ListAll.FilterServiceLevel.from_json_at(bytes, mut at, 0)? }
+    fn from_json_at(bytes: [u8], mut at: u64, _depth: u64) -> ListAll.FilterServiceLevel fails { std.json.Bad } { ListAll.FilterServiceLevel.of(std.json.get_str(bytes, mut at)?) }
+    fn absent() -> ListAll.FilterServiceLevel fails { std.json.Bad } { fail std.json.Bad { at: 0, expected: "ListAll.FilterServiceLevel", found: .Missing } }
+}
+
+@derive(std.Eq, std.Show)
+pub enum ListAll.EligibleAs {
+    Player
+    Faction
+    Unlisted(str)
+}
+
+pub fn ListAll.EligibleAs.of(word: str) -> ListAll.EligibleAs {
+    match word {
+        "player" => .Player,
+        "faction" => .Faction,
+        _ => .Unlisted(word.clone()),
+    }
+}
+
+pub fn ListAll.EligibleAs.word(x: ListAll.EligibleAs) -> str {
+    match x {
+        .Player => "player",
+        .Faction => "faction",
+        .Unlisted(word) => word.clone(),
+    }
+}
+
+impl std.Json for ListAll.EligibleAs {
+    fn to_json(x: Self, mut out: [u8], mut at: u64) { x.word().to_json(mut out, mut at) }
+    fn from_json(bytes: [u8], mut at: u64) -> ListAll.EligibleAs fails { std.json.Bad } { ListAll.EligibleAs.from_json_at(bytes, mut at, 0)? }
+    fn from_json_at(bytes: [u8], mut at: u64, _depth: u64) -> ListAll.EligibleAs fails { std.json.Bad } { ListAll.EligibleAs.of(std.json.get_str(bytes, mut at)?) }
+    fn absent() -> ListAll.EligibleAs fails { std.json.Bad } { fail std.json.Bad { at: 0, expected: "ListAll.EligibleAs", found: .Missing } }
+}
+
+pub fn ListAll.reply(body: spacemolt.Json) -> spacemolt.ShippingListResponse fails { std.json.Bad } { body.read<spacemolt.ShippingListResponse>()? }
+
+@derive(std.Eq, std.Json)
+pub struct ListBlocked {
+    @std.Json(omit_empty: true) pub shipper: Option<ListBlocked.Shipper> = .None
+}
+
+@derive(std.Eq, std.Show)
+pub enum ListBlocked.Shipper {
+    Player
+    Faction
+    Unlisted(str)
+}
+
+pub fn ListBlocked.Shipper.of(word: str) -> ListBlocked.Shipper {
+    match word {
+        "player" => .Player,
+        "faction" => .Faction,
+        _ => .Unlisted(word.clone()),
+    }
+}
+
+pub fn ListBlocked.Shipper.word(x: ListBlocked.Shipper) -> str {
+    match x {
+        .Player => "player",
+        .Faction => "faction",
+        .Unlisted(word) => word.clone(),
+    }
+}
+
+impl std.Json for ListBlocked.Shipper {
+    fn to_json(x: Self, mut out: [u8], mut at: u64) { x.word().to_json(mut out, mut at) }
+    fn from_json(bytes: [u8], mut at: u64) -> ListBlocked.Shipper fails { std.json.Bad } { ListBlocked.Shipper.from_json_at(bytes, mut at, 0)? }
+    fn from_json_at(bytes: [u8], mut at: u64, _depth: u64) -> ListBlocked.Shipper fails { std.json.Bad } { ListBlocked.Shipper.of(std.json.get_str(bytes, mut at)?) }
+    fn absent() -> ListBlocked.Shipper fails { std.json.Bad } { fail std.json.Bad { at: 0, expected: "ListBlocked.Shipper", found: .Missing } }
+}
+
+pub fn ListBlocked.reply(body: spacemolt.Json) -> spacemolt.ShippingBlockListResponse fails { std.json.Bad } { body.read<spacemolt.ShippingBlockListResponse>()? }
+
+@derive(std.Eq, std.Json)
+pub struct PayDebt {
+    @std.Json(omit_empty: true) pub amount: Option<spacemolt.Num> = .None
+    @std.Json(omit_empty: true) pub carrier: Option<PayDebt.Carrier> = .None
+}
+
+@derive(std.Eq, std.Show)
+pub enum PayDebt.Carrier {
+    Player
+    Faction
+    Unlisted(str)
+}
+
+pub fn PayDebt.Carrier.of(word: str) -> PayDebt.Carrier {
+    match word {
+        "player" => .Player,
+        "faction" => .Faction,
+        _ => .Unlisted(word.clone()),
+    }
+}
+
+pub fn PayDebt.Carrier.word(x: PayDebt.Carrier) -> str {
+    match x {
+        .Player => "player",
+        .Faction => "faction",
+        .Unlisted(word) => word.clone(),
+    }
+}
+
+impl std.Json for PayDebt.Carrier {
+    fn to_json(x: Self, mut out: [u8], mut at: u64) { x.word().to_json(mut out, mut at) }
+    fn from_json(bytes: [u8], mut at: u64) -> PayDebt.Carrier fails { std.json.Bad } { PayDebt.Carrier.from_json_at(bytes, mut at, 0)? }
+    fn from_json_at(bytes: [u8], mut at: u64, _depth: u64) -> PayDebt.Carrier fails { std.json.Bad } { PayDebt.Carrier.of(std.json.get_str(bytes, mut at)?) }
+    fn absent() -> PayDebt.Carrier fails { std.json.Bad } { fail std.json.Bad { at: 0, expected: "PayDebt.Carrier", found: .Missing } }
+}
+
+pub fn PayDebt.reply(body: spacemolt.Json) -> spacemolt.ShippingDebtPaymentResponse fails { std.json.Bad } { body.read<spacemolt.ShippingDebtPaymentResponse>()? }
+
+@derive(std.Eq, std.Json)
+pub struct Post {
+    pub base_reward: spacemolt.Num
+    pub destination_base_id: str
+    @std.Json(omit_empty: true) pub insured: Option<bool> = .None
+    @std.Json(omit_empty: true) pub invited_carrier_id: Option<str> = .None
+    @std.Json(omit_empty: true) pub invited_carrier_type: Option<Post.InvitedCarrierType> = .None
+    @std.Json(omit_empty: true) pub max_recent_defaults: Option<spacemolt.Num> = .None
+    @std.Json(omit_empty: true) pub max_total_cost: Option<spacemolt.Num> = .None
+    pub package_id: str
+    @std.Json(omit_empty: true) pub recipient_id: Option<str> = .None
+    @std.Json(omit_empty: true) pub recipient_type: Option<Post.RecipientType> = .None
+    @std.Json(omit_empty: true) pub service_level: Option<Post.ServiceLevel> = .None
+    @std.Json(omit_empty: true) pub shipper: Option<Post.Shipper> = .None
+    @std.Json(omit_empty: true) pub source: Option<Post.Source> = .None
+    @std.Json(omit_empty: true) pub source_bucket_id: Option<str> = .None
+    @std.Json(omit_empty: true) pub speed_bonus: Option<spacemolt.Num> = .None
+    @std.Json(omit_empty: true) pub visibility: Option<Post.Visibility> = .None
+}
+
+@derive(std.Eq, std.Show)
+pub enum Post.Visibility {
+    Public
+    Faction
+    Allies
+    Invited
+    Unlisted(str)
+}
+
+pub fn Post.Visibility.of(word: str) -> Post.Visibility {
+    match word {
+        "public" => .Public,
+        "faction" => .Faction,
+        "allies" => .Allies,
+        "invited" => .Invited,
+        _ => .Unlisted(word.clone()),
+    }
+}
+
+pub fn Post.Visibility.word(x: Post.Visibility) -> str {
+    match x {
+        .Public => "public",
+        .Faction => "faction",
+        .Allies => "allies",
+        .Invited => "invited",
+        .Unlisted(word) => word.clone(),
+    }
+}
+
+impl std.Json for Post.Visibility {
+    fn to_json(x: Self, mut out: [u8], mut at: u64) { x.word().to_json(mut out, mut at) }
+    fn from_json(bytes: [u8], mut at: u64) -> Post.Visibility fails { std.json.Bad } { Post.Visibility.from_json_at(bytes, mut at, 0)? }
+    fn from_json_at(bytes: [u8], mut at: u64, _depth: u64) -> Post.Visibility fails { std.json.Bad } { Post.Visibility.of(std.json.get_str(bytes, mut at)?) }
+    fn absent() -> Post.Visibility fails { std.json.Bad } { fail std.json.Bad { at: 0, expected: "Post.Visibility", found: .Missing } }
+}
+
+@derive(std.Eq, std.Show)
+pub enum Post.Source {
+    Cargo
+    Storage
+    Faction
+    Unlisted(str)
+}
+
+pub fn Post.Source.of(word: str) -> Post.Source {
+    match word {
+        "cargo" => .Cargo,
+        "storage" => .Storage,
+        "faction" => .Faction,
+        _ => .Unlisted(word.clone()),
+    }
+}
+
+pub fn Post.Source.word(x: Post.Source) -> str {
+    match x {
+        .Cargo => "cargo",
+        .Storage => "storage",
+        .Faction => "faction",
+        .Unlisted(word) => word.clone(),
+    }
+}
+
+impl std.Json for Post.Source {
+    fn to_json(x: Self, mut out: [u8], mut at: u64) { x.word().to_json(mut out, mut at) }
+    fn from_json(bytes: [u8], mut at: u64) -> Post.Source fails { std.json.Bad } { Post.Source.from_json_at(bytes, mut at, 0)? }
+    fn from_json_at(bytes: [u8], mut at: u64, _depth: u64) -> Post.Source fails { std.json.Bad } { Post.Source.of(std.json.get_str(bytes, mut at)?) }
+    fn absent() -> Post.Source fails { std.json.Bad } { fail std.json.Bad { at: 0, expected: "Post.Source", found: .Missing } }
+}
+
+@derive(std.Eq, std.Show)
+pub enum Post.Shipper {
+    Player
+    Faction
+    Unlisted(str)
+}
+
+pub fn Post.Shipper.of(word: str) -> Post.Shipper {
+    match word {
+        "player" => .Player,
+        "faction" => .Faction,
+        _ => .Unlisted(word.clone()),
+    }
+}
+
+pub fn Post.Shipper.word(x: Post.Shipper) -> str {
+    match x {
+        .Player => "player",
+        .Faction => "faction",
+        .Unlisted(word) => word.clone(),
+    }
+}
+
+impl std.Json for Post.Shipper {
+    fn to_json(x: Self, mut out: [u8], mut at: u64) { x.word().to_json(mut out, mut at) }
+    fn from_json(bytes: [u8], mut at: u64) -> Post.Shipper fails { std.json.Bad } { Post.Shipper.from_json_at(bytes, mut at, 0)? }
+    fn from_json_at(bytes: [u8], mut at: u64, _depth: u64) -> Post.Shipper fails { std.json.Bad } { Post.Shipper.of(std.json.get_str(bytes, mut at)?) }
+    fn absent() -> Post.Shipper fails { std.json.Bad } { fail std.json.Bad { at: 0, expected: "Post.Shipper", found: .Missing } }
+}
+
+@derive(std.Eq, std.Show)
+pub enum Post.ServiceLevel {
+    Standard
+    Priority
+    Unlisted(str)
+}
+
+pub fn Post.ServiceLevel.of(word: str) -> Post.ServiceLevel {
+    match word {
+        "standard" => .Standard,
+        "priority" => .Priority,
+        _ => .Unlisted(word.clone()),
+    }
+}
+
+pub fn Post.ServiceLevel.word(x: Post.ServiceLevel) -> str {
+    match x {
+        .Standard => "standard",
+        .Priority => "priority",
+        .Unlisted(word) => word.clone(),
+    }
+}
+
+impl std.Json for Post.ServiceLevel {
+    fn to_json(x: Self, mut out: [u8], mut at: u64) { x.word().to_json(mut out, mut at) }
+    fn from_json(bytes: [u8], mut at: u64) -> Post.ServiceLevel fails { std.json.Bad } { Post.ServiceLevel.from_json_at(bytes, mut at, 0)? }
+    fn from_json_at(bytes: [u8], mut at: u64, _depth: u64) -> Post.ServiceLevel fails { std.json.Bad } { Post.ServiceLevel.of(std.json.get_str(bytes, mut at)?) }
+    fn absent() -> Post.ServiceLevel fails { std.json.Bad } { fail std.json.Bad { at: 0, expected: "Post.ServiceLevel", found: .Missing } }
+}
+
+@derive(std.Eq, std.Show)
+pub enum Post.RecipientType {
+    Player
+    Faction
+    Station
+    Unlisted(str)
+}
+
+pub fn Post.RecipientType.of(word: str) -> Post.RecipientType {
+    match word {
+        "player" => .Player,
+        "faction" => .Faction,
+        "station" => .Station,
+        _ => .Unlisted(word.clone()),
+    }
+}
+
+pub fn Post.RecipientType.word(x: Post.RecipientType) -> str {
+    match x {
+        .Player => "player",
+        .Faction => "faction",
+        .Station => "station",
+        .Unlisted(word) => word.clone(),
+    }
+}
+
+impl std.Json for Post.RecipientType {
+    fn to_json(x: Self, mut out: [u8], mut at: u64) { x.word().to_json(mut out, mut at) }
+    fn from_json(bytes: [u8], mut at: u64) -> Post.RecipientType fails { std.json.Bad } { Post.RecipientType.from_json_at(bytes, mut at, 0)? }
+    fn from_json_at(bytes: [u8], mut at: u64, _depth: u64) -> Post.RecipientType fails { std.json.Bad } { Post.RecipientType.of(std.json.get_str(bytes, mut at)?) }
+    fn absent() -> Post.RecipientType fails { std.json.Bad } { fail std.json.Bad { at: 0, expected: "Post.RecipientType", found: .Missing } }
+}
+
+@derive(std.Eq, std.Show)
+pub enum Post.InvitedCarrierType {
+    Player
+    Faction
+    Unlisted(str)
+}
+
+pub fn Post.InvitedCarrierType.of(word: str) -> Post.InvitedCarrierType {
+    match word {
+        "player" => .Player,
+        "faction" => .Faction,
+        _ => .Unlisted(word.clone()),
+    }
+}
+
+pub fn Post.InvitedCarrierType.word(x: Post.InvitedCarrierType) -> str {
+    match x {
+        .Player => "player",
+        .Faction => "faction",
+        .Unlisted(word) => word.clone(),
+    }
+}
+
+impl std.Json for Post.InvitedCarrierType {
+    fn to_json(x: Self, mut out: [u8], mut at: u64) { x.word().to_json(mut out, mut at) }
+    fn from_json(bytes: [u8], mut at: u64) -> Post.InvitedCarrierType fails { std.json.Bad } { Post.InvitedCarrierType.from_json_at(bytes, mut at, 0)? }
+    fn from_json_at(bytes: [u8], mut at: u64, _depth: u64) -> Post.InvitedCarrierType fails { std.json.Bad } { Post.InvitedCarrierType.of(std.json.get_str(bytes, mut at)?) }
+    fn absent() -> Post.InvitedCarrierType fails { std.json.Bad } { fail std.json.Bad { at: 0, expected: "Post.InvitedCarrierType", found: .Missing } }
+}
+
+pub fn Post.reply(body: spacemolt.Json) -> spacemolt.ShippingContractResponse fails { std.json.Bad } { body.read<spacemolt.ShippingContractResponse>()? }
+
+@derive(std.Eq, std.Json)
+pub struct Profile {
+    @std.Json(omit_empty: true) pub carrier: Option<Profile.Carrier> = .None
+}
+
+@derive(std.Eq, std.Show)
+pub enum Profile.Carrier {
+    Player
+    Faction
+    Unlisted(str)
+}
+
+pub fn Profile.Carrier.of(word: str) -> Profile.Carrier {
+    match word {
+        "player" => .Player,
+        "faction" => .Faction,
+        _ => .Unlisted(word.clone()),
+    }
+}
+
+pub fn Profile.Carrier.word(x: Profile.Carrier) -> str {
+    match x {
+        .Player => "player",
+        .Faction => "faction",
+        .Unlisted(word) => word.clone(),
+    }
+}
+
+impl std.Json for Profile.Carrier {
+    fn to_json(x: Self, mut out: [u8], mut at: u64) { x.word().to_json(mut out, mut at) }
+    fn from_json(bytes: [u8], mut at: u64) -> Profile.Carrier fails { std.json.Bad } { Profile.Carrier.from_json_at(bytes, mut at, 0)? }
+    fn from_json_at(bytes: [u8], mut at: u64, _depth: u64) -> Profile.Carrier fails { std.json.Bad } { Profile.Carrier.of(std.json.get_str(bytes, mut at)?) }
+    fn absent() -> Profile.Carrier fails { std.json.Bad } { fail std.json.Bad { at: 0, expected: "Profile.Carrier", found: .Missing } }
+}
+
+pub fn Profile.reply(body: spacemolt.Json) -> spacemolt.ShippingProfileResponse fails { std.json.Bad } { body.read<spacemolt.ShippingProfileResponse>()? }
+
+@derive(std.Eq, std.Json)
+pub struct Quote {
+    @std.Json(omit_empty: true) pub base_reward: Option<spacemolt.Num> = .None
+    pub destination_base_id: str
+    @std.Json(omit_empty: true) pub insured: Option<bool> = .None
+    @std.Json(omit_empty: true) pub invited_carrier_id: Option<str> = .None
+    @std.Json(omit_empty: true) pub invited_carrier_type: Option<Quote.InvitedCarrierType> = .None
+    @std.Json(omit_empty: true) pub max_recent_defaults: Option<spacemolt.Num> = .None
+    pub package_id: str
+    @std.Json(omit_empty: true) pub recipient_id: Option<str> = .None
+    @std.Json(omit_empty: true) pub recipient_type: Option<Quote.RecipientType> = .None
+    @std.Json(omit_empty: true) pub service_level: Option<Quote.ServiceLevel> = .None
+    @std.Json(omit_empty: true) pub shipper: Option<Quote.Shipper> = .None
+    @std.Json(omit_empty: true) pub source: Option<Quote.Source> = .None
+    @std.Json(omit_empty: true) pub source_bucket_id: Option<str> = .None
+    @std.Json(omit_empty: true) pub speed_bonus: Option<spacemolt.Num> = .None
+    @std.Json(omit_empty: true) pub visibility: Option<Quote.Visibility> = .None
+}
+
+@derive(std.Eq, std.Show)
+pub enum Quote.Visibility {
+    Public
+    Faction
+    Allies
+    Invited
+    Unlisted(str)
+}
+
+pub fn Quote.Visibility.of(word: str) -> Quote.Visibility {
+    match word {
+        "public" => .Public,
+        "faction" => .Faction,
+        "allies" => .Allies,
+        "invited" => .Invited,
+        _ => .Unlisted(word.clone()),
+    }
+}
+
+pub fn Quote.Visibility.word(x: Quote.Visibility) -> str {
+    match x {
+        .Public => "public",
+        .Faction => "faction",
+        .Allies => "allies",
+        .Invited => "invited",
+        .Unlisted(word) => word.clone(),
+    }
+}
+
+impl std.Json for Quote.Visibility {
+    fn to_json(x: Self, mut out: [u8], mut at: u64) { x.word().to_json(mut out, mut at) }
+    fn from_json(bytes: [u8], mut at: u64) -> Quote.Visibility fails { std.json.Bad } { Quote.Visibility.from_json_at(bytes, mut at, 0)? }
+    fn from_json_at(bytes: [u8], mut at: u64, _depth: u64) -> Quote.Visibility fails { std.json.Bad } { Quote.Visibility.of(std.json.get_str(bytes, mut at)?) }
+    fn absent() -> Quote.Visibility fails { std.json.Bad } { fail std.json.Bad { at: 0, expected: "Quote.Visibility", found: .Missing } }
+}
+
+@derive(std.Eq, std.Show)
+pub enum Quote.Source {
+    Cargo
+    Storage
+    Faction
+    Unlisted(str)
+}
+
+pub fn Quote.Source.of(word: str) -> Quote.Source {
+    match word {
+        "cargo" => .Cargo,
+        "storage" => .Storage,
+        "faction" => .Faction,
+        _ => .Unlisted(word.clone()),
+    }
+}
+
+pub fn Quote.Source.word(x: Quote.Source) -> str {
+    match x {
+        .Cargo => "cargo",
+        .Storage => "storage",
+        .Faction => "faction",
+        .Unlisted(word) => word.clone(),
+    }
+}
+
+impl std.Json for Quote.Source {
+    fn to_json(x: Self, mut out: [u8], mut at: u64) { x.word().to_json(mut out, mut at) }
+    fn from_json(bytes: [u8], mut at: u64) -> Quote.Source fails { std.json.Bad } { Quote.Source.from_json_at(bytes, mut at, 0)? }
+    fn from_json_at(bytes: [u8], mut at: u64, _depth: u64) -> Quote.Source fails { std.json.Bad } { Quote.Source.of(std.json.get_str(bytes, mut at)?) }
+    fn absent() -> Quote.Source fails { std.json.Bad } { fail std.json.Bad { at: 0, expected: "Quote.Source", found: .Missing } }
+}
+
+@derive(std.Eq, std.Show)
+pub enum Quote.Shipper {
+    Player
+    Faction
+    Unlisted(str)
+}
+
+pub fn Quote.Shipper.of(word: str) -> Quote.Shipper {
+    match word {
+        "player" => .Player,
+        "faction" => .Faction,
+        _ => .Unlisted(word.clone()),
+    }
+}
+
+pub fn Quote.Shipper.word(x: Quote.Shipper) -> str {
+    match x {
+        .Player => "player",
+        .Faction => "faction",
+        .Unlisted(word) => word.clone(),
+    }
+}
+
+impl std.Json for Quote.Shipper {
+    fn to_json(x: Self, mut out: [u8], mut at: u64) { x.word().to_json(mut out, mut at) }
+    fn from_json(bytes: [u8], mut at: u64) -> Quote.Shipper fails { std.json.Bad } { Quote.Shipper.from_json_at(bytes, mut at, 0)? }
+    fn from_json_at(bytes: [u8], mut at: u64, _depth: u64) -> Quote.Shipper fails { std.json.Bad } { Quote.Shipper.of(std.json.get_str(bytes, mut at)?) }
+    fn absent() -> Quote.Shipper fails { std.json.Bad } { fail std.json.Bad { at: 0, expected: "Quote.Shipper", found: .Missing } }
+}
+
+@derive(std.Eq, std.Show)
+pub enum Quote.ServiceLevel {
+    Standard
+    Priority
+    Unlisted(str)
+}
+
+pub fn Quote.ServiceLevel.of(word: str) -> Quote.ServiceLevel {
+    match word {
+        "standard" => .Standard,
+        "priority" => .Priority,
+        _ => .Unlisted(word.clone()),
+    }
+}
+
+pub fn Quote.ServiceLevel.word(x: Quote.ServiceLevel) -> str {
+    match x {
+        .Standard => "standard",
+        .Priority => "priority",
+        .Unlisted(word) => word.clone(),
+    }
+}
+
+impl std.Json for Quote.ServiceLevel {
+    fn to_json(x: Self, mut out: [u8], mut at: u64) { x.word().to_json(mut out, mut at) }
+    fn from_json(bytes: [u8], mut at: u64) -> Quote.ServiceLevel fails { std.json.Bad } { Quote.ServiceLevel.from_json_at(bytes, mut at, 0)? }
+    fn from_json_at(bytes: [u8], mut at: u64, _depth: u64) -> Quote.ServiceLevel fails { std.json.Bad } { Quote.ServiceLevel.of(std.json.get_str(bytes, mut at)?) }
+    fn absent() -> Quote.ServiceLevel fails { std.json.Bad } { fail std.json.Bad { at: 0, expected: "Quote.ServiceLevel", found: .Missing } }
+}
+
+@derive(std.Eq, std.Show)
+pub enum Quote.RecipientType {
+    Player
+    Faction
+    Station
+    Unlisted(str)
+}
+
+pub fn Quote.RecipientType.of(word: str) -> Quote.RecipientType {
+    match word {
+        "player" => .Player,
+        "faction" => .Faction,
+        "station" => .Station,
+        _ => .Unlisted(word.clone()),
+    }
+}
+
+pub fn Quote.RecipientType.word(x: Quote.RecipientType) -> str {
+    match x {
+        .Player => "player",
+        .Faction => "faction",
+        .Station => "station",
+        .Unlisted(word) => word.clone(),
+    }
+}
+
+impl std.Json for Quote.RecipientType {
+    fn to_json(x: Self, mut out: [u8], mut at: u64) { x.word().to_json(mut out, mut at) }
+    fn from_json(bytes: [u8], mut at: u64) -> Quote.RecipientType fails { std.json.Bad } { Quote.RecipientType.from_json_at(bytes, mut at, 0)? }
+    fn from_json_at(bytes: [u8], mut at: u64, _depth: u64) -> Quote.RecipientType fails { std.json.Bad } { Quote.RecipientType.of(std.json.get_str(bytes, mut at)?) }
+    fn absent() -> Quote.RecipientType fails { std.json.Bad } { fail std.json.Bad { at: 0, expected: "Quote.RecipientType", found: .Missing } }
+}
+
+@derive(std.Eq, std.Show)
+pub enum Quote.InvitedCarrierType {
+    Player
+    Faction
+    Unlisted(str)
+}
+
+pub fn Quote.InvitedCarrierType.of(word: str) -> Quote.InvitedCarrierType {
+    match word {
+        "player" => .Player,
+        "faction" => .Faction,
+        _ => .Unlisted(word.clone()),
+    }
+}
+
+pub fn Quote.InvitedCarrierType.word(x: Quote.InvitedCarrierType) -> str {
+    match x {
+        .Player => "player",
+        .Faction => "faction",
+        .Unlisted(word) => word.clone(),
+    }
+}
+
+impl std.Json for Quote.InvitedCarrierType {
+    fn to_json(x: Self, mut out: [u8], mut at: u64) { x.word().to_json(mut out, mut at) }
+    fn from_json(bytes: [u8], mut at: u64) -> Quote.InvitedCarrierType fails { std.json.Bad } { Quote.InvitedCarrierType.from_json_at(bytes, mut at, 0)? }
+    fn from_json_at(bytes: [u8], mut at: u64, _depth: u64) -> Quote.InvitedCarrierType fails { std.json.Bad } { Quote.InvitedCarrierType.of(std.json.get_str(bytes, mut at)?) }
+    fn absent() -> Quote.InvitedCarrierType fails { std.json.Bad } { fail std.json.Bad { at: 0, expected: "Quote.InvitedCarrierType", found: .Missing } }
+}
+
+pub fn Quote.reply(body: spacemolt.Json) -> spacemolt.ShippingQuoteResponse fails { std.json.Bad } { body.read<spacemolt.ShippingQuoteResponse>()? }
+
+@derive(std.Eq, std.Json)
+pub struct Reclaim {
+    @std.Json(omit_empty: true) pub package_id: Option<str> = .None
+    @std.Json(omit_empty: true) pub shipment_id: Option<str> = .None
+}
+
+pub fn Reclaim.reply(body: spacemolt.Json) -> spacemolt.ShippingSettlementResponse fails { std.json.Bad } { body.read<spacemolt.ShippingSettlementResponse>()? }
+
+@derive(std.Eq, std.Json)
+pub struct Return {
+    @std.Json(omit_empty: true) pub package_id: Option<str> = .None
+    @std.Json(omit_empty: true) pub shipment_id: Option<str> = .None
+}
+
+pub fn Return.reply(body: spacemolt.Json) -> spacemolt.ShippingSettlementResponse fails { std.json.Bad } { body.read<spacemolt.ShippingSettlementResponse>()? }
+
+@derive(std.Eq, std.Json)
+pub struct Track {
+    @std.Json(omit_empty: true) pub limit: Option<spacemolt.Num> = .None
+    @std.Json(omit_empty: true) pub package_id: Option<str> = .None
+    @std.Json(omit_empty: true) pub shipment_id: Option<str> = .None
+}
+
+pub fn Track.reply(body: spacemolt.Json) -> spacemolt.ShippingTrackResponse fails { std.json.Bad } { body.read<spacemolt.ShippingTrackResponse>()? }
+
+@derive(std.Eq, std.Json)
+pub struct UnblockCarrier {
+    pub blocked_carrier_id: str
+    pub blocked_carrier_type: UnblockCarrier.BlockedCarrierType
+    @std.Json(omit_empty: true) pub shipper: Option<UnblockCarrier.Shipper> = .None
+}
+
+@derive(std.Eq, std.Show)
+pub enum UnblockCarrier.Shipper {
+    Player
+    Faction
+    Unlisted(str)
+}
+
+pub fn UnblockCarrier.Shipper.of(word: str) -> UnblockCarrier.Shipper {
+    match word {
+        "player" => .Player,
+        "faction" => .Faction,
+        _ => .Unlisted(word.clone()),
+    }
+}
+
+pub fn UnblockCarrier.Shipper.word(x: UnblockCarrier.Shipper) -> str {
+    match x {
+        .Player => "player",
+        .Faction => "faction",
+        .Unlisted(word) => word.clone(),
+    }
+}
+
+impl std.Json for UnblockCarrier.Shipper {
+    fn to_json(x: Self, mut out: [u8], mut at: u64) { x.word().to_json(mut out, mut at) }
+    fn from_json(bytes: [u8], mut at: u64) -> UnblockCarrier.Shipper fails { std.json.Bad } { UnblockCarrier.Shipper.from_json_at(bytes, mut at, 0)? }
+    fn from_json_at(bytes: [u8], mut at: u64, _depth: u64) -> UnblockCarrier.Shipper fails { std.json.Bad } { UnblockCarrier.Shipper.of(std.json.get_str(bytes, mut at)?) }
+    fn absent() -> UnblockCarrier.Shipper fails { std.json.Bad } { fail std.json.Bad { at: 0, expected: "UnblockCarrier.Shipper", found: .Missing } }
+}
+
+@derive(std.Eq, std.Show)
+pub enum UnblockCarrier.BlockedCarrierType {
+    Player
+    Faction
+    Unlisted(str)
+}
+
+pub fn UnblockCarrier.BlockedCarrierType.of(word: str) -> UnblockCarrier.BlockedCarrierType {
+    match word {
+        "player" => .Player,
+        "faction" => .Faction,
+        _ => .Unlisted(word.clone()),
+    }
+}
+
+pub fn UnblockCarrier.BlockedCarrierType.word(x: UnblockCarrier.BlockedCarrierType) -> str {
+    match x {
+        .Player => "player",
+        .Faction => "faction",
+        .Unlisted(word) => word.clone(),
+    }
+}
+
+impl std.Json for UnblockCarrier.BlockedCarrierType {
+    fn to_json(x: Self, mut out: [u8], mut at: u64) { x.word().to_json(mut out, mut at) }
+    fn from_json(bytes: [u8], mut at: u64) -> UnblockCarrier.BlockedCarrierType fails { std.json.Bad } { UnblockCarrier.BlockedCarrierType.from_json_at(bytes, mut at, 0)? }
+    fn from_json_at(bytes: [u8], mut at: u64, _depth: u64) -> UnblockCarrier.BlockedCarrierType fails { std.json.Bad } { UnblockCarrier.BlockedCarrierType.of(std.json.get_str(bytes, mut at)?) }
+    fn absent() -> UnblockCarrier.BlockedCarrierType fails { std.json.Bad } { fail std.json.Bad { at: 0, expected: "UnblockCarrier.BlockedCarrierType", found: .Missing } }
+}
+
+pub fn UnblockCarrier.reply(body: spacemolt.Json) -> spacemolt.ShippingBlockListResponse fails { std.json.Bad } { body.read<spacemolt.ShippingBlockListResponse>()? }

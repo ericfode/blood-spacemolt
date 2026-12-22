@@ -1,0 +1,966 @@
+namespace spacemolt
+
+@derive(std.Eq, std.Json)
+pub struct AbandonMissionResponse {
+    @std.Json(omit_empty: true) pub fixer: Option<FixerAccountInfo> = .None
+    pub message: str
+    pub mission_id: str
+    pub title: str
+}
+
+@derive(std.Eq, std.Json)
+pub struct AcceptMissionResponse {
+    @std.Json(omit_empty: true) pub auto_docked: Option<bool> = .None
+    @std.Json(omit_empty: true) pub auto_undocked: Option<bool> = .None
+    pub expires_at: str
+    @std.Json(omit_empty: true) pub fixer: Option<FixerAccountInfo> = .None
+    pub message: str
+    pub mission_id: str
+    @std.Json(omit_empty: true) pub no_expiry: Option<bool> = .None
+    @std.Json(omit_empty: true) pub replacement_cost: Option<Num> = .None
+    @std.Json(omit_empty: true) pub template_id: Option<str> = .None
+    pub title: str
+    pub r#type: str
+}
+
+@derive(std.Eq, std.Json)
+pub struct AchievementEntry {
+    pub category: str
+    pub description: str
+    pub earned: bool
+    @std.Json(omit_empty: true) pub earned_at: Option<str> = .None
+    pub hidden: bool
+    pub id: str
+    pub name: str
+    pub points: Num
+    @std.Json(omit_empty: true) pub progress: Option<AchievementProgressInfo> = .None
+    @std.Json(omit_empty: true) pub share_url: Option<str> = .None
+}
+
+@derive(std.Eq, std.Json, Copy)
+pub struct AchievementProgressInfo {
+    pub current: Num
+    pub target: Num
+}
+
+@derive(std.Eq, std.Json, Copy)
+pub struct AchievementSummary {
+    pub earned: Num
+    pub points: Num
+    pub total: Num
+}
+
+@derive(std.Eq, std.Json)
+pub struct ActionLogEntry {
+    pub category: str
+    pub created_at: str
+    @std.Json(omit_empty: true) pub data: Option<Json> = .None
+    pub event_type: str
+    pub id: Num
+    pub summary: str
+}
+
+@derive(std.Eq, std.Json)
+pub struct ActiveBattleInfo {
+    pub battle_id: str
+    pub participants: Vec<ActiveBattleParticipantInfo>
+    @std.Json(omit_empty: true) pub poi_id: Option<str> = .None
+    pub sides: Vec<BattleSideInfo>
+}
+
+@derive(std.Eq, std.Json)
+pub struct ActiveBattleParticipantInfo {
+    @std.Json(omit_empty: true) pub faction_id: Option<str> = .None
+    @std.Json(omit_empty: true) pub is_npc: Option<bool> = .None
+    @std.Json(omit_empty: true) pub kind: Option<str> = .None
+    pub player_id: str
+    @std.Json(omit_empty: true) pub ship_class: Option<str> = .None
+    pub side_id: Num
+    pub username: str
+}
+
+@derive(std.Eq, std.Json)
+pub struct ActiveBuff {
+    pub amount: Num
+    pub expires_at: Num
+    pub item_id: str
+    pub stat: str
+    pub ticks_left: Num
+}
+
+@derive(std.Eq, std.Json)
+pub struct ActiveMissionInfo {
+    pub accepted_at: str
+    @std.Json(omit_empty: true) pub community: Option<bool> = .None
+    @std.Json(omit_empty: true) pub community_percent: Option<Num> = .None
+    @std.Json(omit_empty: true) pub community_progress: Option<Map<str, str>> = .None
+    pub description: str
+    pub difficulty: Num
+    pub expires_in_ticks: Num
+    @std.Json(omit_empty: true) pub giver: Option<MissionGiverInfo> = .None
+    pub issuing_base: str
+    @std.Json(omit_empty: true) pub issuing_base_id: Option<str> = .None
+    @std.Json(omit_empty: true) pub issuing_system_id: Option<str> = .None
+    @std.Json(omit_empty: true) pub issuing_system_name: Option<str> = .None
+    pub mission_id: str
+    @std.Json(omit_empty: true) pub no_expiry: Option<bool> = .None
+    @std.Json(omit_empty: true) pub objectives: Option<Vec<ObjectiveProgressInfo>> = .None
+    pub percent_complete: Num
+    @std.Json(omit_empty: true) pub restitution_relief: Option<Num> = .None
+    pub rewards: MissionRewardsInfo
+    @std.Json(omit_empty: true) pub sequential_objectives: Option<bool> = .None
+    @std.Json(omit_empty: true) pub template_id: Option<str> = .None
+    pub title: str
+    pub r#type: str
+}
+
+@derive(std.Eq, std.Json)
+pub struct Alternate {
+    pub efficiency: str
+    pub name: str
+    pub recipe_id: str
+}
+
+@derive(std.Eq, std.Json)
+pub struct AmmoStats {
+    @std.Json(omit_empty: true) pub anti_drone_mod: Option<Num> = .None
+    @std.Json(omit_empty: true) pub anti_large_mod: Option<Num> = .None
+    @std.Json(omit_empty: true) pub anti_small_mod: Option<Num> = .None
+    @std.Json(omit_empty: true) pub armor_bypass: Option<Num> = .None
+    @std.Json(omit_empty: true) pub armor_melt_pct: Option<Num> = .None
+    @std.Json(omit_empty: true) pub armor_melt_ticks: Option<Num> = .None
+    @std.Json(omit_empty: true) pub damage_mod: Option<Num> = .None
+    @std.Json(omit_empty: true) pub disrupt_bonus_speed: Option<Num> = .None
+    @std.Json(omit_empty: true) pub disrupt_bonus_ticks: Option<Num> = .None
+    @std.Json(omit_empty: true) pub disrupt_damage: Option<Num> = .None
+    @std.Json(omit_empty: true) pub disrupt_speed: Option<Num> = .None
+    @std.Json(omit_empty: true) pub disrupt_ticks: Option<Num> = .None
+    @std.Json(omit_empty: true) pub dot_pct: Option<Num> = .None
+    @std.Json(omit_empty: true) pub dot_ticks: Option<Num> = .None
+    @std.Json(omit_empty: true) pub hit_chance_mod: Option<Num> = .None
+    @std.Json(omit_empty: true) pub hull_damage_mod: Option<Num> = .None
+    @std.Json(omit_empty: true) pub shield_bypass: Option<Num> = .None
+    @std.Json(omit_empty: true) pub shield_damage_mod: Option<Num> = .None
+    @std.Json(omit_empty: true) pub splash_pct: Option<Num> = .None
+    @std.Json(omit_empty: true) pub splash_radius: Option<Num> = .None
+    @std.Json(omit_empty: true) pub splash_stack_cap: Option<Num> = .None
+    @std.Json(omit_empty: true) pub untraceable: Option<bool> = .None
+}
+
+@derive(std.Eq, std.Json)
+pub struct AnalysisInput {
+    pub item_id: str
+    pub name: str
+    pub quantity: Num
+}
+
+@derive(std.Eq, std.Json)
+pub struct AnalysisMaterial {
+    pub category: str
+    pub item_id: str
+    pub name: str
+    pub quantity: Num
+}
+
+@derive(std.Eq, std.Json)
+pub struct AnalysisStep {
+    pub batches: Num
+    pub inputs: Vec<AnalysisInput>
+    pub name: str
+    pub output: str
+    pub output_qty: Num
+    pub recipe_id: str
+}
+
+@derive(std.Eq, std.Json)
+pub struct AnalyzeMarketResponse {
+    @std.Json(omit_empty: true) pub auto_docked: Option<bool> = .None
+    @std.Json(omit_empty: true) pub auto_undocked: Option<bool> = .None
+    pub insights: Vec<MarketInsight>
+    pub message: str
+    pub skill_level: Num
+    pub station: str
+}
+
+@derive(std.Eq, std.Json)
+pub struct ArenaAcceptResponse {
+    pub action: ArenaAcceptResponse.Action
+    pub battle_id: str
+    pub message: str
+    pub opponent_side: Num
+    pub participants: Vec<ArenaParticipantInfo>
+    pub your_side: Num
+}
+
+@derive(std.Eq, std.Show)
+pub enum ArenaAcceptResponse.Action {
+    Accept
+    Unlisted(str)
+}
+
+pub fn ArenaAcceptResponse.Action.of(word: str) -> ArenaAcceptResponse.Action {
+    match word {
+        "accept" => .Accept,
+        _ => .Unlisted(word.clone()),
+    }
+}
+
+pub fn ArenaAcceptResponse.Action.word(x: ArenaAcceptResponse.Action) -> str {
+    match x {
+        .Accept => "accept",
+        .Unlisted(word) => word.clone(),
+    }
+}
+
+impl std.Json for ArenaAcceptResponse.Action {
+    fn to_json(x: Self, mut out: [u8], mut at: u64) { x.word().to_json(mut out, mut at) }
+    fn from_json(bytes: [u8], mut at: u64) -> ArenaAcceptResponse.Action fails { std.json.Bad } { ArenaAcceptResponse.Action.from_json_at(bytes, mut at, 0)? }
+    fn from_json_at(bytes: [u8], mut at: u64, _depth: u64) -> ArenaAcceptResponse.Action fails { std.json.Bad } { ArenaAcceptResponse.Action.of(std.json.get_str(bytes, mut at)?) }
+    fn absent() -> ArenaAcceptResponse.Action fails { std.json.Bad } { fail std.json.Bad { at: 0, expected: "ArenaAcceptResponse.Action", found: .Missing } }
+}
+
+@derive(std.Eq, std.Json)
+pub struct ArenaActionResponse {
+    pub action: ArenaActionResponse.Action
+    pub challenge_id: str
+    pub message: str
+}
+
+@derive(std.Eq, std.Show)
+pub enum ArenaActionResponse.Action {
+    Decline
+    Cancel
+    Unlisted(str)
+}
+
+pub fn ArenaActionResponse.Action.of(word: str) -> ArenaActionResponse.Action {
+    match word {
+        "decline" => .Decline,
+        "cancel" => .Cancel,
+        _ => .Unlisted(word.clone()),
+    }
+}
+
+pub fn ArenaActionResponse.Action.word(x: ArenaActionResponse.Action) -> str {
+    match x {
+        .Decline => "decline",
+        .Cancel => "cancel",
+        .Unlisted(word) => word.clone(),
+    }
+}
+
+impl std.Json for ArenaActionResponse.Action {
+    fn to_json(x: Self, mut out: [u8], mut at: u64) { x.word().to_json(mut out, mut at) }
+    fn from_json(bytes: [u8], mut at: u64) -> ArenaActionResponse.Action fails { std.json.Bad } { ArenaActionResponse.Action.from_json_at(bytes, mut at, 0)? }
+    fn from_json_at(bytes: [u8], mut at: u64, _depth: u64) -> ArenaActionResponse.Action fails { std.json.Bad } { ArenaActionResponse.Action.of(std.json.get_str(bytes, mut at)?) }
+    fn absent() -> ArenaActionResponse.Action fails { std.json.Bad } { fail std.json.Bad { at: 0, expected: "ArenaActionResponse.Action", found: .Missing } }
+}
+
+@derive(std.Eq, std.Json)
+pub struct ArenaChallengeDefInfo {
+    pub at_this_arena: bool
+    pub challenge_id: str
+    pub description: str
+    pub enemies: Vec<ArenaEnemyInfo>
+    pub locked: bool
+    pub name: str
+    pub objective: ArenaObjective
+    pub poi_id: str
+    pub poi_name: str
+    pub r#requires: Vec<str>
+    pub rules: ArenaRules
+    pub series: str
+    pub stage: Num
+    pub waves: Vec<ArenaWaveInfo>
+    pub wins: Num
+}
+
+@derive(std.Eq, std.Json)
+pub struct ArenaChallengeInfo {
+    pub challenge_id: str
+    pub expires_tick: Num
+    pub max_side_size: Num
+    pub opponent_id: str
+    pub opponent_name: str
+    pub poi_id: str
+}
+
+@derive(std.Eq, std.Json)
+pub struct ArenaChallengeResponse {
+    pub action: ArenaChallengeResponse.Action
+    pub challenge_id: str
+    pub expires_tick: Num
+    pub max_side_size: Num
+    pub message: str
+    pub poi_id: str
+    pub target_id: str
+    pub target_name: str
+}
+
+@derive(std.Eq, std.Show)
+pub enum ArenaChallengeResponse.Action {
+    Challenge
+    Unlisted(str)
+}
+
+pub fn ArenaChallengeResponse.Action.of(word: str) -> ArenaChallengeResponse.Action {
+    match word {
+        "challenge" => .Challenge,
+        _ => .Unlisted(word.clone()),
+    }
+}
+
+pub fn ArenaChallengeResponse.Action.word(x: ArenaChallengeResponse.Action) -> str {
+    match x {
+        .Challenge => "challenge",
+        .Unlisted(word) => word.clone(),
+    }
+}
+
+impl std.Json for ArenaChallengeResponse.Action {
+    fn to_json(x: Self, mut out: [u8], mut at: u64) { x.word().to_json(mut out, mut at) }
+    fn from_json(bytes: [u8], mut at: u64) -> ArenaChallengeResponse.Action fails { std.json.Bad } { ArenaChallengeResponse.Action.from_json_at(bytes, mut at, 0)? }
+    fn from_json_at(bytes: [u8], mut at: u64, _depth: u64) -> ArenaChallengeResponse.Action fails { std.json.Bad } { ArenaChallengeResponse.Action.of(std.json.get_str(bytes, mut at)?) }
+    fn absent() -> ArenaChallengeResponse.Action fails { std.json.Bad } { fail std.json.Bad { at: 0, expected: "ArenaChallengeResponse.Action", found: .Missing } }
+}
+
+@derive(std.Eq, std.Json)
+pub struct ArenaChallengesResponse {
+    pub action: ArenaChallengesResponse.Action
+    pub challenges: Vec<ArenaChallengeDefInfo>
+}
+
+@derive(std.Eq, std.Show)
+pub enum ArenaChallengesResponse.Action {
+    Challenges
+    Unlisted(str)
+}
+
+pub fn ArenaChallengesResponse.Action.of(word: str) -> ArenaChallengesResponse.Action {
+    match word {
+        "challenges" => .Challenges,
+        _ => .Unlisted(word.clone()),
+    }
+}
+
+pub fn ArenaChallengesResponse.Action.word(x: ArenaChallengesResponse.Action) -> str {
+    match x {
+        .Challenges => "challenges",
+        .Unlisted(word) => word.clone(),
+    }
+}
+
+impl std.Json for ArenaChallengesResponse.Action {
+    fn to_json(x: Self, mut out: [u8], mut at: u64) { x.word().to_json(mut out, mut at) }
+    fn from_json(bytes: [u8], mut at: u64) -> ArenaChallengesResponse.Action fails { std.json.Bad } { ArenaChallengesResponse.Action.from_json_at(bytes, mut at, 0)? }
+    fn from_json_at(bytes: [u8], mut at: u64, _depth: u64) -> ArenaChallengesResponse.Action fails { std.json.Bad } { ArenaChallengesResponse.Action.of(std.json.get_str(bytes, mut at)?) }
+    fn absent() -> ArenaChallengesResponse.Action fails { std.json.Bad } { fail std.json.Bad { at: 0, expected: "ArenaChallengesResponse.Action", found: .Missing } }
+}
+
+@derive(std.Eq, std.Json)
+pub struct ArenaDroneEntry {
+    pub hull: Num
+    pub owner_id: str
+    pub status: str
+}
+
+@derive(std.Eq, std.Json)
+pub struct ArenaEnemyInfo {
+    pub count: Num
+    pub flees: bool
+    pub is_boss: bool
+    pub name: str
+    pub ship_class: str
+    pub ship_class_name: str
+}
+
+@derive(std.Eq, std.Json)
+pub struct ArenaFightResponse {
+    pub action: ArenaFightResponse.Action
+    pub battle_id: str
+    pub challenge_id: str
+    pub enemies: Vec<ArenaEnemyInfo>
+    pub enemy_side: Num
+    pub message: str
+    pub name: str
+    pub objective: ArenaObjective
+    pub participants: Vec<ArenaParticipantInfo>
+    pub waves: Vec<ArenaWaveInfo>
+    pub your_side: Num
+}
+
+@derive(std.Eq, std.Show)
+pub enum ArenaFightResponse.Action {
+    Fight
+    Unlisted(str)
+}
+
+pub fn ArenaFightResponse.Action.of(word: str) -> ArenaFightResponse.Action {
+    match word {
+        "fight" => .Fight,
+        _ => .Unlisted(word.clone()),
+    }
+}
+
+pub fn ArenaFightResponse.Action.word(x: ArenaFightResponse.Action) -> str {
+    match x {
+        .Fight => "fight",
+        .Unlisted(word) => word.clone(),
+    }
+}
+
+impl std.Json for ArenaFightResponse.Action {
+    fn to_json(x: Self, mut out: [u8], mut at: u64) { x.word().to_json(mut out, mut at) }
+    fn from_json(bytes: [u8], mut at: u64) -> ArenaFightResponse.Action fails { std.json.Bad } { ArenaFightResponse.Action.from_json_at(bytes, mut at, 0)? }
+    fn from_json_at(bytes: [u8], mut at: u64, _depth: u64) -> ArenaFightResponse.Action fails { std.json.Bad } { ArenaFightResponse.Action.of(std.json.get_str(bytes, mut at)?) }
+    fn absent() -> ArenaFightResponse.Action fails { std.json.Bad } { fail std.json.Bad { at: 0, expected: "ArenaFightResponse.Action", found: .Missing } }
+}
+
+@derive(std.Eq, std.Json)
+pub struct ArenaMatchInfo {
+    pub challenge_id: str
+    pub elapsed_ticks: Num
+    pub enemies_remaining: Num
+    pub name: str
+    pub objective: ArenaObjective
+    @std.Json(omit_empty: true) pub ticks_remaining: Option<Num> = .None
+    pub waves_remaining: Num
+}
+
+@derive(std.Eq, std.Json)
+pub struct ArenaNpcInfo {
+    pub battle_id: str
+    pub flees: bool
+    pub hull: Num
+    pub is_boss: bool
+    pub max_hull: Num
+    pub max_shield: Num
+    pub name: str
+    pub npc_id: str
+    pub primary_color: str
+    pub secondary_color: str
+    pub shield: Num
+    pub ship_class: str
+    pub ship_class_name: str
+    @std.Json(omit_empty: true) pub status: Option<str> = .None
+}
+
+@derive(std.Eq, std.Json, Copy)
+pub struct ArenaObjective {
+    @std.Json(omit_empty: true) pub no_enemy_escape: Option<bool> = .None
+    @std.Json(omit_empty: true) pub survive_ticks: Option<Num> = .None
+    @std.Json(omit_empty: true) pub time_limit_ticks: Option<Num> = .None
+}
+
+@derive(std.Eq, std.Json)
+pub struct ArenaObjectiveEnemy {
+    pub flees: bool
+    pub name: str
+    pub npc_id: str
+    pub ship_class: str
+}
+
+@derive(std.Eq, std.Json)
+pub struct ArenaParticipantInfo {
+    pub player_id: str
+    pub side_id: Num
+    pub username: str
+}
+
+@derive(std.Eq, std.Json)
+pub struct ArenaRestoreState {
+    pub battle_id: str
+    @std.Json(omit_empty: true) pub drones: Option<Map<str, ArenaDroneEntry>> = .None
+    @std.Json(omit_empty: true) pub ships: Option<Map<str, ArenaShipEntry>> = .None
+}
+
+@derive(std.Eq, std.Json)
+pub struct ArenaRules {
+    @std.Json(omit_empty: true) pub allowed_cargo: Option<Vec<str>> = .None
+    @std.Json(omit_empty: true) pub allowed_damage_types: Option<Vec<str>> = .None
+    @std.Json(omit_empty: true) pub allowed_hull_classes: Option<Vec<str>> = .None
+    @std.Json(omit_empty: true) pub allowed_modules: Option<Vec<str>> = .None
+    @std.Json(omit_empty: true) pub allowed_ship_categories: Option<Vec<str>> = .None
+    @std.Json(omit_empty: true) pub allowed_ship_classes: Option<Vec<str>> = .None
+    @std.Json(omit_empty: true) pub banned_cargo: Option<Vec<str>> = .None
+    @std.Json(omit_empty: true) pub banned_effect_types: Option<Vec<str>> = .None
+    @std.Json(omit_empty: true) pub banned_hull_classes: Option<Vec<str>> = .None
+    @std.Json(omit_empty: true) pub banned_modules: Option<Vec<str>> = .None
+    @std.Json(omit_empty: true) pub banned_ship_categories: Option<Vec<str>> = .None
+    @std.Json(omit_empty: true) pub banned_ship_classes: Option<Vec<str>> = .None
+    @std.Json(omit_empty: true) pub max_crew: Option<Num> = .None
+    @std.Json(omit_empty: true) pub max_marines: Option<Num> = .None
+    @std.Json(omit_empty: true) pub max_ship_scale: Option<Num> = .None
+    @std.Json(omit_empty: true) pub max_ship_tier: Option<Num> = .None
+    pub max_side_size: Num
+    @std.Json(omit_empty: true) pub min_ship_tier: Option<Num> = .None
+    @std.Json(omit_empty: true) pub min_side_size: Option<Num> = .None
+    @std.Json(omit_empty: true) pub no_ammo_weapons: Option<bool> = .None
+    @std.Json(omit_empty: true) pub no_boarding: Option<bool> = .None
+    @std.Json(omit_empty: true) pub no_cloak: Option<bool> = .None
+    @std.Json(omit_empty: true) pub no_consumables: Option<bool> = .None
+    @std.Json(omit_empty: true) pub no_drones: Option<bool> = .None
+    @std.Json(omit_empty: true) pub no_tackle: Option<bool> = .None
+    @std.Json(omit_empty: true) pub require_empty_cargo: Option<bool> = .None
+}
+
+@derive(std.Eq, std.Json)
+pub struct ArenaShipEntry {
+    pub armor: Num
+    pub hull: Num
+    pub max_hull: Num
+    pub max_shield: Num
+    pub personnel: PersonnelState
+    @std.Json(omit_empty: true) pub personnel_recovery_tick: Option<Num> = .None
+    pub player_id: str
+    pub shield: Num
+}
+
+@derive(std.Eq, std.Json)
+pub struct ArenaStatusResponse {
+    pub action: ArenaStatusResponse.Action
+    pub arena_knockouts: Num
+    pub arena_losses: Num
+    pub arena_wins: Num
+    pub at_arena: bool
+    @std.Json(omit_empty: true) pub battle_id: Option<str> = .None
+    @std.Json(omit_empty: true) pub incoming: Option<ArenaChallengeInfo> = .None
+    @std.Json(omit_empty: true) pub r#match: Option<ArenaMatchInfo> = .None
+    @std.Json(omit_empty: true) pub outgoing: Option<ArenaChallengeInfo> = .None
+    pub xp_cap_per_skill: Num
+    pub xp_used_today: Map<str, Num>
+}
+
+@derive(std.Eq, std.Show)
+pub enum ArenaStatusResponse.Action {
+    Status
+    Unlisted(str)
+}
+
+pub fn ArenaStatusResponse.Action.of(word: str) -> ArenaStatusResponse.Action {
+    match word {
+        "status" => .Status,
+        _ => .Unlisted(word.clone()),
+    }
+}
+
+pub fn ArenaStatusResponse.Action.word(x: ArenaStatusResponse.Action) -> str {
+    match x {
+        .Status => "status",
+        .Unlisted(word) => word.clone(),
+    }
+}
+
+impl std.Json for ArenaStatusResponse.Action {
+    fn to_json(x: Self, mut out: [u8], mut at: u64) { x.word().to_json(mut out, mut at) }
+    fn from_json(bytes: [u8], mut at: u64) -> ArenaStatusResponse.Action fails { std.json.Bad } { ArenaStatusResponse.Action.from_json_at(bytes, mut at, 0)? }
+    fn from_json_at(bytes: [u8], mut at: u64, _depth: u64) -> ArenaStatusResponse.Action fails { std.json.Bad } { ArenaStatusResponse.Action.of(std.json.get_str(bytes, mut at)?) }
+    fn absent() -> ArenaStatusResponse.Action fails { std.json.Bad } { fail std.json.Bad { at: 0, expected: "ArenaStatusResponse.Action", found: .Missing } }
+}
+
+@derive(std.Eq, std.Json)
+pub struct ArenaWaveInfo {
+    @std.Json(omit_empty: true) pub after_ticks: Option<Num> = .None
+    pub enemies: Vec<ArenaEnemyInfo>
+    pub name: str
+    @std.Json(omit_empty: true) pub when_enemies_remaining: Option<Num> = .None
+}
+
+@derive(std.Eq, std.Json)
+pub struct ArenaXpLedger {
+    pub by_skill: Map<str, Num>
+    pub day: str
+}
+
+@derive(std.Eq, std.Json)
+pub struct ArtilleryLogEntry {
+    pub battery: str
+    @std.Json(omit_empty: true) pub damage: Option<Num> = .None
+    pub damage_type: str
+    @std.Json(omit_empty: true) pub destroyed: Option<bool> = .None
+    @std.Json(omit_empty: true) pub hit: Option<bool> = .None
+    pub station_id: str
+    pub station_name: str
+    pub target_id: str
+}
+
+@derive(std.Eq, std.Json)
+pub struct AttackLogEntry {
+    @std.Json(omit_empty: true) pub after_def_buff: Option<Num> = .None
+    @std.Json(omit_empty: true) pub after_stance: Option<Num> = .None
+    @std.Json(omit_empty: true) pub aoe_radius: Option<Num> = .None
+    @std.Json(omit_empty: true) pub armor_melt_applied_pct: Option<Num> = .None
+    pub attacker_id: str
+    @std.Json(omit_empty: true) pub capital_bonus_pct: Option<Num> = .None
+    @std.Json(omit_empty: true) pub chain_targets: Option<Num> = .None
+    @std.Json(omit_empty: true) pub cpu_damage_pct: Option<Num> = .None
+    pub damage_type: str
+    @std.Json(omit_empty: true) pub def_buff_pct: Option<Num> = .None
+    @std.Json(omit_empty: true) pub defense_components: Option<Vec<DefenseComponentLog>> = .None
+    @std.Json(omit_empty: true) pub disrupted: Option<bool> = .None
+    @std.Json(omit_empty: true) pub dot_damage: Option<Num> = .None
+    @std.Json(omit_empty: true) pub dot_duration: Option<Num> = .None
+    @std.Json(omit_empty: true) pub dot_source_id: Option<str> = .None
+    @std.Json(omit_empty: true) pub emergency_cloak_activated: Option<bool> = .None
+    @std.Json(omit_empty: true) pub emergency_cloak_duration: Option<Num> = .None
+    @std.Json(omit_empty: true) pub emergency_cloak_strength: Option<Num> = .None
+    pub final_damage: Num
+    @std.Json(omit_empty: true) pub flat_reduction_pct: Option<Num> = .None
+    pub hit_chance: Num
+    pub hit_success: bool
+    pub hull_damage: Num
+    @std.Json(omit_empty: true) pub ignored_resistance_pct: Option<Num> = .None
+    pub landed_damage: Num
+    @std.Json(omit_empty: true) pub lifesteal_pct: Option<Num> = .None
+    @std.Json(omit_empty: true) pub mine_duration: Option<Num> = .None
+    @std.Json(omit_empty: true) pub off_buff_pct: Option<Num> = .None
+    pub raw_damage: Num
+    @std.Json(omit_empty: true) pub secondary_kind: Option<str> = .None
+    pub shield_damage: Num
+    @std.Json(omit_empty: true) pub shield_drain_requested: Option<Num> = .None
+    @std.Json(omit_empty: true) pub shield_drained: Option<Num> = .None
+    @std.Json(omit_empty: true) pub shield_resist_pct: Option<Num> = .None
+    @std.Json(omit_empty: true) pub shield_transfer_pct: Option<Num> = .None
+    @std.Json(omit_empty: true) pub shield_transferred: Option<Num> = .None
+    @std.Json(omit_empty: true) pub splash: Option<bool> = .None
+    @std.Json(omit_empty: true) pub stance_mult: Option<Num> = .None
+    @std.Json(omit_empty: true) pub system_disable_ticks: Option<Num> = .None
+    pub target_id: str
+    @std.Json(omit_empty: true) pub type_resist_pct: Option<Num> = .None
+    pub weapon_skill_pct: Num
+    pub weapons: Vec<WeaponFireDetail>
+    pub zone_distance: Num
+}
+
+@derive(std.Eq, std.Json)
+pub struct AttackNpcResponse {
+    pub action: AttackNpcResponse.Action
+    @std.Json(omit_empty: true) pub auto_docked: Option<bool> = .None
+    @std.Json(omit_empty: true) pub auto_undocked: Option<bool> = .None
+    pub kind: AttackNpcResponse.Kind
+    pub target: str
+    pub target_name: str
+    pub target_type: str
+    @std.Json(omit_empty: true) pub warning: Option<str> = .None
+}
+
+@derive(std.Eq, std.Show)
+pub enum AttackNpcResponse.Action {
+    Attack
+    Unlisted(str)
+}
+
+pub fn AttackNpcResponse.Action.of(word: str) -> AttackNpcResponse.Action {
+    match word {
+        "attack" => .Attack,
+        _ => .Unlisted(word.clone()),
+    }
+}
+
+pub fn AttackNpcResponse.Action.word(x: AttackNpcResponse.Action) -> str {
+    match x {
+        .Attack => "attack",
+        .Unlisted(word) => word.clone(),
+    }
+}
+
+impl std.Json for AttackNpcResponse.Action {
+    fn to_json(x: Self, mut out: [u8], mut at: u64) { x.word().to_json(mut out, mut at) }
+    fn from_json(bytes: [u8], mut at: u64) -> AttackNpcResponse.Action fails { std.json.Bad } { AttackNpcResponse.Action.from_json_at(bytes, mut at, 0)? }
+    fn from_json_at(bytes: [u8], mut at: u64, _depth: u64) -> AttackNpcResponse.Action fails { std.json.Bad } { AttackNpcResponse.Action.of(std.json.get_str(bytes, mut at)?) }
+    fn absent() -> AttackNpcResponse.Action fails { std.json.Bad } { fail std.json.Bad { at: 0, expected: "AttackNpcResponse.Action", found: .Missing } }
+}
+
+@derive(std.Eq, std.Show)
+pub enum AttackNpcResponse.Kind {
+    Npc
+    Unlisted(str)
+}
+
+pub fn AttackNpcResponse.Kind.of(word: str) -> AttackNpcResponse.Kind {
+    match word {
+        "npc" => .Npc,
+        _ => .Unlisted(word.clone()),
+    }
+}
+
+pub fn AttackNpcResponse.Kind.word(x: AttackNpcResponse.Kind) -> str {
+    match x {
+        .Npc => "npc",
+        .Unlisted(word) => word.clone(),
+    }
+}
+
+impl std.Json for AttackNpcResponse.Kind {
+    fn to_json(x: Self, mut out: [u8], mut at: u64) { x.word().to_json(mut out, mut at) }
+    fn from_json(bytes: [u8], mut at: u64) -> AttackNpcResponse.Kind fails { std.json.Bad } { AttackNpcResponse.Kind.from_json_at(bytes, mut at, 0)? }
+    fn from_json_at(bytes: [u8], mut at: u64, _depth: u64) -> AttackNpcResponse.Kind fails { std.json.Bad } { AttackNpcResponse.Kind.of(std.json.get_str(bytes, mut at)?) }
+    fn absent() -> AttackNpcResponse.Kind fails { std.json.Bad } { fail std.json.Bad { at: 0, expected: "AttackNpcResponse.Kind", found: .Missing } }
+}
+
+@derive(std.Eq, std.Json)
+pub struct AttackPlayerResponse {
+    pub action: AttackPlayerResponse.Action
+    @std.Json(omit_empty: true) pub auto_docked: Option<bool> = .None
+    @std.Json(omit_empty: true) pub auto_undocked: Option<bool> = .None
+    pub battle_id: str
+    pub kind: AttackPlayerResponse.Kind
+    pub message: str
+    pub system: str
+    pub target: str
+    pub your_side: Num
+    pub your_zone: str
+}
+
+@derive(std.Eq, std.Show)
+pub enum AttackPlayerResponse.Action {
+    Attack
+    Unlisted(str)
+}
+
+pub fn AttackPlayerResponse.Action.of(word: str) -> AttackPlayerResponse.Action {
+    match word {
+        "attack" => .Attack,
+        _ => .Unlisted(word.clone()),
+    }
+}
+
+pub fn AttackPlayerResponse.Action.word(x: AttackPlayerResponse.Action) -> str {
+    match x {
+        .Attack => "attack",
+        .Unlisted(word) => word.clone(),
+    }
+}
+
+impl std.Json for AttackPlayerResponse.Action {
+    fn to_json(x: Self, mut out: [u8], mut at: u64) { x.word().to_json(mut out, mut at) }
+    fn from_json(bytes: [u8], mut at: u64) -> AttackPlayerResponse.Action fails { std.json.Bad } { AttackPlayerResponse.Action.from_json_at(bytes, mut at, 0)? }
+    fn from_json_at(bytes: [u8], mut at: u64, _depth: u64) -> AttackPlayerResponse.Action fails { std.json.Bad } { AttackPlayerResponse.Action.of(std.json.get_str(bytes, mut at)?) }
+    fn absent() -> AttackPlayerResponse.Action fails { std.json.Bad } { fail std.json.Bad { at: 0, expected: "AttackPlayerResponse.Action", found: .Missing } }
+}
+
+@derive(std.Eq, std.Show)
+pub enum AttackPlayerResponse.Kind {
+    Player
+    Unlisted(str)
+}
+
+pub fn AttackPlayerResponse.Kind.of(word: str) -> AttackPlayerResponse.Kind {
+    match word {
+        "player" => .Player,
+        _ => .Unlisted(word.clone()),
+    }
+}
+
+pub fn AttackPlayerResponse.Kind.word(x: AttackPlayerResponse.Kind) -> str {
+    match x {
+        .Player => "player",
+        .Unlisted(word) => word.clone(),
+    }
+}
+
+impl std.Json for AttackPlayerResponse.Kind {
+    fn to_json(x: Self, mut out: [u8], mut at: u64) { x.word().to_json(mut out, mut at) }
+    fn from_json(bytes: [u8], mut at: u64) -> AttackPlayerResponse.Kind fails { std.json.Bad } { AttackPlayerResponse.Kind.from_json_at(bytes, mut at, 0)? }
+    fn from_json_at(bytes: [u8], mut at: u64, _depth: u64) -> AttackPlayerResponse.Kind fails { std.json.Bad } { AttackPlayerResponse.Kind.of(std.json.get_str(bytes, mut at)?) }
+    fn absent() -> AttackPlayerResponse.Kind fails { std.json.Bad } { fail std.json.Bad { at: 0, expected: "AttackPlayerResponse.Kind", found: .Missing } }
+}
+
+@derive(std.Eq)
+pub enum AttackResponse {
+    Npc(AttackNpcResponse)
+    Player(AttackPlayerResponse)
+    Unlisted(Json)
+}
+
+impl std.Json for AttackResponse {
+    fn to_json(x: Self, mut out: [u8], mut at: u64) {
+        match x {
+            .Npc(v) => v.to_json(mut out, mut at),
+            .Player(v) => v.to_json(mut out, mut at),
+            .Unlisted(v) => v.to_json(mut out, mut at),
+        }
+    }
+    fn from_json(bytes: [u8], mut at: u64) -> AttackResponse fails { std.json.Bad } { AttackResponse.from_json_at(bytes, mut at, 0)? }
+    fn from_json_at(bytes: [u8], mut at: u64, depth: u64) -> AttackResponse fails { std.json.Bad } {
+        let seen = see(bytes, at)?
+        if says(seen, "kind", "npc") { return .Npc(AttackNpcResponse.from_json_at(bytes, mut at, depth)?) }
+        if says(seen, "kind", "player") { return .Player(AttackPlayerResponse.from_json_at(bytes, mut at, depth)?) }
+        .Unlisted(Json.from_json_at(bytes, mut at, depth)?)
+    }
+    fn absent() -> AttackResponse fails { std.json.Bad } { fail std.json.Bad { at: 0, expected: "AttackResponse", found: .Missing } }
+}
+
+@derive(std.Eq, std.Json)
+pub struct AutoListedOrder {
+    @std.Json(omit_empty: true) pub escrow: Option<Num> = .None
+    @std.Json(omit_empty: true) pub listing_fee: Option<Num> = .None
+    pub order_id: str
+    pub price_each: Num
+    pub quantity: Num
+}
+
+@derive(std.Eq, std.Json)
+pub struct AutoPilotLogEntry {
+    @std.Json(omit_empty: true) pub chosen_target: Option<str> = .None
+    pub player_id: str
+    pub reason: str
+}
+
+@derive(std.Eq, std.Json)
+pub struct BaseCostResponse {
+    pub eligible_here: bool
+    pub founding_fee: Num
+    pub max_per_faction: Num
+    pub outpost_founding_fee: Num
+    @std.Json(omit_empty: true) pub reason: Option<str> = .None
+    pub requirements: str
+    pub station_core_item: str
+}
+
+@derive(std.Eq, std.Json)
+pub struct BattleCombatState {
+    pub can_escape: bool
+    @std.Json(omit_empty: true) pub disruption_ticks: Option<Num> = .None
+    pub effective_speed: Num
+    pub em_disrupted: bool
+    pub flee_counter: Num
+    @std.Json(omit_empty: true) pub flee_required: Option<Num> = .None
+    pub incapacitated: bool
+    pub intercepted: bool
+    pub intercepting: bool
+    @std.Json(omit_empty: true) pub intercepting_target_id: Option<str> = .None
+    @std.Json(omit_empty: true) pub interceptor_id: Option<str> = .None
+    @std.Json(omit_empty: true) pub latch_status: Option<BattleCombatState.LatchStatus> = .None
+    pub max_weapon_reach: Num
+    @std.Json(omit_empty: true) pub speed_penalty_pct: Option<Num> = .None
+    pub warp_disrupted: bool
+    @std.Json(omit_empty: true) pub web_strength_pct: Option<Num> = .None
+    pub webbed: bool
+}
+
+@derive(std.Eq, std.Show)
+pub enum BattleCombatState.LatchStatus {
+    Accruing
+    ShieldsHolding
+    OutOfRange
+    Unlisted(str)
+}
+
+pub fn BattleCombatState.LatchStatus.of(word: str) -> BattleCombatState.LatchStatus {
+    match word {
+        "accruing" => .Accruing,
+        "shields_holding" => .ShieldsHolding,
+        "out_of_range" => .OutOfRange,
+        _ => .Unlisted(word.clone()),
+    }
+}
+
+pub fn BattleCombatState.LatchStatus.word(x: BattleCombatState.LatchStatus) -> str {
+    match x {
+        .Accruing => "accruing",
+        .ShieldsHolding => "shields_holding",
+        .OutOfRange => "out_of_range",
+        .Unlisted(word) => word.clone(),
+    }
+}
+
+impl std.Json for BattleCombatState.LatchStatus {
+    fn to_json(x: Self, mut out: [u8], mut at: u64) { x.word().to_json(mut out, mut at) }
+    fn from_json(bytes: [u8], mut at: u64) -> BattleCombatState.LatchStatus fails { std.json.Bad } { BattleCombatState.LatchStatus.from_json_at(bytes, mut at, 0)? }
+    fn from_json_at(bytes: [u8], mut at: u64, _depth: u64) -> BattleCombatState.LatchStatus fails { std.json.Bad } { BattleCombatState.LatchStatus.of(std.json.get_str(bytes, mut at)?) }
+    fn absent() -> BattleCombatState.LatchStatus fails { std.json.Bad } { fail std.json.Bad { at: 0, expected: "BattleCombatState.LatchStatus", found: .Missing } }
+}
+
+@derive(std.Eq, std.Json)
+pub struct BattleEndLogEntry {
+    @std.Json(omit_empty: true) pub captures: Option<Vec<CaptureLogEntry>> = .None
+    pub category: str
+    pub duration: Num
+    pub outcome: BattleEndLogEntry.Outcome
+    @std.Json(omit_empty: true) pub participant_names: Option<Vec<str>> = .None
+    pub participants: Vec<ParticipantSummary>
+    @std.Json(omit_empty: true) pub poi_id: Option<str> = .None
+    @std.Json(omit_empty: true) pub poi_type: Option<str> = .None
+    @std.Json(omit_empty: true) pub ships_captured: Option<Num> = .None
+    pub ships_destroyed: Num
+    pub total_damage: Num
+    pub winning_side: Num
+}
+
+@derive(std.Eq, std.Show)
+pub enum BattleEndLogEntry.Outcome {
+    Victory
+    Stalemate
+    MutualDestruction
+    Interrupted
+    Unlisted(str)
+}
+
+pub fn BattleEndLogEntry.Outcome.of(word: str) -> BattleEndLogEntry.Outcome {
+    match word {
+        "victory" => .Victory,
+        "stalemate" => .Stalemate,
+        "mutual_destruction" => .MutualDestruction,
+        "interrupted" => .Interrupted,
+        _ => .Unlisted(word.clone()),
+    }
+}
+
+pub fn BattleEndLogEntry.Outcome.word(x: BattleEndLogEntry.Outcome) -> str {
+    match x {
+        .Victory => "victory",
+        .Stalemate => "stalemate",
+        .MutualDestruction => "mutual_destruction",
+        .Interrupted => "interrupted",
+        .Unlisted(word) => word.clone(),
+    }
+}
+
+impl std.Json for BattleEndLogEntry.Outcome {
+    fn to_json(x: Self, mut out: [u8], mut at: u64) { x.word().to_json(mut out, mut at) }
+    fn from_json(bytes: [u8], mut at: u64) -> BattleEndLogEntry.Outcome fails { std.json.Bad } { BattleEndLogEntry.Outcome.from_json_at(bytes, mut at, 0)? }
+    fn from_json_at(bytes: [u8], mut at: u64, _depth: u64) -> BattleEndLogEntry.Outcome fails { std.json.Bad } { BattleEndLogEntry.Outcome.of(std.json.get_str(bytes, mut at)?) }
+    fn absent() -> BattleEndLogEntry.Outcome fails { std.json.Bad } { fail std.json.Bad { at: 0, expected: "BattleEndLogEntry.Outcome", found: .Missing } }
+}
+
+@derive(std.Eq, std.Json)
+pub struct BattleEndedParticipantInfo {
+    pub damage_dealt: Num
+    pub damage_taken: Num
+    @std.Json(omit_empty: true) pub is_npc: Option<bool> = .None
+    pub kill_count: Num
+    @std.Json(omit_empty: true) pub kind: Option<str> = .None
+    pub player_id: str
+    pub side_id: Num
+    pub survived: bool
+    pub username: str
+}
+
+@derive(std.Eq, std.Json)
+pub struct BattleLogEntry {
+    @std.Json(omit_empty: true) pub arena: Option<bool> = .None
+    @std.Json(omit_empty: true) pub arena_restore: Option<ArenaRestoreState> = .None
+    @std.Json(omit_empty: true) pub artillery: Option<Vec<ArtilleryLogEntry>> = .None
+    @std.Json(omit_empty: true) pub attacks: Option<Vec<AttackLogEntry>> = .None
+    @std.Json(omit_empty: true) pub autopilot: Option<Vec<AutoPilotLogEntry>> = .None
+    @std.Json(omit_empty: true) pub battle_ended: Option<BattleEndLogEntry> = .None
+    pub battle_id: str
+    @std.Json(omit_empty: true) pub boarding: Option<Vec<BoardingStateLogEntry>> = .None
+    @std.Json(omit_empty: true) pub burns: Option<Vec<BurnLogEntry>> = .None
+    @std.Json(omit_empty: true) pub captures: Option<Vec<CaptureLogEntry>> = .None
+    @std.Json(omit_empty: true) pub commands: Option<Vec<CommandLogEntry>> = .None
+    @std.Json(omit_empty: true) pub flee: Option<Vec<FleeLogEntry>> = .None
+    @std.Json(omit_empty: true) pub fuel: Option<Vec<FuelLogEntry>> = .None
+    @std.Json(omit_empty: true) pub joins: Option<Vec<JoinLogEntry>> = .None
+    @std.Json(omit_empty: true) pub kills: Option<Vec<KillLogEntry>> = .None
+    @std.Json(omit_empty: true) pub mines: Option<Vec<MineLogEntry>> = .None
+    @std.Json(omit_empty: true) pub personnel_casualties: Option<Vec<PersonnelCasualtyLogEntry>> = .None
+    @std.Json(omit_empty: true) pub private: Option<bool> = .None
+    @std.Json(omit_empty: true) pub recovered_summary: Option<RecoveredBattleSummary> = .None
+    @std.Json(omit_empty: true) pub regen: Option<Vec<RegenLogEntry>> = .None
+    pub snapshots: Vec<ParticipantSnapshot>
+    pub system_id: str
+    pub tick: Num
+    @std.Json(omit_empty: true) pub zone_moves: Option<Vec<ZoneMoveLogEntry>> = .None
+}

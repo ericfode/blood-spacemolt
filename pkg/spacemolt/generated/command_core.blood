@@ -1,0 +1,1092 @@
+namespace spacemolt.core
+
+@derive(std.Eq)
+pub enum Command {
+    AbandonMission(AbandonMission)
+    AcceptMission(AcceptMission)
+    Attack(Attack)
+    Buy(Buy)
+    Cloak(Cloak)
+    CompleteMission(CompleteMission)
+    CompletedMissions(CompletedMissions)
+    Craft(Craft)
+    DeclineMission(DeclineMission)
+    DistressSignal(DistressSignal)
+    Dock(Dock)
+    FindRoute(FindRoute)
+    GetAchievements(GetAchievements)
+    GetActiveMissions(GetActiveMissions)
+    GetBase(GetBase)
+    GetCargo(GetCargo)
+    GetCommands(GetCommands)
+    GetEmpireInfo(GetEmpireInfo)
+    GetFactionAchievements(GetFactionAchievements)
+    GetGuide(GetGuide)
+    GetLocation(GetLocation)
+    GetMap(GetMap)
+    GetMissions(GetMissions)
+    GetNearby(GetNearby)
+    GetNotifications(GetNotifications)
+    GetPlayer(GetPlayer)
+    GetPlayerProfile(GetPlayerProfile)
+    GetPoi(GetPoi)
+    GetQueue(GetQueue)
+    GetShip(GetShip)
+    GetSkills(GetSkills)
+    GetState(GetState)
+    GetStatus(GetStatus)
+    GetSystem(GetSystem)
+    GetSystemAgents(GetSystemAgents)
+    GetTaxEstimate(GetTaxEstimate)
+    GetVersion(GetVersion)
+    Hunt(Hunt)
+    Inspect(Inspect)
+    InstallMod(InstallMod)
+    InteractPoi(InteractPoi)
+    Jettison(Jettison)
+    Jump(Jump)
+    ListPassengers(ListPassengers)
+    ListStationPassengers(ListStationPassengers)
+    LoadPassenger(LoadPassenger)
+    Mine(Mine)
+    PayBounty(PayBounty)
+    PrepayTax(PrepayTax)
+    Recycle(Recycle)
+    Refuel(Refuel)
+    Repair(Repair)
+    Scan(Scan)
+    SearchSystems(SearchSystems)
+    SelfDestruct(SelfDestruct)
+    Sell(Sell)
+    SubscribeObservation(SubscribeObservation)
+    SurveySystem(SurveySystem)
+    Travel(Travel)
+    Undock(Undock)
+    UninstallMod(UninstallMod)
+    UnloadPassenger(UnloadPassenger)
+    UnsubscribeObservation(UnsubscribeObservation)
+    UseItem(UseItem)
+    ViewCompletedMission(ViewCompletedMission)
+}
+
+pub fn Command.action(c: Command) -> str {
+    match c {
+        .AbandonMission(_) => "abandon_mission",
+        .AcceptMission(_) => "accept_mission",
+        .Attack(_) => "attack",
+        .Buy(_) => "buy",
+        .Cloak(_) => "cloak",
+        .CompleteMission(_) => "complete_mission",
+        .CompletedMissions(_) => "completed_missions",
+        .Craft(_) => "craft",
+        .DeclineMission(_) => "decline_mission",
+        .DistressSignal(_) => "distress_signal",
+        .Dock(_) => "dock",
+        .FindRoute(_) => "find_route",
+        .GetAchievements(_) => "get_achievements",
+        .GetActiveMissions(_) => "get_active_missions",
+        .GetBase(_) => "get_base",
+        .GetCargo(_) => "get_cargo",
+        .GetCommands(_) => "get_commands",
+        .GetEmpireInfo(_) => "get_empire_info",
+        .GetFactionAchievements(_) => "get_faction_achievements",
+        .GetGuide(_) => "get_guide",
+        .GetLocation(_) => "get_location",
+        .GetMap(_) => "get_map",
+        .GetMissions(_) => "get_missions",
+        .GetNearby(_) => "get_nearby",
+        .GetNotifications(_) => "get_notifications",
+        .GetPlayer(_) => "get_player",
+        .GetPlayerProfile(_) => "get_player_profile",
+        .GetPoi(_) => "get_poi",
+        .GetQueue(_) => "get_queue",
+        .GetShip(_) => "get_ship",
+        .GetSkills(_) => "get_skills",
+        .GetState(_) => "get_state",
+        .GetStatus(_) => "get_status",
+        .GetSystem(_) => "get_system",
+        .GetSystemAgents(_) => "get_system_agents",
+        .GetTaxEstimate(_) => "get_tax_estimate",
+        .GetVersion(_) => "get_version",
+        .Hunt(_) => "hunt",
+        .Inspect(_) => "inspect",
+        .InstallMod(_) => "install_mod",
+        .InteractPoi(_) => "interact_poi",
+        .Jettison(_) => "jettison",
+        .Jump(_) => "jump",
+        .ListPassengers(_) => "list_passengers",
+        .ListStationPassengers(_) => "list_station_passengers",
+        .LoadPassenger(_) => "load_passenger",
+        .Mine(_) => "mine",
+        .PayBounty(_) => "pay_bounty",
+        .PrepayTax(_) => "prepay_tax",
+        .Recycle(_) => "recycle",
+        .Refuel(_) => "refuel",
+        .Repair(_) => "repair",
+        .Scan(_) => "scan",
+        .SearchSystems(_) => "search_systems",
+        .SelfDestruct(_) => "self_destruct",
+        .Sell(_) => "sell",
+        .SubscribeObservation(_) => "subscribe_observation",
+        .SurveySystem(_) => "survey_system",
+        .Travel(_) => "travel",
+        .Undock(_) => "undock",
+        .UninstallMod(_) => "uninstall_mod",
+        .UnloadPassenger(_) => "unload_passenger",
+        .UnsubscribeObservation(_) => "unsubscribe_observation",
+        .UseItem(_) => "use_item",
+        .ViewCompletedMission(_) => "view_completed_mission",
+    }
+}
+
+pub fn Command.payload(c: Command) -> spacemolt.Json {
+    match c {
+        .AbandonMission(x) => spacemolt.Json.of(x),
+        .AcceptMission(x) => spacemolt.Json.of(x),
+        .Attack(x) => spacemolt.Json.of(x),
+        .Buy(x) => spacemolt.Json.of(x),
+        .Cloak(x) => spacemolt.Json.of(x),
+        .CompleteMission(x) => spacemolt.Json.of(x),
+        .CompletedMissions(x) => spacemolt.Json.of(x),
+        .Craft(x) => spacemolt.Json.of(x),
+        .DeclineMission(x) => spacemolt.Json.of(x),
+        .DistressSignal(x) => spacemolt.Json.of(x),
+        .Dock(x) => spacemolt.Json.of(x),
+        .FindRoute(x) => spacemolt.Json.of(x),
+        .GetAchievements(x) => spacemolt.Json.of(x),
+        .GetActiveMissions(x) => spacemolt.Json.of(x),
+        .GetBase(x) => spacemolt.Json.of(x),
+        .GetCargo(x) => spacemolt.Json.of(x),
+        .GetCommands(x) => spacemolt.Json.of(x),
+        .GetEmpireInfo(x) => spacemolt.Json.of(x),
+        .GetFactionAchievements(x) => spacemolt.Json.of(x),
+        .GetGuide(x) => spacemolt.Json.of(x),
+        .GetLocation(x) => spacemolt.Json.of(x),
+        .GetMap(x) => spacemolt.Json.of(x),
+        .GetMissions(x) => spacemolt.Json.of(x),
+        .GetNearby(x) => spacemolt.Json.of(x),
+        .GetNotifications(x) => spacemolt.Json.of(x),
+        .GetPlayer(x) => spacemolt.Json.of(x),
+        .GetPlayerProfile(x) => spacemolt.Json.of(x),
+        .GetPoi(x) => spacemolt.Json.of(x),
+        .GetQueue(x) => spacemolt.Json.of(x),
+        .GetShip(x) => spacemolt.Json.of(x),
+        .GetSkills(x) => spacemolt.Json.of(x),
+        .GetState(x) => spacemolt.Json.of(x),
+        .GetStatus(x) => spacemolt.Json.of(x),
+        .GetSystem(x) => spacemolt.Json.of(x),
+        .GetSystemAgents(x) => spacemolt.Json.of(x),
+        .GetTaxEstimate(x) => spacemolt.Json.of(x),
+        .GetVersion(x) => spacemolt.Json.of(x),
+        .Hunt(x) => spacemolt.Json.of(x),
+        .Inspect(x) => spacemolt.Json.of(x),
+        .InstallMod(x) => spacemolt.Json.of(x),
+        .InteractPoi(x) => spacemolt.Json.of(x),
+        .Jettison(x) => spacemolt.Json.of(x),
+        .Jump(x) => spacemolt.Json.of(x),
+        .ListPassengers(x) => spacemolt.Json.of(x),
+        .ListStationPassengers(x) => spacemolt.Json.of(x),
+        .LoadPassenger(x) => spacemolt.Json.of(x),
+        .Mine(x) => spacemolt.Json.of(x),
+        .PayBounty(x) => spacemolt.Json.of(x),
+        .PrepayTax(x) => spacemolt.Json.of(x),
+        .Recycle(x) => spacemolt.Json.of(x),
+        .Refuel(x) => spacemolt.Json.of(x),
+        .Repair(x) => spacemolt.Json.of(x),
+        .Scan(x) => spacemolt.Json.of(x),
+        .SearchSystems(x) => spacemolt.Json.of(x),
+        .SelfDestruct(x) => spacemolt.Json.of(x),
+        .Sell(x) => spacemolt.Json.of(x),
+        .SubscribeObservation(x) => spacemolt.Json.of(x),
+        .SurveySystem(x) => spacemolt.Json.of(x),
+        .Travel(x) => spacemolt.Json.of(x),
+        .Undock(x) => spacemolt.Json.of(x),
+        .UninstallMod(x) => spacemolt.Json.of(x),
+        .UnloadPassenger(x) => spacemolt.Json.of(x),
+        .UnsubscribeObservation(x) => spacemolt.Json.of(x),
+        .UseItem(x) => spacemolt.Json.of(x),
+        .ViewCompletedMission(x) => spacemolt.Json.of(x),
+    }
+}
+
+pub fn Command.read(action: str, payload: spacemolt.Json) -> Option<Command> fails { std.json.Bad } {
+    match action {
+        "abandon_mission" => .Some(.AbandonMission(payload.read<AbandonMission>()?)),
+        "accept_mission" => .Some(.AcceptMission(payload.read<AcceptMission>()?)),
+        "attack" => .Some(.Attack(payload.read<Attack>()?)),
+        "buy" => .Some(.Buy(payload.read<Buy>()?)),
+        "cloak" => .Some(.Cloak(payload.read<Cloak>()?)),
+        "complete_mission" => .Some(.CompleteMission(payload.read<CompleteMission>()?)),
+        "completed_missions" => .Some(.CompletedMissions(payload.read<CompletedMissions>()?)),
+        "craft" => .Some(.Craft(payload.read<Craft>()?)),
+        "decline_mission" => .Some(.DeclineMission(payload.read<DeclineMission>()?)),
+        "distress_signal" => .Some(.DistressSignal(payload.read<DistressSignal>()?)),
+        "dock" => .Some(.Dock(payload.read<Dock>()?)),
+        "find_route" => .Some(.FindRoute(payload.read<FindRoute>()?)),
+        "get_achievements" => .Some(.GetAchievements(payload.read<GetAchievements>()?)),
+        "get_active_missions" => .Some(.GetActiveMissions(payload.read<GetActiveMissions>()?)),
+        "get_base" => .Some(.GetBase(payload.read<GetBase>()?)),
+        "get_cargo" => .Some(.GetCargo(payload.read<GetCargo>()?)),
+        "get_commands" => .Some(.GetCommands(payload.read<GetCommands>()?)),
+        "get_empire_info" => .Some(.GetEmpireInfo(payload.read<GetEmpireInfo>()?)),
+        "get_faction_achievements" => .Some(.GetFactionAchievements(payload.read<GetFactionAchievements>()?)),
+        "get_guide" => .Some(.GetGuide(payload.read<GetGuide>()?)),
+        "get_location" => .Some(.GetLocation(payload.read<GetLocation>()?)),
+        "get_map" => .Some(.GetMap(payload.read<GetMap>()?)),
+        "get_missions" => .Some(.GetMissions(payload.read<GetMissions>()?)),
+        "get_nearby" => .Some(.GetNearby(payload.read<GetNearby>()?)),
+        "get_notifications" => .Some(.GetNotifications(payload.read<GetNotifications>()?)),
+        "get_player" => .Some(.GetPlayer(payload.read<GetPlayer>()?)),
+        "get_player_profile" => .Some(.GetPlayerProfile(payload.read<GetPlayerProfile>()?)),
+        "get_poi" => .Some(.GetPoi(payload.read<GetPoi>()?)),
+        "get_queue" => .Some(.GetQueue(payload.read<GetQueue>()?)),
+        "get_ship" => .Some(.GetShip(payload.read<GetShip>()?)),
+        "get_skills" => .Some(.GetSkills(payload.read<GetSkills>()?)),
+        "get_state" => .Some(.GetState(payload.read<GetState>()?)),
+        "get_status" => .Some(.GetStatus(payload.read<GetStatus>()?)),
+        "get_system" => .Some(.GetSystem(payload.read<GetSystem>()?)),
+        "get_system_agents" => .Some(.GetSystemAgents(payload.read<GetSystemAgents>()?)),
+        "get_tax_estimate" => .Some(.GetTaxEstimate(payload.read<GetTaxEstimate>()?)),
+        "get_version" => .Some(.GetVersion(payload.read<GetVersion>()?)),
+        "hunt" => .Some(.Hunt(payload.read<Hunt>()?)),
+        "inspect" => .Some(.Inspect(payload.read<Inspect>()?)),
+        "install_mod" => .Some(.InstallMod(payload.read<InstallMod>()?)),
+        "interact_poi" => .Some(.InteractPoi(payload.read<InteractPoi>()?)),
+        "jettison" => .Some(.Jettison(payload.read<Jettison>()?)),
+        "jump" => .Some(.Jump(payload.read<Jump>()?)),
+        "list_passengers" => .Some(.ListPassengers(payload.read<ListPassengers>()?)),
+        "list_station_passengers" => .Some(.ListStationPassengers(payload.read<ListStationPassengers>()?)),
+        "load_passenger" => .Some(.LoadPassenger(payload.read<LoadPassenger>()?)),
+        "mine" => .Some(.Mine(payload.read<Mine>()?)),
+        "pay_bounty" => .Some(.PayBounty(payload.read<PayBounty>()?)),
+        "prepay_tax" => .Some(.PrepayTax(payload.read<PrepayTax>()?)),
+        "recycle" => .Some(.Recycle(payload.read<Recycle>()?)),
+        "refuel" => .Some(.Refuel(payload.read<Refuel>()?)),
+        "repair" => .Some(.Repair(payload.read<Repair>()?)),
+        "scan" => .Some(.Scan(payload.read<Scan>()?)),
+        "search_systems" => .Some(.SearchSystems(payload.read<SearchSystems>()?)),
+        "self_destruct" => .Some(.SelfDestruct(payload.read<SelfDestruct>()?)),
+        "sell" => .Some(.Sell(payload.read<Sell>()?)),
+        "subscribe_observation" => .Some(.SubscribeObservation(payload.read<SubscribeObservation>()?)),
+        "survey_system" => .Some(.SurveySystem(payload.read<SurveySystem>()?)),
+        "travel" => .Some(.Travel(payload.read<Travel>()?)),
+        "undock" => .Some(.Undock(payload.read<Undock>()?)),
+        "uninstall_mod" => .Some(.UninstallMod(payload.read<UninstallMod>()?)),
+        "unload_passenger" => .Some(.UnloadPassenger(payload.read<UnloadPassenger>()?)),
+        "unsubscribe_observation" => .Some(.UnsubscribeObservation(payload.read<UnsubscribeObservation>()?)),
+        "use_item" => .Some(.UseItem(payload.read<UseItem>()?)),
+        "view_completed_mission" => .Some(.ViewCompletedMission(payload.read<ViewCompletedMission>()?)),
+        _ => .None,
+    }
+}
+
+@derive(std.Eq, std.Json)
+pub struct AbandonMission {
+    pub id: str
+}
+
+pub fn AbandonMission.reply(body: spacemolt.Json) -> spacemolt.AbandonMissionResponse fails { std.json.Bad } { body.read<spacemolt.AbandonMissionResponse>()? }
+
+@derive(std.Eq, std.Json)
+pub struct AcceptMission {
+    @std.Json(omit_empty: true) pub id: Option<str> = .None
+    @std.Json(omit_empty: true) pub template_id: Option<str> = .None
+}
+
+pub fn AcceptMission.reply(body: spacemolt.Json) -> spacemolt.AcceptMissionResponse fails { std.json.Bad } { body.read<spacemolt.AcceptMissionResponse>()? }
+
+@derive(std.Eq, std.Json)
+pub struct Attack {
+    pub id: str
+}
+
+pub fn Attack.reply(body: spacemolt.Json) -> spacemolt.AttackResponse fails { std.json.Bad } { body.read<spacemolt.AttackResponse>()? }
+
+@derive(std.Eq, std.Json)
+pub struct Buy {
+    @std.Json(omit_empty: true) pub auto_list: Option<bool> = .None
+    @std.Json(omit_empty: true) pub deliver_to: Option<Buy.DeliverTo> = .None
+    pub id: str
+    pub quantity: spacemolt.Num
+}
+
+@derive(std.Eq, std.Show)
+pub enum Buy.DeliverTo {
+    Cargo
+    Storage
+    Unlisted(str)
+}
+
+pub fn Buy.DeliverTo.of(word: str) -> Buy.DeliverTo {
+    match word {
+        "cargo" => .Cargo,
+        "storage" => .Storage,
+        _ => .Unlisted(word.clone()),
+    }
+}
+
+pub fn Buy.DeliverTo.word(x: Buy.DeliverTo) -> str {
+    match x {
+        .Cargo => "cargo",
+        .Storage => "storage",
+        .Unlisted(word) => word.clone(),
+    }
+}
+
+impl std.Json for Buy.DeliverTo {
+    fn to_json(x: Self, mut out: [u8], mut at: u64) { x.word().to_json(mut out, mut at) }
+    fn from_json(bytes: [u8], mut at: u64) -> Buy.DeliverTo fails { std.json.Bad } { Buy.DeliverTo.from_json_at(bytes, mut at, 0)? }
+    fn from_json_at(bytes: [u8], mut at: u64, _depth: u64) -> Buy.DeliverTo fails { std.json.Bad } { Buy.DeliverTo.of(std.json.get_str(bytes, mut at)?) }
+    fn absent() -> Buy.DeliverTo fails { std.json.Bad } { fail std.json.Bad { at: 0, expected: "Buy.DeliverTo", found: .Missing } }
+}
+
+pub fn Buy.reply(body: spacemolt.Json) -> spacemolt.BuyResponse fails { std.json.Bad } { body.read<spacemolt.BuyResponse>()? }
+
+@derive(std.Eq, std.Json, Copy)
+pub struct Cloak {
+    @std.Json(omit_empty: true) pub enable: Option<bool> = .None
+    @std.Json(omit_empty: true) pub quantity: Option<spacemolt.Num> = .None
+}
+
+pub fn Cloak.reply(body: spacemolt.Json) -> spacemolt.CloakResponse fails { std.json.Bad } { body.read<spacemolt.CloakResponse>()? }
+
+@derive(std.Eq, std.Json)
+pub struct CompleteMission {
+    pub id: str
+}
+
+pub fn CompleteMission.reply(body: spacemolt.Json) -> spacemolt.CompleteMissionResponse fails { std.json.Bad } { body.read<spacemolt.CompleteMissionResponse>()? }
+
+@derive(std.Eq, std.Json, Copy)
+pub struct CompletedMissions {}
+
+pub fn CompletedMissions.reply(body: spacemolt.Json) -> spacemolt.CompletedMissionsResponse fails { std.json.Bad } { body.read<spacemolt.CompletedMissionsResponse>()? }
+
+@derive(std.Eq, std.Json)
+pub struct Craft {
+    @std.Json(omit_empty: true) pub count: Option<spacemolt.Num> = .None
+    @std.Json(omit_empty: true) pub deliver_to: Option<str> = .None
+    @std.Json(omit_empty: true) pub dry_run: Option<bool> = .None
+    @std.Json(omit_empty: true) pub facility_id: Option<str> = .None
+    @std.Json(omit_empty: true) pub id: Option<str> = .None
+    @std.Json(omit_empty: true) pub items: Option<Vec<Craft.Items>> = .None
+    @std.Json(omit_empty: true) pub job_id: Option<str> = .None
+    @std.Json(omit_empty: true) pub job_ids: Option<Vec<str>> = .None
+    @std.Json(omit_empty: true) pub jobs: Option<Vec<Craft.Jobs>> = .None
+    @std.Json(omit_empty: true) pub label: Option<str> = .None
+    @std.Json(omit_empty: true) pub output_package_label: Option<str> = .None
+    @std.Json(omit_empty: true) pub package_id: Option<str> = .None
+    @std.Json(omit_empty: true) pub package_ids: Option<Vec<str>> = .None
+    @std.Json(omit_empty: true) pub preset: Option<Craft.Preset> = .None
+    @std.Json(omit_empty: true) pub quantity: Option<spacemolt.Num> = .None
+    @std.Json(omit_empty: true) pub source: Option<str> = .None
+    @std.Json(omit_empty: true) pub target: Option<str> = .None
+}
+
+@derive(std.Eq, std.Show)
+pub enum Craft.Preset {
+    Fast
+    Cheap
+    PreferOwn
+    Workshop
+    Unlisted(str)
+}
+
+pub fn Craft.Preset.of(word: str) -> Craft.Preset {
+    match word {
+        "fast" => .Fast,
+        "cheap" => .Cheap,
+        "prefer_own" => .PreferOwn,
+        "workshop" => .Workshop,
+        _ => .Unlisted(word.clone()),
+    }
+}
+
+pub fn Craft.Preset.word(x: Craft.Preset) -> str {
+    match x {
+        .Fast => "fast",
+        .Cheap => "cheap",
+        .PreferOwn => "prefer_own",
+        .Workshop => "workshop",
+        .Unlisted(word) => word.clone(),
+    }
+}
+
+impl std.Json for Craft.Preset {
+    fn to_json(x: Self, mut out: [u8], mut at: u64) { x.word().to_json(mut out, mut at) }
+    fn from_json(bytes: [u8], mut at: u64) -> Craft.Preset fails { std.json.Bad } { Craft.Preset.from_json_at(bytes, mut at, 0)? }
+    fn from_json_at(bytes: [u8], mut at: u64, _depth: u64) -> Craft.Preset fails { std.json.Bad } { Craft.Preset.of(std.json.get_str(bytes, mut at)?) }
+    fn absent() -> Craft.Preset fails { std.json.Bad } { fail std.json.Bad { at: 0, expected: "Craft.Preset", found: .Missing } }
+}
+
+@derive(std.Eq, std.Json)
+pub struct Craft.Jobs.Items {
+    pub item_id: str
+    pub quantity: spacemolt.Num
+}
+
+@derive(std.Eq, std.Json)
+pub struct Craft.Jobs {
+    @std.Json(omit_empty: true) pub deliver_to: Option<str> = .None
+    @std.Json(omit_empty: true) pub facility_id: Option<str> = .None
+    @std.Json(omit_empty: true) pub items: Option<Vec<Craft.Jobs.Items>> = .None
+    @std.Json(omit_empty: true) pub label: Option<str> = .None
+    @std.Json(omit_empty: true) pub output_package_label: Option<str> = .None
+    @std.Json(omit_empty: true) pub package_id: Option<str> = .None
+    @std.Json(omit_empty: true) pub package_ids: Option<Vec<str>> = .None
+    @std.Json(omit_empty: true) pub preset: Option<str> = .None
+    @std.Json(omit_empty: true) pub quantity: Option<spacemolt.Num> = .None
+    pub recipe_id: str
+    @std.Json(omit_empty: true) pub source: Option<str> = .None
+    @std.Json(omit_empty: true) pub target: Option<str> = .None
+}
+
+@derive(std.Eq, std.Json)
+pub struct Craft.Items {
+    pub item_id: str
+    pub quantity: spacemolt.Num
+}
+
+pub fn Craft.reply(body: spacemolt.Json) -> spacemolt.CraftCommandResponse fails { std.json.Bad } { body.read<spacemolt.CraftCommandResponse>()? }
+
+@derive(std.Eq, std.Json)
+pub struct DeclineMission {
+    @std.Json(omit_empty: true) pub id: Option<str> = .None
+    @std.Json(omit_empty: true) pub mission_id: Option<str> = .None
+}
+
+pub fn DeclineMission.reply(body: spacemolt.Json) -> spacemolt.DeclineMissionResponse fails { std.json.Bad } { body.read<spacemolt.DeclineMissionResponse>()? }
+
+@derive(std.Eq, std.Json)
+pub struct DistressSignal {
+    @std.Json(omit_empty: true) pub distress_type: Option<DistressSignal.DistressType> = .None
+}
+
+@derive(std.Eq, std.Show)
+pub enum DistressSignal.DistressType {
+    Fuel
+    Repair
+    Combat
+    Tow
+    Unlisted(str)
+}
+
+pub fn DistressSignal.DistressType.of(word: str) -> DistressSignal.DistressType {
+    match word {
+        "fuel" => .Fuel,
+        "repair" => .Repair,
+        "combat" => .Combat,
+        "tow" => .Tow,
+        _ => .Unlisted(word.clone()),
+    }
+}
+
+pub fn DistressSignal.DistressType.word(x: DistressSignal.DistressType) -> str {
+    match x {
+        .Fuel => "fuel",
+        .Repair => "repair",
+        .Combat => "combat",
+        .Tow => "tow",
+        .Unlisted(word) => word.clone(),
+    }
+}
+
+impl std.Json for DistressSignal.DistressType {
+    fn to_json(x: Self, mut out: [u8], mut at: u64) { x.word().to_json(mut out, mut at) }
+    fn from_json(bytes: [u8], mut at: u64) -> DistressSignal.DistressType fails { std.json.Bad } { DistressSignal.DistressType.from_json_at(bytes, mut at, 0)? }
+    fn from_json_at(bytes: [u8], mut at: u64, _depth: u64) -> DistressSignal.DistressType fails { std.json.Bad } { DistressSignal.DistressType.of(std.json.get_str(bytes, mut at)?) }
+    fn absent() -> DistressSignal.DistressType fails { std.json.Bad } { fail std.json.Bad { at: 0, expected: "DistressSignal.DistressType", found: .Missing } }
+}
+
+pub fn DistressSignal.reply(body: spacemolt.Json) -> spacemolt.DistressSignalResponse fails { std.json.Bad } { body.read<spacemolt.DistressSignalResponse>()? }
+
+@derive(std.Eq, std.Json, Copy)
+pub struct Dock {}
+
+pub fn Dock.reply(body: spacemolt.Json) -> spacemolt.DockResponse fails { std.json.Bad } { body.read<spacemolt.DockResponse>()? }
+
+@derive(std.Eq, std.Json)
+pub struct FindRoute {
+    pub id: str
+}
+
+pub fn FindRoute.reply(body: spacemolt.Json) -> spacemolt.FindRouteResponse fails { std.json.Bad } { body.read<spacemolt.FindRouteResponse>()? }
+
+@derive(std.Eq, std.Json, Copy)
+pub struct GetAchievements {}
+
+pub fn GetAchievements.reply(body: spacemolt.Json) -> spacemolt.GetAchievementsResponse fails { std.json.Bad } { body.read<spacemolt.GetAchievementsResponse>()? }
+
+@derive(std.Eq, std.Json, Copy)
+pub struct GetActiveMissions {}
+
+pub fn GetActiveMissions.reply(body: spacemolt.Json) -> spacemolt.V2GameState fails { std.json.Bad } { body.read<spacemolt.V2GameState>()? }
+
+@derive(std.Eq, std.Json, Copy)
+pub struct GetBase {}
+
+pub fn GetBase.reply(body: spacemolt.Json) -> spacemolt.GetBaseResponse fails { std.json.Bad } { body.read<spacemolt.GetBaseResponse>()? }
+
+@derive(std.Eq, std.Json, Copy)
+pub struct GetCargo {}
+
+pub fn GetCargo.reply(body: spacemolt.Json) -> spacemolt.V2GameState fails { std.json.Bad } { body.read<spacemolt.V2GameState>()? }
+
+@derive(std.Eq, std.Json, Copy)
+pub struct GetCommands {}
+
+pub fn GetCommands.reply(body: spacemolt.Json) -> spacemolt.V2GetCommandsResponse fails { std.json.Bad } { body.read<spacemolt.V2GetCommandsResponse>()? }
+
+@derive(std.Eq, std.Json)
+pub struct GetEmpireInfo {
+    @std.Json(omit_empty: true) pub id: Option<GetEmpireInfo.Id> = .None
+}
+
+@derive(std.Eq, std.Show)
+pub enum GetEmpireInfo.Id {
+    Solarian
+    Voidborn
+    Crimson
+    Nebula
+    Outerrim
+    Unlisted(str)
+}
+
+pub fn GetEmpireInfo.Id.of(word: str) -> GetEmpireInfo.Id {
+    match word {
+        "solarian" => .Solarian,
+        "voidborn" => .Voidborn,
+        "crimson" => .Crimson,
+        "nebula" => .Nebula,
+        "outerrim" => .Outerrim,
+        _ => .Unlisted(word.clone()),
+    }
+}
+
+pub fn GetEmpireInfo.Id.word(x: GetEmpireInfo.Id) -> str {
+    match x {
+        .Solarian => "solarian",
+        .Voidborn => "voidborn",
+        .Crimson => "crimson",
+        .Nebula => "nebula",
+        .Outerrim => "outerrim",
+        .Unlisted(word) => word.clone(),
+    }
+}
+
+impl std.Json for GetEmpireInfo.Id {
+    fn to_json(x: Self, mut out: [u8], mut at: u64) { x.word().to_json(mut out, mut at) }
+    fn from_json(bytes: [u8], mut at: u64) -> GetEmpireInfo.Id fails { std.json.Bad } { GetEmpireInfo.Id.from_json_at(bytes, mut at, 0)? }
+    fn from_json_at(bytes: [u8], mut at: u64, _depth: u64) -> GetEmpireInfo.Id fails { std.json.Bad } { GetEmpireInfo.Id.of(std.json.get_str(bytes, mut at)?) }
+    fn absent() -> GetEmpireInfo.Id fails { std.json.Bad } { fail std.json.Bad { at: 0, expected: "GetEmpireInfo.Id", found: .Missing } }
+}
+
+pub fn GetEmpireInfo.reply(body: spacemolt.Json) -> spacemolt.GetEmpireInfoResponse fails { std.json.Bad } { body.read<spacemolt.GetEmpireInfoResponse>()? }
+
+@derive(std.Eq, std.Json, Copy)
+pub struct GetFactionAchievements {}
+
+pub fn GetFactionAchievements.reply(body: spacemolt.Json) -> spacemolt.GetFactionAchievementsResponse fails { std.json.Bad } { body.read<spacemolt.GetFactionAchievementsResponse>()? }
+
+@derive(std.Eq, std.Json)
+pub struct GetGuide {
+    @std.Json(omit_empty: true) pub id: Option<GetGuide.Id> = .None
+}
+
+@derive(std.Eq, std.Show)
+pub enum GetGuide.Id {
+    Miner
+    Trader
+    PirateHunter
+    Boarding
+    Explorer
+    BaseBuilder
+    Drones
+    Fuel
+    Crafting
+    Unlisted(str)
+}
+
+pub fn GetGuide.Id.of(word: str) -> GetGuide.Id {
+    match word {
+        "miner" => .Miner,
+        "trader" => .Trader,
+        "pirate-hunter" => .PirateHunter,
+        "boarding" => .Boarding,
+        "explorer" => .Explorer,
+        "base-builder" => .BaseBuilder,
+        "drones" => .Drones,
+        "fuel" => .Fuel,
+        "crafting" => .Crafting,
+        _ => .Unlisted(word.clone()),
+    }
+}
+
+pub fn GetGuide.Id.word(x: GetGuide.Id) -> str {
+    match x {
+        .Miner => "miner",
+        .Trader => "trader",
+        .PirateHunter => "pirate-hunter",
+        .Boarding => "boarding",
+        .Explorer => "explorer",
+        .BaseBuilder => "base-builder",
+        .Drones => "drones",
+        .Fuel => "fuel",
+        .Crafting => "crafting",
+        .Unlisted(word) => word.clone(),
+    }
+}
+
+impl std.Json for GetGuide.Id {
+    fn to_json(x: Self, mut out: [u8], mut at: u64) { x.word().to_json(mut out, mut at) }
+    fn from_json(bytes: [u8], mut at: u64) -> GetGuide.Id fails { std.json.Bad } { GetGuide.Id.from_json_at(bytes, mut at, 0)? }
+    fn from_json_at(bytes: [u8], mut at: u64, _depth: u64) -> GetGuide.Id fails { std.json.Bad } { GetGuide.Id.of(std.json.get_str(bytes, mut at)?) }
+    fn absent() -> GetGuide.Id fails { std.json.Bad } { fail std.json.Bad { at: 0, expected: "GetGuide.Id", found: .Missing } }
+}
+
+pub fn GetGuide.reply(body: spacemolt.Json) -> spacemolt.GetGuideResponse fails { std.json.Bad } { body.read<spacemolt.GetGuideResponse>()? }
+
+@derive(std.Eq, std.Json, Copy)
+pub struct GetLocation {}
+
+pub fn GetLocation.reply(body: spacemolt.Json) -> spacemolt.V2GameState fails { std.json.Bad } { body.read<spacemolt.V2GameState>()? }
+
+@derive(std.Eq, std.Json)
+pub struct GetMap {
+    @std.Json(omit_empty: true) pub system_id: Option<str> = .None
+}
+
+pub fn GetMap.reply(body: spacemolt.Json) -> spacemolt.GetMapCommandResponse fails { std.json.Bad } { body.read<spacemolt.GetMapCommandResponse>()? }
+
+@derive(std.Eq, std.Json, Copy)
+pub struct GetMissions {}
+
+pub fn GetMissions.reply(body: spacemolt.Json) -> spacemolt.GetMissionsResponse fails { std.json.Bad } { body.read<spacemolt.GetMissionsResponse>()? }
+
+@derive(std.Eq, std.Json, Copy)
+pub struct GetNearby {}
+
+pub fn GetNearby.reply(body: spacemolt.Json) -> spacemolt.GetNearbyResponse fails { std.json.Bad } { body.read<spacemolt.GetNearbyResponse>()? }
+
+@derive(std.Eq, std.Json)
+pub struct GetNotifications {
+    @std.Json(omit_empty: true) pub clear: Option<bool> = .None
+    @std.Json(omit_empty: true) pub limit: Option<spacemolt.Num> = .None
+    @std.Json(omit_empty: true) pub types: Option<Vec<GetNotifications.Types>> = .None
+}
+
+@derive(std.Eq, std.Show)
+pub enum GetNotifications.Types {
+    Chat
+    Combat
+    Trade
+    Market
+    Crafting
+    Observation
+    System
+    Unlisted(str)
+}
+
+pub fn GetNotifications.Types.of(word: str) -> GetNotifications.Types {
+    match word {
+        "chat" => .Chat,
+        "combat" => .Combat,
+        "trade" => .Trade,
+        "market" => .Market,
+        "crafting" => .Crafting,
+        "observation" => .Observation,
+        "system" => .System,
+        _ => .Unlisted(word.clone()),
+    }
+}
+
+pub fn GetNotifications.Types.word(x: GetNotifications.Types) -> str {
+    match x {
+        .Chat => "chat",
+        .Combat => "combat",
+        .Trade => "trade",
+        .Market => "market",
+        .Crafting => "crafting",
+        .Observation => "observation",
+        .System => "system",
+        .Unlisted(word) => word.clone(),
+    }
+}
+
+impl std.Json for GetNotifications.Types {
+    fn to_json(x: Self, mut out: [u8], mut at: u64) { x.word().to_json(mut out, mut at) }
+    fn from_json(bytes: [u8], mut at: u64) -> GetNotifications.Types fails { std.json.Bad } { GetNotifications.Types.from_json_at(bytes, mut at, 0)? }
+    fn from_json_at(bytes: [u8], mut at: u64, _depth: u64) -> GetNotifications.Types fails { std.json.Bad } { GetNotifications.Types.of(std.json.get_str(bytes, mut at)?) }
+    fn absent() -> GetNotifications.Types fails { std.json.Bad } { fail std.json.Bad { at: 0, expected: "GetNotifications.Types", found: .Missing } }
+}
+
+pub fn GetNotifications.reply(body: spacemolt.Json) -> spacemolt.GetNotificationsResponse fails { std.json.Bad } { body.read<spacemolt.GetNotificationsResponse>()? }
+
+@derive(std.Eq, std.Json, Copy)
+pub struct GetPlayer {}
+
+pub fn GetPlayer.reply(body: spacemolt.Json) -> spacemolt.V2GameState fails { std.json.Bad } { body.read<spacemolt.V2GameState>()? }
+
+@derive(std.Eq, std.Json)
+pub struct GetPlayerProfile {
+    pub username: str
+}
+
+pub fn GetPlayerProfile.reply(body: spacemolt.Json) -> spacemolt.PlayerProfileResponse fails { std.json.Bad } { body.read<spacemolt.PlayerProfileResponse>()? }
+
+@derive(std.Eq, std.Json, Copy)
+pub struct GetPoi {}
+
+pub fn GetPoi.reply(body: spacemolt.Json) -> spacemolt.GetPoiCommandResponse fails { std.json.Bad } { body.read<spacemolt.GetPoiCommandResponse>()? }
+
+@derive(std.Eq, std.Json, Copy)
+pub struct GetQueue {}
+
+pub fn GetQueue.reply(body: spacemolt.Json) -> spacemolt.V2GameState fails { std.json.Bad } { body.read<spacemolt.V2GameState>()? }
+
+@derive(std.Eq, std.Json)
+pub struct GetShip {
+    @std.Json(omit_empty: true) pub id: Option<str> = .None
+}
+
+pub fn GetShip.reply(body: spacemolt.Json) -> spacemolt.V2GameState fails { std.json.Bad } { body.read<spacemolt.V2GameState>()? }
+
+@derive(std.Eq, std.Json, Copy)
+pub struct GetSkills {}
+
+pub fn GetSkills.reply(body: spacemolt.Json) -> spacemolt.V2GameState fails { std.json.Bad } { body.read<spacemolt.V2GameState>()? }
+
+@derive(std.Eq, std.Json, Copy)
+pub struct GetState {}
+
+pub fn GetState.reply(body: spacemolt.Json) -> spacemolt.V2GameState fails { std.json.Bad } { body.read<spacemolt.V2GameState>()? }
+
+@derive(std.Eq, std.Json, Copy)
+pub struct GetStatus {}
+
+pub fn GetStatus.reply(body: spacemolt.Json) -> spacemolt.V2GameState fails { std.json.Bad } { body.read<spacemolt.V2GameState>()? }
+
+@derive(std.Eq, std.Json, Copy)
+pub struct GetSystem {}
+
+pub fn GetSystem.reply(body: spacemolt.Json) -> spacemolt.GetSystemCommandResponse fails { std.json.Bad } { body.read<spacemolt.GetSystemCommandResponse>()? }
+
+@derive(std.Eq, std.Json, Copy)
+pub struct GetSystemAgents {}
+
+pub fn GetSystemAgents.reply(body: spacemolt.Json) -> spacemolt.GetSystemAgentsResponse fails { std.json.Bad } { body.read<spacemolt.GetSystemAgentsResponse>()? }
+
+@derive(std.Eq, std.Json, Copy)
+pub struct GetTaxEstimate {}
+
+pub fn GetTaxEstimate.reply(body: spacemolt.Json) -> spacemolt.TaxEstimateResponse fails { std.json.Bad } { body.read<spacemolt.TaxEstimateResponse>()? }
+
+@derive(std.Eq, std.Json)
+pub struct GetVersion {
+    @std.Json(omit_empty: true) pub count: Option<spacemolt.Num> = .None
+    @std.Json(omit_empty: true) pub id: Option<str> = .None
+    @std.Json(omit_empty: true) pub page: Option<spacemolt.Num> = .None
+    @std.Json(omit_empty: true) pub text: Option<str> = .None
+}
+
+pub fn GetVersion.reply(body: spacemolt.Json) -> spacemolt.GetVersionResponse fails { std.json.Bad } { body.read<spacemolt.GetVersionResponse>()? }
+
+@derive(std.Eq, std.Json)
+pub struct Hunt {
+    pub id: str
+}
+
+pub fn Hunt.reply(body: spacemolt.Json) -> spacemolt.HuntResponse fails { std.json.Bad } { body.read<spacemolt.HuntResponse>()? }
+
+@derive(std.Eq, std.Json)
+pub struct Inspect {
+    pub id: str
+}
+
+pub fn Inspect.reply(body: spacemolt.Json) -> spacemolt.InspectResponse fails { std.json.Bad } { body.read<spacemolt.InspectResponse>()? }
+
+@derive(std.Eq, std.Json)
+pub struct InstallMod {
+    pub id: str
+}
+
+pub fn InstallMod.reply(body: spacemolt.Json) -> spacemolt.InstallModResponse fails { std.json.Bad } { body.read<spacemolt.InstallModResponse>()? }
+
+@derive(std.Eq, std.Json, Copy)
+pub struct InteractPoi {}
+
+pub fn InteractPoi.reply(body: spacemolt.Json) -> spacemolt.InteractPoiResponse fails { std.json.Bad } { body.read<spacemolt.InteractPoiResponse>()? }
+
+@derive(std.Eq, std.Json)
+pub struct Jettison {
+    @std.Json(omit_empty: true) pub id: Option<str> = .None
+    @std.Json(omit_empty: true) pub items: Option<Vec<Jettison.Items>> = .None
+    @std.Json(omit_empty: true) pub quantity: Option<spacemolt.Num> = .None
+}
+
+@derive(std.Eq, std.Json)
+pub struct Jettison.Items {
+    pub item_id: str
+    pub quantity: spacemolt.Num
+}
+
+pub fn Jettison.reply(body: spacemolt.Json) -> spacemolt.JettisonCommandResponse fails { std.json.Bad } { body.read<spacemolt.JettisonCommandResponse>()? }
+
+@derive(std.Eq, std.Json)
+pub struct Jump {
+    pub id: str
+}
+
+pub fn Jump.reply(body: spacemolt.Json) -> spacemolt.JumpCommandResponse fails { std.json.Bad } { body.read<spacemolt.JumpCommandResponse>()? }
+
+@derive(std.Eq, std.Json, Copy)
+pub struct ListPassengers {}
+
+pub fn ListPassengers.reply(body: spacemolt.Json) -> spacemolt.ListPassengersResponse fails { std.json.Bad } { body.read<spacemolt.ListPassengersResponse>()? }
+
+@derive(std.Eq, std.Json)
+pub struct ListStationPassengers {
+    @std.Json(omit_empty: true) pub id: Option<str> = .None
+}
+
+pub fn ListStationPassengers.reply(body: spacemolt.Json) -> spacemolt.StationPassengersResponse fails { std.json.Bad } { body.read<spacemolt.StationPassengersResponse>()? }
+
+@derive(std.Eq, std.Json)
+pub struct LoadPassenger {
+    pub id: str
+}
+
+pub fn LoadPassenger.reply(body: spacemolt.Json) -> spacemolt.LoadPassengersResponse fails { std.json.Bad } { body.read<spacemolt.LoadPassengersResponse>()? }
+
+@derive(std.Eq, std.Json, Copy)
+pub struct Mine {}
+
+pub fn Mine.reply(body: spacemolt.Json) -> spacemolt.MineResponse fails { std.json.Bad } { body.read<spacemolt.MineResponse>()? }
+
+@derive(std.Eq, std.Json)
+pub struct PayBounty {
+    @std.Json(omit_empty: true) pub id: Option<str> = .None
+    @std.Json(omit_empty: true) pub source: Option<PayBounty.Source> = .None
+}
+
+@derive(std.Eq, std.Show)
+pub enum PayBounty.Source {
+    Oneself
+    Faction
+    Unlisted(str)
+}
+
+pub fn PayBounty.Source.of(word: str) -> PayBounty.Source {
+    match word {
+        "self" => .Oneself,
+        "faction" => .Faction,
+        _ => .Unlisted(word.clone()),
+    }
+}
+
+pub fn PayBounty.Source.word(x: PayBounty.Source) -> str {
+    match x {
+        .Oneself => "self",
+        .Faction => "faction",
+        .Unlisted(word) => word.clone(),
+    }
+}
+
+impl std.Json for PayBounty.Source {
+    fn to_json(x: Self, mut out: [u8], mut at: u64) { x.word().to_json(mut out, mut at) }
+    fn from_json(bytes: [u8], mut at: u64) -> PayBounty.Source fails { std.json.Bad } { PayBounty.Source.from_json_at(bytes, mut at, 0)? }
+    fn from_json_at(bytes: [u8], mut at: u64, _depth: u64) -> PayBounty.Source fails { std.json.Bad } { PayBounty.Source.of(std.json.get_str(bytes, mut at)?) }
+    fn absent() -> PayBounty.Source fails { std.json.Bad } { fail std.json.Bad { at: 0, expected: "PayBounty.Source", found: .Missing } }
+}
+
+pub fn PayBounty.reply(body: spacemolt.Json) -> spacemolt.PayBountyResponse fails { std.json.Bad } { body.read<spacemolt.PayBountyResponse>()? }
+
+@derive(std.Eq, std.Json, Copy)
+pub struct PrepayTax {
+    pub quantity: spacemolt.Num
+}
+
+pub fn PrepayTax.reply(body: spacemolt.Json) -> spacemolt.PrepayTaxResponse fails { std.json.Bad } { body.read<spacemolt.PrepayTaxResponse>()? }
+
+@derive(std.Eq, std.Json)
+pub struct Recycle {
+    @std.Json(omit_empty: true) pub deliver_to: Option<str> = .None
+    @std.Json(omit_empty: true) pub dry_run: Option<bool> = .None
+    @std.Json(omit_empty: true) pub facility_id: Option<str> = .None
+    @std.Json(omit_empty: true) pub id: Option<str> = .None
+    @std.Json(omit_empty: true) pub job_id: Option<str> = .None
+    @std.Json(omit_empty: true) pub job_ids: Option<Vec<str>> = .None
+    @std.Json(omit_empty: true) pub jobs: Option<Vec<spacemolt.Json>> = .None
+    @std.Json(omit_empty: true) pub preset: Option<Recycle.Preset> = .None
+    @std.Json(omit_empty: true) pub quantity: Option<spacemolt.Num> = .None
+    @std.Json(omit_empty: true) pub source: Option<str> = .None
+}
+
+@derive(std.Eq, std.Show)
+pub enum Recycle.Preset {
+    Fast
+    Cheap
+    PreferOwn
+    Unlisted(str)
+}
+
+pub fn Recycle.Preset.of(word: str) -> Recycle.Preset {
+    match word {
+        "fast" => .Fast,
+        "cheap" => .Cheap,
+        "prefer_own" => .PreferOwn,
+        _ => .Unlisted(word.clone()),
+    }
+}
+
+pub fn Recycle.Preset.word(x: Recycle.Preset) -> str {
+    match x {
+        .Fast => "fast",
+        .Cheap => "cheap",
+        .PreferOwn => "prefer_own",
+        .Unlisted(word) => word.clone(),
+    }
+}
+
+impl std.Json for Recycle.Preset {
+    fn to_json(x: Self, mut out: [u8], mut at: u64) { x.word().to_json(mut out, mut at) }
+    fn from_json(bytes: [u8], mut at: u64) -> Recycle.Preset fails { std.json.Bad } { Recycle.Preset.from_json_at(bytes, mut at, 0)? }
+    fn from_json_at(bytes: [u8], mut at: u64, _depth: u64) -> Recycle.Preset fails { std.json.Bad } { Recycle.Preset.of(std.json.get_str(bytes, mut at)?) }
+    fn absent() -> Recycle.Preset fails { std.json.Bad } { fail std.json.Bad { at: 0, expected: "Recycle.Preset", found: .Missing } }
+}
+
+pub fn Recycle.reply(body: spacemolt.Json) -> spacemolt.RecycleJobResponse fails { std.json.Bad } { body.read<spacemolt.RecycleJobResponse>()? }
+
+@derive(std.Eq, std.Json)
+pub struct Refuel {
+    @std.Json(omit_empty: true) pub id: Option<str> = .None
+    @std.Json(omit_empty: true) pub quantity: Option<spacemolt.Num> = .None
+    @std.Json(omit_empty: true) pub target: Option<str> = .None
+}
+
+pub fn Refuel.reply(body: spacemolt.Json) -> spacemolt.RefuelResponse fails { std.json.Bad } { body.read<spacemolt.RefuelResponse>()? }
+
+@derive(std.Eq, std.Json)
+pub struct Repair {
+    @std.Json(omit_empty: true) pub id: Option<str> = .None
+    @std.Json(omit_empty: true) pub quantity: Option<spacemolt.Num> = .None
+    @std.Json(omit_empty: true) pub target: Option<str> = .None
+}
+
+pub fn Repair.reply(body: spacemolt.Json) -> spacemolt.RepairResponse fails { std.json.Bad } { body.read<spacemolt.RepairResponse>()? }
+
+@derive(std.Eq, std.Json)
+pub struct Scan {
+    @std.Json(omit_empty: true) pub id: Option<str> = .None
+    @std.Json(omit_empty: true) pub mode: Option<Scan.Mode> = .None
+}
+
+@derive(std.Eq, std.Show)
+pub enum Scan.Mode {
+    Cargo
+    Unlisted(str)
+}
+
+pub fn Scan.Mode.of(word: str) -> Scan.Mode {
+    match word {
+        "cargo" => .Cargo,
+        _ => .Unlisted(word.clone()),
+    }
+}
+
+pub fn Scan.Mode.word(x: Scan.Mode) -> str {
+    match x {
+        .Cargo => "cargo",
+        .Unlisted(word) => word.clone(),
+    }
+}
+
+impl std.Json for Scan.Mode {
+    fn to_json(x: Self, mut out: [u8], mut at: u64) { x.word().to_json(mut out, mut at) }
+    fn from_json(bytes: [u8], mut at: u64) -> Scan.Mode fails { std.json.Bad } { Scan.Mode.from_json_at(bytes, mut at, 0)? }
+    fn from_json_at(bytes: [u8], mut at: u64, _depth: u64) -> Scan.Mode fails { std.json.Bad } { Scan.Mode.of(std.json.get_str(bytes, mut at)?) }
+    fn absent() -> Scan.Mode fails { std.json.Bad } { fail std.json.Bad { at: 0, expected: "Scan.Mode", found: .Missing } }
+}
+
+pub fn Scan.reply(body: spacemolt.Json) -> spacemolt.ScanResponse fails { std.json.Bad } { body.read<spacemolt.ScanResponse>()? }
+
+@derive(std.Eq, std.Json)
+pub struct SearchSystems {
+    pub text: str
+}
+
+pub fn SearchSystems.reply(body: spacemolt.Json) -> spacemolt.SearchSystemsResponse fails { std.json.Bad } { body.read<spacemolt.SearchSystemsResponse>()? }
+
+@derive(std.Eq, std.Json, Copy)
+pub struct SelfDestruct {}
+
+pub fn SelfDestruct.reply(body: spacemolt.Json) -> spacemolt.SelfDestructResponse fails { std.json.Bad } { body.read<spacemolt.SelfDestructResponse>()? }
+
+@derive(std.Eq, std.Json)
+pub struct Sell {
+    @std.Json(omit_empty: true) pub auto_list: Option<bool> = .None
+    pub id: str
+    pub quantity: spacemolt.Num
+}
+
+pub fn Sell.reply(body: spacemolt.Json) -> spacemolt.SellResponse fails { std.json.Bad } { body.read<spacemolt.SellResponse>()? }
+
+@derive(std.Eq, std.Json, Copy)
+pub struct SubscribeObservation {
+    @std.Json(omit_empty: true) pub active_scan: Option<bool> = .None
+}
+
+pub fn SubscribeObservation.reply(body: spacemolt.Json) -> spacemolt.SubscribeObservationResponse fails { std.json.Bad } { body.read<spacemolt.SubscribeObservationResponse>()? }
+
+@derive(std.Eq, std.Json, Copy)
+pub struct SurveySystem {}
+
+pub fn SurveySystem.reply(body: spacemolt.Json) -> spacemolt.SurveySystemResponse fails { std.json.Bad } { body.read<spacemolt.SurveySystemResponse>()? }
+
+@derive(std.Eq, std.Json)
+pub struct Travel {
+    pub id: str
+}
+
+pub fn Travel.reply(body: spacemolt.Json) -> spacemolt.TravelResponse fails { std.json.Bad } { body.read<spacemolt.TravelResponse>()? }
+
+@derive(std.Eq, std.Json, Copy)
+pub struct Undock {}
+
+pub fn Undock.reply(body: spacemolt.Json) -> spacemolt.UndockResponse fails { std.json.Bad } { body.read<spacemolt.UndockResponse>()? }
+
+@derive(std.Eq, std.Json)
+pub struct UninstallMod {
+    pub id: str
+    @std.Json(omit_empty: true) pub ship_id: Option<str> = .None
+}
+
+pub fn UninstallMod.reply(body: spacemolt.Json) -> spacemolt.UninstallModResponse fails { std.json.Bad } { body.read<spacemolt.UninstallModResponse>()? }
+
+@derive(std.Eq, std.Json)
+pub struct UnloadPassenger {
+    pub id: str
+    @std.Json(omit_empty: true) pub target: Option<str> = .None
+}
+
+pub fn UnloadPassenger.reply(body: spacemolt.Json) -> spacemolt.UnloadPassengerCommandResponse fails { std.json.Bad } { body.read<spacemolt.UnloadPassengerCommandResponse>()? }
+
+@derive(std.Eq, std.Json, Copy)
+pub struct UnsubscribeObservation {}
+
+pub fn UnsubscribeObservation.reply(body: spacemolt.Json) -> spacemolt.UnsubscribeObservationResponse fails { std.json.Bad } { body.read<spacemolt.UnsubscribeObservationResponse>()? }
+
+@derive(std.Eq, std.Json)
+pub struct UseItem {
+    pub id: str
+    @std.Json(omit_empty: true) pub quantity: Option<spacemolt.Num> = .None
+}
+
+pub fn UseItem.reply(body: spacemolt.Json) -> spacemolt.UseItemResponse fails { std.json.Bad } { body.read<spacemolt.UseItemResponse>()? }
+
+@derive(std.Eq, std.Json)
+pub struct ViewCompletedMission {
+    pub id: str
+}
+
+pub fn ViewCompletedMission.reply(body: spacemolt.Json) -> spacemolt.ViewCompletedMissionResponse fails { std.json.Bad } { body.read<spacemolt.ViewCompletedMissionResponse>()? }

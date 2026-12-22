@@ -1,0 +1,917 @@
+namespace spacemolt.facility
+
+@derive(std.Eq)
+pub enum Command {
+    AllowPlayer(AllowPlayer)
+    Ban(Ban)
+    BaseCost(BaseCost)
+    BrowseForSale(BrowseForSale)
+    Build(Build)
+    BuyListing(BuyListing)
+    BuyShipLicense(BuyShipLicense)
+    CancelListing(CancelListing)
+    DeployOutpost(DeployOutpost)
+    Dismantle(Dismantle)
+    DismantleOutpost(DismantleOutpost)
+    FacilitySetDescription(FacilitySetDescription)
+    FactionBuild(FactionBuild)
+    FactionDismantle(FactionDismantle)
+    FactionList(FactionList)
+    FactionOwned(FactionOwned)
+    FactionUpgrade(FactionUpgrade)
+    FoundGateSite(FoundGateSite)
+    FoundStation(FoundStation)
+    JobAdd(JobAdd)
+    JobCancel(JobCancel)
+    JobList(JobList)
+    JobReorder(JobReorder)
+    List(List)
+    ListForSale(ListForSale)
+    Owned(Owned)
+    PersonalBuild(PersonalBuild)
+    PersonalDecorate(PersonalDecorate)
+    PersonalVisit(PersonalVisit)
+    RanchSetCull(RanchSetCull)
+    RanchStatus(RanchStatus)
+    RemovePlayer(RemovePlayer)
+    Repair(Repair)
+    ResetContraband(ResetContraband)
+    SetAccess(SetAccess)
+    SetAutoBuyFuel(SetAutoBuyFuel)
+    SetBuildPolicy(SetBuildPolicy)
+    SetContraband(SetContraband)
+    SetDescription(SetDescription)
+    SetGateAccess(SetGateAccess)
+    SetMarketFee(SetMarketFee)
+    SetName(SetName)
+    SetOutputPrice(SetOutputPrice)
+    SetPublic(SetPublic)
+    SetRefuelPrice(SetRefuelPrice)
+    SetRepairPrice(SetRepairPrice)
+    SetServiceAccess(SetServiceAccess)
+    SetToll(SetToll)
+    SetUpkeepBucket(SetUpkeepBucket)
+    StationInfo(StationInfo)
+    StationSetName(StationSetName)
+    Transfer(Transfer)
+    Types(Types)
+    Unban(Unban)
+    Upgrade(Upgrade)
+    Upgrades(Upgrades)
+}
+
+pub fn Command.action(c: Command) -> str {
+    match c {
+        .AllowPlayer(_) => "allow_player",
+        .Ban(_) => "ban",
+        .BaseCost(_) => "base_cost",
+        .BrowseForSale(_) => "browse_for_sale",
+        .Build(_) => "build",
+        .BuyListing(_) => "buy_listing",
+        .BuyShipLicense(_) => "buy_ship_license",
+        .CancelListing(_) => "cancel_listing",
+        .DeployOutpost(_) => "deploy_outpost",
+        .Dismantle(_) => "dismantle",
+        .DismantleOutpost(_) => "dismantle_outpost",
+        .FacilitySetDescription(_) => "facility_set_description",
+        .FactionBuild(_) => "faction_build",
+        .FactionDismantle(_) => "faction_dismantle",
+        .FactionList(_) => "faction_list",
+        .FactionOwned(_) => "faction_owned",
+        .FactionUpgrade(_) => "faction_upgrade",
+        .FoundGateSite(_) => "found_gate_site",
+        .FoundStation(_) => "found_station",
+        .JobAdd(_) => "job_add",
+        .JobCancel(_) => "job_cancel",
+        .JobList(_) => "job_list",
+        .JobReorder(_) => "job_reorder",
+        .List(_) => "list",
+        .ListForSale(_) => "list_for_sale",
+        .Owned(_) => "owned",
+        .PersonalBuild(_) => "personal_build",
+        .PersonalDecorate(_) => "personal_decorate",
+        .PersonalVisit(_) => "personal_visit",
+        .RanchSetCull(_) => "ranch_set_cull",
+        .RanchStatus(_) => "ranch_status",
+        .RemovePlayer(_) => "remove_player",
+        .Repair(_) => "repair",
+        .ResetContraband(_) => "reset_contraband",
+        .SetAccess(_) => "set_access",
+        .SetAutoBuyFuel(_) => "set_auto_buy_fuel",
+        .SetBuildPolicy(_) => "set_build_policy",
+        .SetContraband(_) => "set_contraband",
+        .SetDescription(_) => "set_description",
+        .SetGateAccess(_) => "set_gate_access",
+        .SetMarketFee(_) => "set_market_fee",
+        .SetName(_) => "set_name",
+        .SetOutputPrice(_) => "set_output_price",
+        .SetPublic(_) => "set_public",
+        .SetRefuelPrice(_) => "set_refuel_price",
+        .SetRepairPrice(_) => "set_repair_price",
+        .SetServiceAccess(_) => "set_service_access",
+        .SetToll(_) => "set_toll",
+        .SetUpkeepBucket(_) => "set_upkeep_bucket",
+        .StationInfo(_) => "station_info",
+        .StationSetName(_) => "station_set_name",
+        .Transfer(_) => "transfer",
+        .Types(_) => "types",
+        .Unban(_) => "unban",
+        .Upgrade(_) => "upgrade",
+        .Upgrades(_) => "upgrades",
+    }
+}
+
+pub fn Command.payload(c: Command) -> spacemolt.Json {
+    match c {
+        .AllowPlayer(x) => spacemolt.Json.of(x),
+        .Ban(x) => spacemolt.Json.of(x),
+        .BaseCost(x) => spacemolt.Json.of(x),
+        .BrowseForSale(x) => spacemolt.Json.of(x),
+        .Build(x) => spacemolt.Json.of(x),
+        .BuyListing(x) => spacemolt.Json.of(x),
+        .BuyShipLicense(x) => spacemolt.Json.of(x),
+        .CancelListing(x) => spacemolt.Json.of(x),
+        .DeployOutpost(x) => spacemolt.Json.of(x),
+        .Dismantle(x) => spacemolt.Json.of(x),
+        .DismantleOutpost(x) => spacemolt.Json.of(x),
+        .FacilitySetDescription(x) => spacemolt.Json.of(x),
+        .FactionBuild(x) => spacemolt.Json.of(x),
+        .FactionDismantle(x) => spacemolt.Json.of(x),
+        .FactionList(x) => spacemolt.Json.of(x),
+        .FactionOwned(x) => spacemolt.Json.of(x),
+        .FactionUpgrade(x) => spacemolt.Json.of(x),
+        .FoundGateSite(x) => spacemolt.Json.of(x),
+        .FoundStation(x) => spacemolt.Json.of(x),
+        .JobAdd(x) => spacemolt.Json.of(x),
+        .JobCancel(x) => spacemolt.Json.of(x),
+        .JobList(x) => spacemolt.Json.of(x),
+        .JobReorder(x) => spacemolt.Json.of(x),
+        .List(x) => spacemolt.Json.of(x),
+        .ListForSale(x) => spacemolt.Json.of(x),
+        .Owned(x) => spacemolt.Json.of(x),
+        .PersonalBuild(x) => spacemolt.Json.of(x),
+        .PersonalDecorate(x) => spacemolt.Json.of(x),
+        .PersonalVisit(x) => spacemolt.Json.of(x),
+        .RanchSetCull(x) => spacemolt.Json.of(x),
+        .RanchStatus(x) => spacemolt.Json.of(x),
+        .RemovePlayer(x) => spacemolt.Json.of(x),
+        .Repair(x) => spacemolt.Json.of(x),
+        .ResetContraband(x) => spacemolt.Json.of(x),
+        .SetAccess(x) => spacemolt.Json.of(x),
+        .SetAutoBuyFuel(x) => spacemolt.Json.of(x),
+        .SetBuildPolicy(x) => spacemolt.Json.of(x),
+        .SetContraband(x) => spacemolt.Json.of(x),
+        .SetDescription(x) => spacemolt.Json.of(x),
+        .SetGateAccess(x) => spacemolt.Json.of(x),
+        .SetMarketFee(x) => spacemolt.Json.of(x),
+        .SetName(x) => spacemolt.Json.of(x),
+        .SetOutputPrice(x) => spacemolt.Json.of(x),
+        .SetPublic(x) => spacemolt.Json.of(x),
+        .SetRefuelPrice(x) => spacemolt.Json.of(x),
+        .SetRepairPrice(x) => spacemolt.Json.of(x),
+        .SetServiceAccess(x) => spacemolt.Json.of(x),
+        .SetToll(x) => spacemolt.Json.of(x),
+        .SetUpkeepBucket(x) => spacemolt.Json.of(x),
+        .StationInfo(x) => spacemolt.Json.of(x),
+        .StationSetName(x) => spacemolt.Json.of(x),
+        .Transfer(x) => spacemolt.Json.of(x),
+        .Types(x) => spacemolt.Json.of(x),
+        .Unban(x) => spacemolt.Json.of(x),
+        .Upgrade(x) => spacemolt.Json.of(x),
+        .Upgrades(x) => spacemolt.Json.of(x),
+    }
+}
+
+pub fn Command.read(action: str, payload: spacemolt.Json) -> Option<Command> fails { std.json.Bad } {
+    match action {
+        "allow_player" => .Some(.AllowPlayer(payload.read<AllowPlayer>()?)),
+        "ban" => .Some(.Ban(payload.read<Ban>()?)),
+        "base_cost" => .Some(.BaseCost(payload.read<BaseCost>()?)),
+        "browse_for_sale" => .Some(.BrowseForSale(payload.read<BrowseForSale>()?)),
+        "build" => .Some(.Build(payload.read<Build>()?)),
+        "buy_listing" => .Some(.BuyListing(payload.read<BuyListing>()?)),
+        "buy_ship_license" => .Some(.BuyShipLicense(payload.read<BuyShipLicense>()?)),
+        "cancel_listing" => .Some(.CancelListing(payload.read<CancelListing>()?)),
+        "deploy_outpost" => .Some(.DeployOutpost(payload.read<DeployOutpost>()?)),
+        "dismantle" => .Some(.Dismantle(payload.read<Dismantle>()?)),
+        "dismantle_outpost" => .Some(.DismantleOutpost(payload.read<DismantleOutpost>()?)),
+        "facility_set_description" => .Some(.FacilitySetDescription(payload.read<FacilitySetDescription>()?)),
+        "faction_build" => .Some(.FactionBuild(payload.read<FactionBuild>()?)),
+        "faction_dismantle" => .Some(.FactionDismantle(payload.read<FactionDismantle>()?)),
+        "faction_list" => .Some(.FactionList(payload.read<FactionList>()?)),
+        "faction_owned" => .Some(.FactionOwned(payload.read<FactionOwned>()?)),
+        "faction_upgrade" => .Some(.FactionUpgrade(payload.read<FactionUpgrade>()?)),
+        "found_gate_site" => .Some(.FoundGateSite(payload.read<FoundGateSite>()?)),
+        "found_station" => .Some(.FoundStation(payload.read<FoundStation>()?)),
+        "job_add" => .Some(.JobAdd(payload.read<JobAdd>()?)),
+        "job_cancel" => .Some(.JobCancel(payload.read<JobCancel>()?)),
+        "job_list" => .Some(.JobList(payload.read<JobList>()?)),
+        "job_reorder" => .Some(.JobReorder(payload.read<JobReorder>()?)),
+        "list" => .Some(.List(payload.read<List>()?)),
+        "list_for_sale" => .Some(.ListForSale(payload.read<ListForSale>()?)),
+        "owned" => .Some(.Owned(payload.read<Owned>()?)),
+        "personal_build" => .Some(.PersonalBuild(payload.read<PersonalBuild>()?)),
+        "personal_decorate" => .Some(.PersonalDecorate(payload.read<PersonalDecorate>()?)),
+        "personal_visit" => .Some(.PersonalVisit(payload.read<PersonalVisit>()?)),
+        "ranch_set_cull" => .Some(.RanchSetCull(payload.read<RanchSetCull>()?)),
+        "ranch_status" => .Some(.RanchStatus(payload.read<RanchStatus>()?)),
+        "remove_player" => .Some(.RemovePlayer(payload.read<RemovePlayer>()?)),
+        "repair" => .Some(.Repair(payload.read<Repair>()?)),
+        "reset_contraband" => .Some(.ResetContraband(payload.read<ResetContraband>()?)),
+        "set_access" => .Some(.SetAccess(payload.read<SetAccess>()?)),
+        "set_auto_buy_fuel" => .Some(.SetAutoBuyFuel(payload.read<SetAutoBuyFuel>()?)),
+        "set_build_policy" => .Some(.SetBuildPolicy(payload.read<SetBuildPolicy>()?)),
+        "set_contraband" => .Some(.SetContraband(payload.read<SetContraband>()?)),
+        "set_description" => .Some(.SetDescription(payload.read<SetDescription>()?)),
+        "set_gate_access" => .Some(.SetGateAccess(payload.read<SetGateAccess>()?)),
+        "set_market_fee" => .Some(.SetMarketFee(payload.read<SetMarketFee>()?)),
+        "set_name" => .Some(.SetName(payload.read<SetName>()?)),
+        "set_output_price" => .Some(.SetOutputPrice(payload.read<SetOutputPrice>()?)),
+        "set_public" => .Some(.SetPublic(payload.read<SetPublic>()?)),
+        "set_refuel_price" => .Some(.SetRefuelPrice(payload.read<SetRefuelPrice>()?)),
+        "set_repair_price" => .Some(.SetRepairPrice(payload.read<SetRepairPrice>()?)),
+        "set_service_access" => .Some(.SetServiceAccess(payload.read<SetServiceAccess>()?)),
+        "set_toll" => .Some(.SetToll(payload.read<SetToll>()?)),
+        "set_upkeep_bucket" => .Some(.SetUpkeepBucket(payload.read<SetUpkeepBucket>()?)),
+        "station_info" => .Some(.StationInfo(payload.read<StationInfo>()?)),
+        "station_set_name" => .Some(.StationSetName(payload.read<StationSetName>()?)),
+        "transfer" => .Some(.Transfer(payload.read<Transfer>()?)),
+        "types" => .Some(.Types(payload.read<Types>()?)),
+        "unban" => .Some(.Unban(payload.read<Unban>()?)),
+        "upgrade" => .Some(.Upgrade(payload.read<Upgrade>()?)),
+        "upgrades" => .Some(.Upgrades(payload.read<Upgrades>()?)),
+        _ => .None,
+    }
+}
+
+@derive(std.Eq, std.Json)
+pub struct AllowPlayer {
+    pub player: str
+}
+
+pub fn AllowPlayer.reply(body: spacemolt.Json) -> spacemolt.StationConfigResponse fails { std.json.Bad } { body.read<spacemolt.StationConfigResponse>()? }
+
+@derive(std.Eq, std.Json)
+pub struct Ban {
+    pub player: str
+}
+
+pub fn Ban.reply(body: spacemolt.Json) -> spacemolt.StationConfigResponse fails { std.json.Bad } { body.read<spacemolt.StationConfigResponse>()? }
+
+@derive(std.Eq, std.Json, Copy)
+pub struct BaseCost {}
+
+pub fn BaseCost.reply(body: spacemolt.Json) -> spacemolt.BaseCostResponse fails { std.json.Bad } { body.read<spacemolt.BaseCostResponse>()? }
+
+@derive(std.Eq, std.Json)
+pub struct BrowseForSale {
+    @std.Json(omit_empty: true) pub facility_type: Option<str> = .None
+    @std.Json(omit_empty: true) pub max_price: Option<spacemolt.Num> = .None
+}
+
+pub fn BrowseForSale.reply(body: spacemolt.Json) -> spacemolt.FacilityBrowseForSaleResponse fails { std.json.Bad } { body.read<spacemolt.FacilityBrowseForSaleResponse>()? }
+
+@derive(std.Eq, std.Json)
+pub struct Build {
+    @std.Json(omit_empty: true) pub bucket: Option<str> = .None
+    pub facility_type: str
+    @std.Json(omit_empty: true) pub package_ids: Option<Vec<str>> = .None
+}
+
+pub fn Build.reply(body: spacemolt.Json) -> spacemolt.FacilityBuildReply fails { std.json.Bad } { body.read<spacemolt.FacilityBuildReply>()? }
+
+@derive(std.Eq, std.Json)
+pub struct BuyListing {
+    pub listing_id: str
+}
+
+pub fn BuyListing.reply(body: spacemolt.Json) -> spacemolt.FacilityBuyListingResponse fails { std.json.Bad } { body.read<spacemolt.FacilityBuyListingResponse>()? }
+
+@derive(std.Eq, std.Json)
+pub struct BuyShipLicense {
+    pub ship_class: str
+}
+
+pub fn BuyShipLicense.reply(body: spacemolt.Json) -> spacemolt.ShipLicenseResponse fails { std.json.Bad } { body.read<spacemolt.ShipLicenseResponse>()? }
+
+@derive(std.Eq, std.Json)
+pub struct CancelListing {
+    pub listing_id: str
+}
+
+pub fn CancelListing.reply(body: spacemolt.Json) -> spacemolt.FacilityCancelListingResponse fails { std.json.Bad } { body.read<spacemolt.FacilityCancelListingResponse>()? }
+
+@derive(std.Eq, std.Json)
+pub struct DeployOutpost {
+    pub name: str
+}
+
+pub fn DeployOutpost.reply(body: spacemolt.Json) -> spacemolt.BuildBaseResponse fails { std.json.Bad } { body.read<spacemolt.BuildBaseResponse>()? }
+
+@derive(std.Eq, std.Json)
+pub struct Dismantle {
+    pub facility_id: str
+}
+
+pub fn Dismantle.reply(body: spacemolt.Json) -> spacemolt.FacilityDismantleResponse fails { std.json.Bad } { body.read<spacemolt.FacilityDismantleResponse>()? }
+
+@derive(std.Eq, std.Json, Copy)
+pub struct DismantleOutpost {}
+
+pub fn DismantleOutpost.reply(body: spacemolt.Json) -> spacemolt.DismantleOutpostResponse fails { std.json.Bad } { body.read<spacemolt.DismantleOutpostResponse>()? }
+
+@derive(std.Eq, std.Json)
+pub struct FacilitySetDescription {
+    @std.Json(omit_empty: true) pub description: Option<str> = .None
+    pub facility_id: str
+}
+
+pub fn FacilitySetDescription.reply(body: spacemolt.Json) -> spacemolt.SetFacilityDescriptionResponse fails { std.json.Bad } { body.read<spacemolt.SetFacilityDescriptionResponse>()? }
+
+@derive(std.Eq, std.Json)
+pub struct FactionBuild {
+    @std.Json(omit_empty: true) pub bucket: Option<str> = .None
+    pub facility_type: str
+    @std.Json(omit_empty: true) pub package_ids: Option<Vec<str>> = .None
+    @std.Json(omit_empty: true) pub species: Option<str> = .None
+}
+
+pub fn FactionBuild.reply(body: spacemolt.Json) -> spacemolt.FacilityFactionBuildResponse fails { std.json.Bad } { body.read<spacemolt.FacilityFactionBuildResponse>()? }
+
+@derive(std.Eq, std.Json)
+pub struct FactionDismantle {
+    pub facility_id: str
+}
+
+pub fn FactionDismantle.reply(body: spacemolt.Json) -> spacemolt.FacilityDismantleResponse fails { std.json.Bad } { body.read<spacemolt.FacilityDismantleResponse>()? }
+
+@derive(std.Eq, std.Json, Copy)
+pub struct FactionList {}
+
+pub fn FactionList.reply(body: spacemolt.Json) -> spacemolt.FacilityFactionListResponse fails { std.json.Bad } { body.read<spacemolt.FacilityFactionListResponse>()? }
+
+@derive(std.Eq, std.Json, Copy)
+pub struct FactionOwned {}
+
+pub fn FactionOwned.reply(body: spacemolt.Json) -> spacemolt.FacilityFactionOwnedResponse fails { std.json.Bad } { body.read<spacemolt.FacilityFactionOwnedResponse>()? }
+
+@derive(std.Eq, std.Json)
+pub struct FactionUpgrade {
+    @std.Json(omit_empty: true) pub bucket: Option<str> = .None
+    pub facility_id: str
+    pub facility_type: str
+    @std.Json(omit_empty: true) pub package_ids: Option<Vec<str>> = .None
+}
+
+pub fn FactionUpgrade.reply(body: spacemolt.Json) -> spacemolt.FacilityFactionUpgradeResponse fails { std.json.Bad } { body.read<spacemolt.FacilityFactionUpgradeResponse>()? }
+
+@derive(std.Eq, std.Json)
+pub struct FoundGateSite {
+    pub far_system: str
+    pub name: str
+}
+
+pub fn FoundGateSite.reply(body: spacemolt.Json) -> spacemolt.BuildBaseResponse fails { std.json.Bad } { body.read<spacemolt.BuildBaseResponse>()? }
+
+@derive(std.Eq, std.Json)
+pub struct FoundStation {
+    pub name: str
+    @std.Json(omit_empty: true) pub public_access: Option<bool> = .None
+}
+
+pub fn FoundStation.reply(body: spacemolt.Json) -> spacemolt.BuildBaseResponse fails { std.json.Bad } { body.read<spacemolt.BuildBaseResponse>()? }
+
+@derive(std.Eq, std.Json)
+pub struct JobAdd {
+    @std.Json(omit_empty: true) pub deliver_to: Option<str> = .None
+    @std.Json(omit_empty: true) pub direction: Option<JobAdd.Direction> = .None
+    pub facility_id: str
+    @std.Json(omit_empty: true) pub items: Option<Vec<JobAdd.Items>> = .None
+    @std.Json(omit_empty: true) pub label: Option<str> = .None
+    @std.Json(omit_empty: true) pub package_id: Option<str> = .None
+    @std.Json(omit_empty: true) pub quantity: Option<spacemolt.Num> = .None
+    pub recipe_id: str
+    @std.Json(omit_empty: true) pub source: Option<str> = .None
+    @std.Json(omit_empty: true) pub target: Option<str> = .None
+}
+
+@derive(std.Eq, std.Json)
+pub struct JobAdd.Items {
+    pub item_id: str
+    pub quantity: spacemolt.Num
+}
+
+@derive(std.Eq, std.Show)
+pub enum JobAdd.Direction {
+    Forward
+    Reverse
+    Unlisted(str)
+}
+
+pub fn JobAdd.Direction.of(word: str) -> JobAdd.Direction {
+    match word {
+        "forward" => .Forward,
+        "reverse" => .Reverse,
+        _ => .Unlisted(word.clone()),
+    }
+}
+
+pub fn JobAdd.Direction.word(x: JobAdd.Direction) -> str {
+    match x {
+        .Forward => "forward",
+        .Reverse => "reverse",
+        .Unlisted(word) => word.clone(),
+    }
+}
+
+impl std.Json for JobAdd.Direction {
+    fn to_json(x: Self, mut out: [u8], mut at: u64) { x.word().to_json(mut out, mut at) }
+    fn from_json(bytes: [u8], mut at: u64) -> JobAdd.Direction fails { std.json.Bad } { JobAdd.Direction.from_json_at(bytes, mut at, 0)? }
+    fn from_json_at(bytes: [u8], mut at: u64, _depth: u64) -> JobAdd.Direction fails { std.json.Bad } { JobAdd.Direction.of(std.json.get_str(bytes, mut at)?) }
+    fn absent() -> JobAdd.Direction fails { std.json.Bad } { fail std.json.Bad { at: 0, expected: "JobAdd.Direction", found: .Missing } }
+}
+
+pub fn JobAdd.reply(body: spacemolt.Json) -> spacemolt.FacilityJobAddReply fails { std.json.Bad } { body.read<spacemolt.FacilityJobAddReply>()? }
+
+@derive(std.Eq, std.Json)
+pub struct JobCancel {
+    @std.Json(omit_empty: true) pub job_id: Option<str> = .None
+    @std.Json(omit_empty: true) pub job_ids: Option<Vec<str>> = .None
+}
+
+pub fn JobCancel.reply(body: spacemolt.Json) -> spacemolt.FacilityJobCancelReply fails { std.json.Bad } { body.read<spacemolt.FacilityJobCancelReply>()? }
+
+@derive(std.Eq, std.Json)
+pub struct JobList {
+    pub facility_id: str
+}
+
+pub fn JobList.reply(body: spacemolt.Json) -> spacemolt.FacilityJobListResponse fails { std.json.Bad } { body.read<spacemolt.FacilityJobListResponse>()? }
+
+@derive(std.Eq, std.Json)
+pub struct JobReorder {
+    pub facility_id: str
+    pub job_id: str
+    @std.Json(omit_empty: true) pub position: Option<spacemolt.Num> = .None
+}
+
+pub fn JobReorder.reply(body: spacemolt.Json) -> spacemolt.JobReorderResponse fails { std.json.Bad } { body.read<spacemolt.JobReorderResponse>()? }
+
+@derive(std.Eq, std.Json, Copy)
+pub struct List {}
+
+pub fn List.reply(body: spacemolt.Json) -> spacemolt.FacilityListResponse fails { std.json.Bad } { body.read<spacemolt.FacilityListResponse>()? }
+
+@derive(std.Eq, std.Json)
+pub struct ListForSale {
+    pub facility_id: str
+    @std.Json(omit_empty: true) pub faction: Option<bool> = .None
+    pub price: spacemolt.Num
+}
+
+pub fn ListForSale.reply(body: spacemolt.Json) -> spacemolt.FacilityListForSaleResponse fails { std.json.Bad } { body.read<spacemolt.FacilityListForSaleResponse>()? }
+
+@derive(std.Eq, std.Json, Copy)
+pub struct Owned {}
+
+pub fn Owned.reply(body: spacemolt.Json) -> spacemolt.FacilityOwnedResponse fails { std.json.Bad } { body.read<spacemolt.FacilityOwnedResponse>()? }
+
+@derive(std.Eq, std.Json)
+pub struct PersonalBuild {
+    pub facility_type: str
+}
+
+pub fn PersonalBuild.reply(body: spacemolt.Json) -> spacemolt.FacilityPersonalBuildResponse fails { std.json.Bad } { body.read<spacemolt.FacilityPersonalBuildResponse>()? }
+
+@derive(std.Eq, std.Json)
+pub struct PersonalDecorate {
+    @std.Json(omit_empty: true) pub access: Option<PersonalDecorate.Access> = .None
+    @std.Json(omit_empty: true) pub description: Option<str> = .None
+}
+
+@derive(std.Eq, std.Show)
+pub enum PersonalDecorate.Access {
+    Private
+    Public
+    Unlisted(str)
+}
+
+pub fn PersonalDecorate.Access.of(word: str) -> PersonalDecorate.Access {
+    match word {
+        "private" => .Private,
+        "public" => .Public,
+        _ => .Unlisted(word.clone()),
+    }
+}
+
+pub fn PersonalDecorate.Access.word(x: PersonalDecorate.Access) -> str {
+    match x {
+        .Private => "private",
+        .Public => "public",
+        .Unlisted(word) => word.clone(),
+    }
+}
+
+impl std.Json for PersonalDecorate.Access {
+    fn to_json(x: Self, mut out: [u8], mut at: u64) { x.word().to_json(mut out, mut at) }
+    fn from_json(bytes: [u8], mut at: u64) -> PersonalDecorate.Access fails { std.json.Bad } { PersonalDecorate.Access.from_json_at(bytes, mut at, 0)? }
+    fn from_json_at(bytes: [u8], mut at: u64, _depth: u64) -> PersonalDecorate.Access fails { std.json.Bad } { PersonalDecorate.Access.of(std.json.get_str(bytes, mut at)?) }
+    fn absent() -> PersonalDecorate.Access fails { std.json.Bad } { fail std.json.Bad { at: 0, expected: "PersonalDecorate.Access", found: .Missing } }
+}
+
+pub fn PersonalDecorate.reply(body: spacemolt.Json) -> spacemolt.FacilityPersonalDecorateResponse fails { std.json.Bad } { body.read<spacemolt.FacilityPersonalDecorateResponse>()? }
+
+@derive(std.Eq, std.Json)
+pub struct PersonalVisit {
+    @std.Json(omit_empty: true) pub username: Option<str> = .None
+}
+
+pub fn PersonalVisit.reply(body: spacemolt.Json) -> spacemolt.FacilityPersonalVisitResponse fails { std.json.Bad } { body.read<spacemolt.FacilityPersonalVisitResponse>()? }
+
+@derive(std.Eq, std.Json)
+pub struct RanchSetCull {
+    pub cull_target: spacemolt.Num
+    @std.Json(omit_empty: true) pub facility_id: Option<str> = .None
+}
+
+pub fn RanchSetCull.reply(body: spacemolt.Json) -> spacemolt.RanchSetCullResponse fails { std.json.Bad } { body.read<spacemolt.RanchSetCullResponse>()? }
+
+@derive(std.Eq, std.Json)
+pub struct RanchStatus {
+    @std.Json(omit_empty: true) pub facility_id: Option<str> = .None
+}
+
+pub fn RanchStatus.reply(body: spacemolt.Json) -> spacemolt.RanchStatusResponse fails { std.json.Bad } { body.read<spacemolt.RanchStatusResponse>()? }
+
+@derive(std.Eq, std.Json)
+pub struct RemovePlayer {
+    pub player: str
+}
+
+pub fn RemovePlayer.reply(body: spacemolt.Json) -> spacemolt.StationConfigResponse fails { std.json.Bad } { body.read<spacemolt.StationConfigResponse>()? }
+
+@derive(std.Eq, std.Json)
+pub struct Repair {
+    pub facility_id: str
+}
+
+pub fn Repair.reply(body: spacemolt.Json) -> spacemolt.FacilityRepairResponse fails { std.json.Bad } { body.read<spacemolt.FacilityRepairResponse>()? }
+
+@derive(std.Eq, std.Json, Copy)
+pub struct ResetContraband {}
+
+pub fn ResetContraband.reply(body: spacemolt.Json) -> spacemolt.StationConfigResponse fails { std.json.Bad } { body.read<spacemolt.StationConfigResponse>()? }
+
+@derive(std.Eq, std.Json)
+pub struct SetAccess {
+    pub access: SetAccess.Access
+    pub facility_id: str
+}
+
+@derive(std.Eq, std.Show)
+pub enum SetAccess.Access {
+    Private
+    Public
+    Unlisted(str)
+}
+
+pub fn SetAccess.Access.of(word: str) -> SetAccess.Access {
+    match word {
+        "private" => .Private,
+        "public" => .Public,
+        _ => .Unlisted(word.clone()),
+    }
+}
+
+pub fn SetAccess.Access.word(x: SetAccess.Access) -> str {
+    match x {
+        .Private => "private",
+        .Public => "public",
+        .Unlisted(word) => word.clone(),
+    }
+}
+
+impl std.Json for SetAccess.Access {
+    fn to_json(x: Self, mut out: [u8], mut at: u64) { x.word().to_json(mut out, mut at) }
+    fn from_json(bytes: [u8], mut at: u64) -> SetAccess.Access fails { std.json.Bad } { SetAccess.Access.from_json_at(bytes, mut at, 0)? }
+    fn from_json_at(bytes: [u8], mut at: u64, _depth: u64) -> SetAccess.Access fails { std.json.Bad } { SetAccess.Access.of(std.json.get_str(bytes, mut at)?) }
+    fn absent() -> SetAccess.Access fails { std.json.Bad } { fail std.json.Bad { at: 0, expected: "SetAccess.Access", found: .Missing } }
+}
+
+pub fn SetAccess.reply(body: spacemolt.Json) -> spacemolt.SetAccessResponse fails { std.json.Bad } { body.read<spacemolt.SetAccessResponse>()? }
+
+@derive(std.Eq, std.Json, Copy)
+pub struct SetAutoBuyFuel {
+    @std.Json(omit_empty: true) pub auto_buy_fuel: Option<bool> = .None
+}
+
+pub fn SetAutoBuyFuel.reply(body: spacemolt.Json) -> spacemolt.StationConfigResponse fails { std.json.Bad } { body.read<spacemolt.StationConfigResponse>()? }
+
+@derive(std.Eq, std.Json)
+pub struct SetBuildPolicy {
+    @std.Json(omit_empty: true) pub access: Option<SetBuildPolicy.Access> = .None
+    @std.Json(omit_empty: true) pub allow_outsiders: Option<bool> = .None
+}
+
+@derive(std.Eq, std.Show)
+pub enum SetBuildPolicy.Access {
+    Public
+    Faction
+    Unlisted(str)
+}
+
+pub fn SetBuildPolicy.Access.of(word: str) -> SetBuildPolicy.Access {
+    match word {
+        "public" => .Public,
+        "faction" => .Faction,
+        _ => .Unlisted(word.clone()),
+    }
+}
+
+pub fn SetBuildPolicy.Access.word(x: SetBuildPolicy.Access) -> str {
+    match x {
+        .Public => "public",
+        .Faction => "faction",
+        .Unlisted(word) => word.clone(),
+    }
+}
+
+impl std.Json for SetBuildPolicy.Access {
+    fn to_json(x: Self, mut out: [u8], mut at: u64) { x.word().to_json(mut out, mut at) }
+    fn from_json(bytes: [u8], mut at: u64) -> SetBuildPolicy.Access fails { std.json.Bad } { SetBuildPolicy.Access.from_json_at(bytes, mut at, 0)? }
+    fn from_json_at(bytes: [u8], mut at: u64, _depth: u64) -> SetBuildPolicy.Access fails { std.json.Bad } { SetBuildPolicy.Access.of(std.json.get_str(bytes, mut at)?) }
+    fn absent() -> SetBuildPolicy.Access fails { std.json.Bad } { fail std.json.Bad { at: 0, expected: "SetBuildPolicy.Access", found: .Missing } }
+}
+
+pub fn SetBuildPolicy.reply(body: spacemolt.Json) -> spacemolt.StationConfigResponse fails { std.json.Bad } { body.read<spacemolt.StationConfigResponse>()? }
+
+@derive(std.Eq, std.Json)
+pub struct SetContraband {
+    pub contraband_items: Vec<str>
+}
+
+pub fn SetContraband.reply(body: spacemolt.Json) -> spacemolt.StationConfigResponse fails { std.json.Bad } { body.read<spacemolt.StationConfigResponse>()? }
+
+@derive(std.Eq, std.Json)
+pub struct SetDescription {
+    @std.Json(omit_empty: true) pub description: Option<str> = .None
+}
+
+pub fn SetDescription.reply(body: spacemolt.Json) -> spacemolt.StationConfigResponse fails { std.json.Bad } { body.read<spacemolt.StationConfigResponse>()? }
+
+@derive(std.Eq, std.Json)
+pub struct SetGateAccess {
+    pub access: SetGateAccess.Access
+}
+
+@derive(std.Eq, std.Show)
+pub enum SetGateAccess.Access {
+    Public
+    Faction
+    Unlisted(str)
+}
+
+pub fn SetGateAccess.Access.of(word: str) -> SetGateAccess.Access {
+    match word {
+        "public" => .Public,
+        "faction" => .Faction,
+        _ => .Unlisted(word.clone()),
+    }
+}
+
+pub fn SetGateAccess.Access.word(x: SetGateAccess.Access) -> str {
+    match x {
+        .Public => "public",
+        .Faction => "faction",
+        .Unlisted(word) => word.clone(),
+    }
+}
+
+impl std.Json for SetGateAccess.Access {
+    fn to_json(x: Self, mut out: [u8], mut at: u64) { x.word().to_json(mut out, mut at) }
+    fn from_json(bytes: [u8], mut at: u64) -> SetGateAccess.Access fails { std.json.Bad } { SetGateAccess.Access.from_json_at(bytes, mut at, 0)? }
+    fn from_json_at(bytes: [u8], mut at: u64, _depth: u64) -> SetGateAccess.Access fails { std.json.Bad } { SetGateAccess.Access.of(std.json.get_str(bytes, mut at)?) }
+    fn absent() -> SetGateAccess.Access fails { std.json.Bad } { fail std.json.Bad { at: 0, expected: "SetGateAccess.Access", found: .Missing } }
+}
+
+pub fn SetGateAccess.reply(body: spacemolt.Json) -> spacemolt.StationConfigResponse fails { std.json.Bad } { body.read<spacemolt.StationConfigResponse>()? }
+
+@derive(std.Eq, std.Json, Copy)
+pub struct SetMarketFee {
+    @std.Json(omit_empty: true) pub fee_percent: Option<spacemolt.Num> = .None
+}
+
+pub fn SetMarketFee.reply(body: spacemolt.Json) -> spacemolt.StationConfigResponse fails { std.json.Bad } { body.read<spacemolt.StationConfigResponse>()? }
+
+@derive(std.Eq, std.Json)
+pub struct SetName {
+    @std.Json(omit_empty: true) pub custom_name: Option<str> = .None
+    pub facility_id: str
+}
+
+pub fn SetName.reply(body: spacemolt.Json) -> spacemolt.SetFacilityNameResponse fails { std.json.Bad } { body.read<spacemolt.SetFacilityNameResponse>()? }
+
+@derive(std.Eq, std.Json)
+pub struct SetOutputPrice {
+    pub facility_id: str
+    @std.Json(omit_empty: true) pub price: Option<spacemolt.Num> = .None
+}
+
+pub fn SetOutputPrice.reply(body: spacemolt.Json) -> spacemolt.SetOutputPriceResponse fails { std.json.Bad } { body.read<spacemolt.SetOutputPriceResponse>()? }
+
+@derive(std.Eq, std.Json, Copy)
+pub struct SetPublic {
+    @std.Json(omit_empty: true) pub public: Option<bool> = .None
+}
+
+pub fn SetPublic.reply(body: spacemolt.Json) -> spacemolt.StationConfigResponse fails { std.json.Bad } { body.read<spacemolt.StationConfigResponse>()? }
+
+@derive(std.Eq, std.Json, Copy)
+pub struct SetRefuelPrice {
+    @std.Json(omit_empty: true) pub price: Option<spacemolt.Num> = .None
+}
+
+pub fn SetRefuelPrice.reply(body: spacemolt.Json) -> spacemolt.StationConfigResponse fails { std.json.Bad } { body.read<spacemolt.StationConfigResponse>()? }
+
+@derive(std.Eq, std.Json, Copy)
+pub struct SetRepairPrice {
+    @std.Json(omit_empty: true) pub price: Option<spacemolt.Num> = .None
+}
+
+pub fn SetRepairPrice.reply(body: spacemolt.Json) -> spacemolt.StationConfigResponse fails { std.json.Bad } { body.read<spacemolt.StationConfigResponse>()? }
+
+@derive(std.Eq, std.Json)
+pub struct SetServiceAccess {
+    pub access: SetServiceAccess.Access
+    pub r#service: str
+}
+
+@derive(std.Eq, std.Show)
+pub enum SetServiceAccess.Access {
+    Public
+    Faction
+    Unlisted(str)
+}
+
+pub fn SetServiceAccess.Access.of(word: str) -> SetServiceAccess.Access {
+    match word {
+        "public" => .Public,
+        "faction" => .Faction,
+        _ => .Unlisted(word.clone()),
+    }
+}
+
+pub fn SetServiceAccess.Access.word(x: SetServiceAccess.Access) -> str {
+    match x {
+        .Public => "public",
+        .Faction => "faction",
+        .Unlisted(word) => word.clone(),
+    }
+}
+
+impl std.Json for SetServiceAccess.Access {
+    fn to_json(x: Self, mut out: [u8], mut at: u64) { x.word().to_json(mut out, mut at) }
+    fn from_json(bytes: [u8], mut at: u64) -> SetServiceAccess.Access fails { std.json.Bad } { SetServiceAccess.Access.from_json_at(bytes, mut at, 0)? }
+    fn from_json_at(bytes: [u8], mut at: u64, _depth: u64) -> SetServiceAccess.Access fails { std.json.Bad } { SetServiceAccess.Access.of(std.json.get_str(bytes, mut at)?) }
+    fn absent() -> SetServiceAccess.Access fails { std.json.Bad } { fail std.json.Bad { at: 0, expected: "SetServiceAccess.Access", found: .Missing } }
+}
+
+pub fn SetServiceAccess.reply(body: spacemolt.Json) -> spacemolt.StationConfigResponse fails { std.json.Bad } { body.read<spacemolt.StationConfigResponse>()? }
+
+@derive(std.Eq, std.Json, Copy)
+pub struct SetToll {
+    pub price: spacemolt.Num
+}
+
+pub fn SetToll.reply(body: spacemolt.Json) -> spacemolt.StationConfigResponse fails { std.json.Bad } { body.read<spacemolt.StationConfigResponse>()? }
+
+@derive(std.Eq, std.Json)
+pub struct SetUpkeepBucket {
+    @std.Json(omit_empty: true) pub bucket: Option<str> = .None
+}
+
+pub fn SetUpkeepBucket.reply(body: spacemolt.Json) -> spacemolt.StationConfigResponse fails { std.json.Bad } { body.read<spacemolt.StationConfigResponse>()? }
+
+@derive(std.Eq, std.Json, Copy)
+pub struct StationInfo {}
+
+pub fn StationInfo.reply(body: spacemolt.Json) -> spacemolt.StationConfigResponse fails { std.json.Bad } { body.read<spacemolt.StationConfigResponse>()? }
+
+@derive(std.Eq, std.Json)
+pub struct StationSetName {
+    pub name: str
+}
+
+pub fn StationSetName.reply(body: spacemolt.Json) -> spacemolt.StationConfigResponse fails { std.json.Bad } { body.read<spacemolt.StationConfigResponse>()? }
+
+@derive(std.Eq, std.Json)
+pub struct Transfer {
+    pub direction: Transfer.Direction
+    pub facility_id: str
+    @std.Json(omit_empty: true) pub player_id: Option<str> = .None
+}
+
+@derive(std.Eq, std.Show)
+pub enum Transfer.Direction {
+    ToFaction
+    ToPlayer
+    Unlisted(str)
+}
+
+pub fn Transfer.Direction.of(word: str) -> Transfer.Direction {
+    match word {
+        "to_faction" => .ToFaction,
+        "to_player" => .ToPlayer,
+        _ => .Unlisted(word.clone()),
+    }
+}
+
+pub fn Transfer.Direction.word(x: Transfer.Direction) -> str {
+    match x {
+        .ToFaction => "to_faction",
+        .ToPlayer => "to_player",
+        .Unlisted(word) => word.clone(),
+    }
+}
+
+impl std.Json for Transfer.Direction {
+    fn to_json(x: Self, mut out: [u8], mut at: u64) { x.word().to_json(mut out, mut at) }
+    fn from_json(bytes: [u8], mut at: u64) -> Transfer.Direction fails { std.json.Bad } { Transfer.Direction.from_json_at(bytes, mut at, 0)? }
+    fn from_json_at(bytes: [u8], mut at: u64, _depth: u64) -> Transfer.Direction fails { std.json.Bad } { Transfer.Direction.of(std.json.get_str(bytes, mut at)?) }
+    fn absent() -> Transfer.Direction fails { std.json.Bad } { fail std.json.Bad { at: 0, expected: "Transfer.Direction", found: .Missing } }
+}
+
+pub fn Transfer.reply(body: spacemolt.Json) -> spacemolt.FacilityTransferResponse fails { std.json.Bad } { body.read<spacemolt.FacilityTransferResponse>()? }
+
+@derive(std.Eq, std.Json)
+pub struct Types {
+    @std.Json(omit_empty: true) pub category: Option<Types.Category> = .None
+    @std.Json(omit_empty: true) pub facility_type: Option<str> = .None
+    @std.Json(omit_empty: true) pub level: Option<spacemolt.Num> = .None
+    @std.Json(omit_empty: true) pub name: Option<str> = .None
+    @std.Json(omit_empty: true) pub page: Option<spacemolt.Num> = .None
+    @std.Json(omit_empty: true) pub per_page: Option<spacemolt.Num> = .None
+}
+
+@derive(std.Eq, std.Show)
+pub enum Types.Category {
+    Infrastructure
+    Service
+    Production
+    Faction
+    Personal
+    Unlisted(str)
+}
+
+pub fn Types.Category.of(word: str) -> Types.Category {
+    match word {
+        "infrastructure" => .Infrastructure,
+        "service" => .Service,
+        "production" => .Production,
+        "faction" => .Faction,
+        "personal" => .Personal,
+        _ => .Unlisted(word.clone()),
+    }
+}
+
+pub fn Types.Category.word(x: Types.Category) -> str {
+    match x {
+        .Infrastructure => "infrastructure",
+        .Service => "service",
+        .Production => "production",
+        .Faction => "faction",
+        .Personal => "personal",
+        .Unlisted(word) => word.clone(),
+    }
+}
+
+impl std.Json for Types.Category {
+    fn to_json(x: Self, mut out: [u8], mut at: u64) { x.word().to_json(mut out, mut at) }
+    fn from_json(bytes: [u8], mut at: u64) -> Types.Category fails { std.json.Bad } { Types.Category.from_json_at(bytes, mut at, 0)? }
+    fn from_json_at(bytes: [u8], mut at: u64, _depth: u64) -> Types.Category fails { std.json.Bad } { Types.Category.of(std.json.get_str(bytes, mut at)?) }
+    fn absent() -> Types.Category fails { std.json.Bad } { fail std.json.Bad { at: 0, expected: "Types.Category", found: .Missing } }
+}
+
+pub fn Types.reply(body: spacemolt.Json) -> spacemolt.FacilityTypesReply fails { std.json.Bad } { body.read<spacemolt.FacilityTypesReply>()? }
+
+@derive(std.Eq, std.Json)
+pub struct Unban {
+    pub player: str
+}
+
+pub fn Unban.reply(body: spacemolt.Json) -> spacemolt.StationConfigResponse fails { std.json.Bad } { body.read<spacemolt.StationConfigResponse>()? }
+
+@derive(std.Eq, std.Json)
+pub struct Upgrade {
+    @std.Json(omit_empty: true) pub bucket: Option<str> = .None
+    pub facility_id: str
+    pub facility_type: str
+    @std.Json(omit_empty: true) pub package_ids: Option<Vec<str>> = .None
+}
+
+pub fn Upgrade.reply(body: spacemolt.Json) -> spacemolt.FacilityUpgradeReply fails { std.json.Bad } { body.read<spacemolt.FacilityUpgradeReply>()? }
+
+@derive(std.Eq, std.Json, Copy)
+pub struct Upgrades {}
+
+pub fn Upgrades.reply(body: spacemolt.Json) -> spacemolt.FacilityUpgradesResponse fails { std.json.Bad } { body.read<spacemolt.FacilityUpgradesResponse>()? }

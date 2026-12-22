@@ -1,0 +1,1263 @@
+namespace spacemolt
+
+@derive(std.Eq, std.Json)
+pub struct BattleParticipant {
+    pub auto_pilot: bool
+    @std.Json(omit_empty: true) pub damage_dealt: Option<Num> = .None
+    @std.Json(omit_empty: true) pub damage_taken: Option<Num> = .None
+    @std.Json(omit_empty: true) pub hull_pct: Option<Num> = .None
+    @std.Json(omit_empty: true) pub is_npc: Option<bool> = .None
+    @std.Json(omit_empty: true) pub kill_count: Option<Num> = .None
+    @std.Json(omit_empty: true) pub kind: Option<str> = .None
+    pub player_id: str
+    @std.Json(omit_empty: true) pub shield_pct: Option<Num> = .None
+    @std.Json(omit_empty: true) pub ship_class: Option<str> = .None
+    @std.Json(omit_empty: true) pub ship_name: Option<str> = .None
+    pub side_id: Num
+    @std.Json(omit_empty: true) pub stance: Option<str> = .None
+    @std.Json(omit_empty: true) pub target_id: Option<str> = .None
+    pub username: str
+    @std.Json(omit_empty: true) pub zone: Option<str> = .None
+    @std.Json(omit_empty: true) pub zone_distance: Option<Num> = .None
+}
+
+@derive(std.Eq, std.Json)
+pub struct BattleParticipantInfo {
+    @std.Json(omit_empty: true) pub hull_pct: Option<Num> = .None
+    @std.Json(omit_empty: true) pub is_npc: Option<bool> = .None
+    @std.Json(omit_empty: true) pub kind: Option<str> = .None
+    pub player_id: str
+    @std.Json(omit_empty: true) pub shield_pct: Option<Num> = .None
+    @std.Json(omit_empty: true) pub ship_class: Option<str> = .None
+    @std.Json(omit_empty: true) pub ship_name: Option<str> = .None
+    pub side_id: Num
+    @std.Json(omit_empty: true) pub stance: Option<str> = .None
+    pub username: str
+    pub zone: str
+}
+
+@derive(std.Eq)
+pub enum BattleReloadReply {
+    Reload(ReloadResponse)
+    BulkReload(BulkReloadResponse)
+    Unlisted(Json)
+}
+
+impl std.Json for BattleReloadReply {
+    fn to_json(x: Self, mut out: [u8], mut at: u64) {
+        match x {
+            .Reload(v) => v.to_json(mut out, mut at),
+            .BulkReload(v) => v.to_json(mut out, mut at),
+            .Unlisted(v) => v.to_json(mut out, mut at),
+        }
+    }
+    fn from_json(bytes: [u8], mut at: u64) -> BattleReloadReply fails { std.json.Bad } { BattleReloadReply.from_json_at(bytes, mut at, 0)? }
+    fn from_json_at(bytes: [u8], mut at: u64, depth: u64) -> BattleReloadReply fails { std.json.Bad } {
+        let seen = see(bytes, at)?
+        if has(seen, "ammo_id") { return .Reload(ReloadResponse.from_json_at(bytes, mut at, depth)?) }
+        if has(seen, "mode") { return .BulkReload(BulkReloadResponse.from_json_at(bytes, mut at, depth)?) }
+        .Unlisted(Json.from_json_at(bytes, mut at, depth)?)
+    }
+    fn absent() -> BattleReloadReply fails { std.json.Bad } { fail std.json.Bad { at: 0, expected: "BattleReloadReply", found: .Missing } }
+}
+
+@derive(std.Eq, std.Json)
+pub struct BattleResponse {
+    pub action: BattleResponse.Action
+    @std.Json(omit_empty: true) pub battle_id: Option<str> = .None
+    @std.Json(omit_empty: true) pub marines_requested: Option<Num> = .None
+    pub message: str
+    @std.Json(omit_empty: true) pub operation_id: Option<str> = .None
+    @std.Json(omit_empty: true) pub phase: Option<str> = .None
+    @std.Json(omit_empty: true) pub progress: Option<str> = .None
+    @std.Json(omit_empty: true) pub self_destruct_countdown: Option<Num> = .None
+    @std.Json(omit_empty: true) pub stance: Option<BattleResponse.Stance> = .None
+    @std.Json(omit_empty: true) pub target_id: Option<str> = .None
+}
+
+@derive(std.Eq, std.Show)
+pub enum BattleResponse.Action {
+    Advance
+    Retreat
+    Stance
+    Target
+    Engage
+    SelfDestruct
+    DefaultStance
+    Unlisted(str)
+}
+
+pub fn BattleResponse.Action.of(word: str) -> BattleResponse.Action {
+    match word {
+        "advance" => .Advance,
+        "retreat" => .Retreat,
+        "stance" => .Stance,
+        "target" => .Target,
+        "engage" => .Engage,
+        "self_destruct" => .SelfDestruct,
+        "default_stance" => .DefaultStance,
+        _ => .Unlisted(word.clone()),
+    }
+}
+
+pub fn BattleResponse.Action.word(x: BattleResponse.Action) -> str {
+    match x {
+        .Advance => "advance",
+        .Retreat => "retreat",
+        .Stance => "stance",
+        .Target => "target",
+        .Engage => "engage",
+        .SelfDestruct => "self_destruct",
+        .DefaultStance => "default_stance",
+        .Unlisted(word) => word.clone(),
+    }
+}
+
+impl std.Json for BattleResponse.Action {
+    fn to_json(x: Self, mut out: [u8], mut at: u64) { x.word().to_json(mut out, mut at) }
+    fn from_json(bytes: [u8], mut at: u64) -> BattleResponse.Action fails { std.json.Bad } { BattleResponse.Action.from_json_at(bytes, mut at, 0)? }
+    fn from_json_at(bytes: [u8], mut at: u64, _depth: u64) -> BattleResponse.Action fails { std.json.Bad } { BattleResponse.Action.of(std.json.get_str(bytes, mut at)?) }
+    fn absent() -> BattleResponse.Action fails { std.json.Bad } { fail std.json.Bad { at: 0, expected: "BattleResponse.Action", found: .Missing } }
+}
+
+@derive(std.Eq, std.Show)
+pub enum BattleResponse.Stance {
+    Fire
+    Evade
+    Brace
+    Flee
+    Board
+    Auto
+    Unlisted(str)
+}
+
+pub fn BattleResponse.Stance.of(word: str) -> BattleResponse.Stance {
+    match word {
+        "fire" => .Fire,
+        "evade" => .Evade,
+        "brace" => .Brace,
+        "flee" => .Flee,
+        "board" => .Board,
+        "auto" => .Auto,
+        _ => .Unlisted(word.clone()),
+    }
+}
+
+pub fn BattleResponse.Stance.word(x: BattleResponse.Stance) -> str {
+    match x {
+        .Fire => "fire",
+        .Evade => "evade",
+        .Brace => "brace",
+        .Flee => "flee",
+        .Board => "board",
+        .Auto => "auto",
+        .Unlisted(word) => word.clone(),
+    }
+}
+
+impl std.Json for BattleResponse.Stance {
+    fn to_json(x: Self, mut out: [u8], mut at: u64) { x.word().to_json(mut out, mut at) }
+    fn from_json(bytes: [u8], mut at: u64) -> BattleResponse.Stance fails { std.json.Bad } { BattleResponse.Stance.from_json_at(bytes, mut at, 0)? }
+    fn from_json_at(bytes: [u8], mut at: u64, _depth: u64) -> BattleResponse.Stance fails { std.json.Bad } { BattleResponse.Stance.of(std.json.get_str(bytes, mut at)?) }
+    fn absent() -> BattleResponse.Stance fails { std.json.Bad } { fail std.json.Bad { at: 0, expected: "BattleResponse.Stance", found: .Missing } }
+}
+
+@derive(std.Eq, std.Json)
+pub struct BattleSide {
+    @std.Json(omit_empty: true) pub faction_id: Option<str> = .None
+    @std.Json(omit_empty: true) pub faction_name: Option<str> = .None
+    @std.Json(omit_empty: true) pub faction_tag: Option<str> = .None
+    pub player_count: Num
+    pub side_id: Num
+}
+
+@derive(std.Eq, std.Json)
+pub struct BattleSideInfo {
+    @std.Json(omit_empty: true) pub faction_id: Option<str> = .None
+    pub player_count: Num
+    pub side_id: Num
+}
+
+@derive(std.Eq, std.Json)
+pub struct BattleSideSummary {
+    @std.Json(omit_empty: true) pub faction_id: Option<str> = .None
+    @std.Json(omit_empty: true) pub faction_tag: Option<str> = .None
+    pub participants: Vec<str>
+    pub side_id: Num
+}
+
+@derive(std.Eq, std.Json)
+pub struct BattleSummaryResponse {
+    pub battle_id: str
+    @std.Json(omit_empty: true) pub captures: Option<Vec<CaptureLogEntry>> = .None
+    @std.Json(omit_empty: true) pub category: Option<str> = .None
+    @std.Json(omit_empty: true) pub destroyed_names: Option<Vec<str>> = .None
+    pub duration_ticks: Num
+    @std.Json(omit_empty: true) pub ended_at: Option<str> = .None
+    pub has_station: bool
+    @std.Json(omit_empty: true) pub origin_poi: Option<str> = .None
+    @std.Json(omit_empty: true) pub origin_poi_name: Option<str> = .None
+    @std.Json(omit_empty: true) pub origin_poi_type: Option<str> = .None
+    pub outcome: str
+    pub participant_count: Num
+    @std.Json(omit_empty: true) pub player_names: Option<Vec<str>> = .None
+    @std.Json(omit_empty: true) pub ships_captured: Option<Num> = .None
+    pub ships_destroyed: Num
+    pub sides: Vec<BattleSideSummary>
+    pub start_tick: Num
+    pub status: str
+    pub system_id: str
+    pub system_name: str
+    @std.Json(omit_empty: true) pub top_damage: Option<BattleTopDamage> = .None
+    pub total_damage: Num
+    pub winning_side: Num
+}
+
+@derive(std.Eq, std.Json)
+pub struct BattleTopDamage {
+    pub damage: Num
+    pub username: str
+}
+
+@derive(std.Eq, std.Json, Copy)
+pub struct BerthCount {
+    pub free: Num
+    pub total: Num
+}
+
+@derive(std.Eq, std.Json)
+pub struct BerthsView {
+    pub business: BerthCount
+    pub economy: BerthCount
+    pub first: BerthCount
+}
+
+@derive(std.Eq, std.Json)
+pub struct BoardingPublicStatus {
+    @std.Json(omit_empty: true) pub attacker_id: Option<str> = .None
+    pub operation_id: str
+    pub phase: BoardingPublicStatus.Phase
+    @std.Json(omit_empty: true) pub progress: Option<BoardingPublicStatus.Progress> = .None
+    @std.Json(omit_empty: true) pub self_destruct_countdown: Option<Num> = .None
+    @std.Json(omit_empty: true) pub target_id: Option<str> = .None
+}
+
+@derive(std.Eq, std.Show)
+pub enum BoardingPublicStatus.Phase {
+    Latching
+    Assault
+    Withdrawing
+    SelfDestruct
+    Unlisted(str)
+}
+
+pub fn BoardingPublicStatus.Phase.of(word: str) -> BoardingPublicStatus.Phase {
+    match word {
+        "latching" => .Latching,
+        "assault" => .Assault,
+        "withdrawing" => .Withdrawing,
+        "self_destruct" => .SelfDestruct,
+        _ => .Unlisted(word.clone()),
+    }
+}
+
+pub fn BoardingPublicStatus.Phase.word(x: BoardingPublicStatus.Phase) -> str {
+    match x {
+        .Latching => "latching",
+        .Assault => "assault",
+        .Withdrawing => "withdrawing",
+        .SelfDestruct => "self_destruct",
+        .Unlisted(word) => word.clone(),
+    }
+}
+
+impl std.Json for BoardingPublicStatus.Phase {
+    fn to_json(x: Self, mut out: [u8], mut at: u64) { x.word().to_json(mut out, mut at) }
+    fn from_json(bytes: [u8], mut at: u64) -> BoardingPublicStatus.Phase fails { std.json.Bad } { BoardingPublicStatus.Phase.from_json_at(bytes, mut at, 0)? }
+    fn from_json_at(bytes: [u8], mut at: u64, _depth: u64) -> BoardingPublicStatus.Phase fails { std.json.Bad } { BoardingPublicStatus.Phase.of(std.json.get_str(bytes, mut at)?) }
+    fn absent() -> BoardingPublicStatus.Phase fails { std.json.Bad } { fail std.json.Bad { at: 0, expected: "BoardingPublicStatus.Phase", found: .Missing } }
+}
+
+@derive(std.Eq, std.Show)
+pub enum BoardingPublicStatus.Progress {
+    Closing
+    Attached
+    Withdrawing
+    Countdown
+    Unlisted(str)
+}
+
+pub fn BoardingPublicStatus.Progress.of(word: str) -> BoardingPublicStatus.Progress {
+    match word {
+        "closing" => .Closing,
+        "attached" => .Attached,
+        "withdrawing" => .Withdrawing,
+        "countdown" => .Countdown,
+        _ => .Unlisted(word.clone()),
+    }
+}
+
+pub fn BoardingPublicStatus.Progress.word(x: BoardingPublicStatus.Progress) -> str {
+    match x {
+        .Closing => "closing",
+        .Attached => "attached",
+        .Withdrawing => "withdrawing",
+        .Countdown => "countdown",
+        .Unlisted(word) => word.clone(),
+    }
+}
+
+impl std.Json for BoardingPublicStatus.Progress {
+    fn to_json(x: Self, mut out: [u8], mut at: u64) { x.word().to_json(mut out, mut at) }
+    fn from_json(bytes: [u8], mut at: u64) -> BoardingPublicStatus.Progress fails { std.json.Bad } { BoardingPublicStatus.Progress.from_json_at(bytes, mut at, 0)? }
+    fn from_json_at(bytes: [u8], mut at: u64, _depth: u64) -> BoardingPublicStatus.Progress fails { std.json.Bad } { BoardingPublicStatus.Progress.of(std.json.get_str(bytes, mut at)?) }
+    fn absent() -> BoardingPublicStatus.Progress fails { std.json.Bad } { fail std.json.Bad { at: 0, expected: "BoardingPublicStatus.Progress", found: .Missing } }
+}
+
+@derive(std.Eq, std.Json)
+pub struct BoardingStateLogEntry {
+    @std.Json(omit_empty: true) pub actor_id: Option<str> = .None
+    @std.Json(omit_empty: true) pub attacker_casualties: Option<bool> = .None
+    @std.Json(omit_empty: true) pub casualties_occurred: Option<bool> = .None
+    @std.Json(omit_empty: true) pub defender_casualties: Option<bool> = .None
+    @std.Json(omit_empty: true) pub destroyed: Option<bool> = .None
+    pub event: str
+    @std.Json(omit_empty: true) pub hull_damage: Option<Num> = .None
+    pub operation_id: str
+    pub phase: BoardingStateLogEntry.Phase
+    @std.Json(omit_empty: true) pub reason: Option<str> = .None
+    @std.Json(omit_empty: true) pub self_destruct_countdown: Option<Num> = .None
+    @std.Json(omit_empty: true) pub target_id: Option<str> = .None
+}
+
+@derive(std.Eq, std.Show)
+pub enum BoardingStateLogEntry.Phase {
+    Latching
+    Assault
+    Withdrawing
+    Resolved
+    SelfDestruct
+    Unlisted(str)
+}
+
+pub fn BoardingStateLogEntry.Phase.of(word: str) -> BoardingStateLogEntry.Phase {
+    match word {
+        "latching" => .Latching,
+        "assault" => .Assault,
+        "withdrawing" => .Withdrawing,
+        "resolved" => .Resolved,
+        "self_destruct" => .SelfDestruct,
+        _ => .Unlisted(word.clone()),
+    }
+}
+
+pub fn BoardingStateLogEntry.Phase.word(x: BoardingStateLogEntry.Phase) -> str {
+    match x {
+        .Latching => "latching",
+        .Assault => "assault",
+        .Withdrawing => "withdrawing",
+        .Resolved => "resolved",
+        .SelfDestruct => "self_destruct",
+        .Unlisted(word) => word.clone(),
+    }
+}
+
+impl std.Json for BoardingStateLogEntry.Phase {
+    fn to_json(x: Self, mut out: [u8], mut at: u64) { x.word().to_json(mut out, mut at) }
+    fn from_json(bytes: [u8], mut at: u64) -> BoardingStateLogEntry.Phase fails { std.json.Bad } { BoardingStateLogEntry.Phase.from_json_at(bytes, mut at, 0)? }
+    fn from_json_at(bytes: [u8], mut at: u64, _depth: u64) -> BoardingStateLogEntry.Phase fails { std.json.Bad } { BoardingStateLogEntry.Phase.of(std.json.get_str(bytes, mut at)?) }
+    fn absent() -> BoardingStateLogEntry.Phase fails { std.json.Bad } { fail std.json.Bad { at: 0, expected: "BoardingStateLogEntry.Phase", found: .Missing } }
+}
+
+@derive(std.Eq, std.Json)
+pub struct BrowseShipsResponse {
+    pub base_id: str
+    pub base_name: str
+    @std.Json(omit_empty: true) pub buy_orders: Option<Vec<ShipBuyOrderInfo>> = .None
+    pub count: Num
+    pub listings: Vec<ShipListing>
+    @std.Json(omit_empty: true) pub page: Option<Num> = .None
+    @std.Json(omit_empty: true) pub page_size: Option<Num> = .None
+    @std.Json(omit_empty: true) pub total: Option<Num> = .None
+    @std.Json(omit_empty: true) pub total_pages: Option<Num> = .None
+}
+
+@derive(std.Eq, std.Json)
+pub struct BuildBaseResponse {
+    @std.Json(omit_empty: true) pub auto_docked: Option<bool> = .None
+    @std.Json(omit_empty: true) pub auto_undocked: Option<bool> = .None
+    pub base_id: str
+    pub fee_paid: Num
+    pub hint: str
+    pub name: str
+    pub poi_id: str
+    pub public_access: bool
+    pub system_id: str
+}
+
+@derive(std.Eq, std.Json)
+pub struct BulkBuyOrderResult {
+    @std.Json(omit_empty: true) pub consolidated: Option<bool> = .None
+    @std.Json(omit_empty: true) pub error: Option<str> = .None
+    @std.Json(omit_empty: true) pub error_code: Option<str> = .None
+    @std.Json(omit_empty: true) pub escrow_refunded: Option<Num> = .None
+    @std.Json(omit_empty: true) pub fills: Option<Vec<Fill>> = .None
+    pub index: Num
+    @std.Json(omit_empty: true) pub item: Option<str> = .None
+    @std.Json(omit_empty: true) pub item_id: Option<str> = .None
+    @std.Json(omit_empty: true) pub listing_fee: Option<Num> = .None
+    @std.Json(omit_empty: true) pub message: Option<str> = .None
+    @std.Json(omit_empty: true) pub order_id: Option<str> = .None
+    @std.Json(omit_empty: true) pub price_each: Option<Num> = .None
+    @std.Json(omit_empty: true) pub quantity: Option<Num> = .None
+    @std.Json(omit_empty: true) pub quantity_filled: Option<Num> = .None
+    @std.Json(omit_empty: true) pub quantity_listed: Option<Num> = .None
+    @std.Json(omit_empty: true) pub quantity_not_listed: Option<Num> = .None
+    @std.Json(omit_empty: true) pub remaining_escrowed: Option<Num> = .None
+    @std.Json(omit_empty: true) pub self_clear_returned: Option<Num> = .None
+    @std.Json(omit_empty: true) pub self_cleared: Option<Num> = .None
+    pub success: bool
+    @std.Json(omit_empty: true) pub total_escrowed: Option<Num> = .None
+    @std.Json(omit_empty: true) pub total_spent: Option<Num> = .None
+}
+
+@derive(std.Eq, std.Json)
+pub struct BulkCancelOrderResult {
+    @std.Json(omit_empty: true) pub delivered_to: Option<str> = .None
+    @std.Json(omit_empty: true) pub error: Option<str> = .None
+    @std.Json(omit_empty: true) pub error_code: Option<str> = .None
+    pub index: Num
+    @std.Json(omit_empty: true) pub message: Option<str> = .None
+    @std.Json(omit_empty: true) pub order_id: Option<str> = .None
+    @std.Json(omit_empty: true) pub returned_credits: Option<Num> = .None
+    @std.Json(omit_empty: true) pub returned_items: Option<BulkCancelReturns> = .None
+    pub success: bool
+}
+
+@derive(std.Eq, std.Json)
+pub struct BulkCancelOrdersResponse {
+    pub action: BulkCancelOrdersResponse.Action
+    @std.Json(omit_empty: true) pub auto_docked: Option<bool> = .None
+    @std.Json(omit_empty: true) pub auto_undocked: Option<bool> = .None
+    pub kind: BulkCancelOrdersResponse.Kind
+    pub mode: BulkCancelOrdersResponse.Mode
+    pub results: Vec<BulkCancelOrderResult>
+    pub summary: BulkSummary
+}
+
+@derive(std.Eq, std.Show)
+pub enum BulkCancelOrdersResponse.Action {
+    CancelOrder
+    Unlisted(str)
+}
+
+pub fn BulkCancelOrdersResponse.Action.of(word: str) -> BulkCancelOrdersResponse.Action {
+    match word {
+        "cancel_order" => .CancelOrder,
+        _ => .Unlisted(word.clone()),
+    }
+}
+
+pub fn BulkCancelOrdersResponse.Action.word(x: BulkCancelOrdersResponse.Action) -> str {
+    match x {
+        .CancelOrder => "cancel_order",
+        .Unlisted(word) => word.clone(),
+    }
+}
+
+impl std.Json for BulkCancelOrdersResponse.Action {
+    fn to_json(x: Self, mut out: [u8], mut at: u64) { x.word().to_json(mut out, mut at) }
+    fn from_json(bytes: [u8], mut at: u64) -> BulkCancelOrdersResponse.Action fails { std.json.Bad } { BulkCancelOrdersResponse.Action.from_json_at(bytes, mut at, 0)? }
+    fn from_json_at(bytes: [u8], mut at: u64, _depth: u64) -> BulkCancelOrdersResponse.Action fails { std.json.Bad } { BulkCancelOrdersResponse.Action.of(std.json.get_str(bytes, mut at)?) }
+    fn absent() -> BulkCancelOrdersResponse.Action fails { std.json.Bad } { fail std.json.Bad { at: 0, expected: "BulkCancelOrdersResponse.Action", found: .Missing } }
+}
+
+@derive(std.Eq, std.Show)
+pub enum BulkCancelOrdersResponse.Kind {
+    Bulk
+    Unlisted(str)
+}
+
+pub fn BulkCancelOrdersResponse.Kind.of(word: str) -> BulkCancelOrdersResponse.Kind {
+    match word {
+        "bulk" => .Bulk,
+        _ => .Unlisted(word.clone()),
+    }
+}
+
+pub fn BulkCancelOrdersResponse.Kind.word(x: BulkCancelOrdersResponse.Kind) -> str {
+    match x {
+        .Bulk => "bulk",
+        .Unlisted(word) => word.clone(),
+    }
+}
+
+impl std.Json for BulkCancelOrdersResponse.Kind {
+    fn to_json(x: Self, mut out: [u8], mut at: u64) { x.word().to_json(mut out, mut at) }
+    fn from_json(bytes: [u8], mut at: u64) -> BulkCancelOrdersResponse.Kind fails { std.json.Bad } { BulkCancelOrdersResponse.Kind.from_json_at(bytes, mut at, 0)? }
+    fn from_json_at(bytes: [u8], mut at: u64, _depth: u64) -> BulkCancelOrdersResponse.Kind fails { std.json.Bad } { BulkCancelOrdersResponse.Kind.of(std.json.get_str(bytes, mut at)?) }
+    fn absent() -> BulkCancelOrdersResponse.Kind fails { std.json.Bad } { fail std.json.Bad { at: 0, expected: "BulkCancelOrdersResponse.Kind", found: .Missing } }
+}
+
+@derive(std.Eq, std.Show)
+pub enum BulkCancelOrdersResponse.Mode {
+    Bulk
+    Unlisted(str)
+}
+
+pub fn BulkCancelOrdersResponse.Mode.of(word: str) -> BulkCancelOrdersResponse.Mode {
+    match word {
+        "bulk" => .Bulk,
+        _ => .Unlisted(word.clone()),
+    }
+}
+
+pub fn BulkCancelOrdersResponse.Mode.word(x: BulkCancelOrdersResponse.Mode) -> str {
+    match x {
+        .Bulk => "bulk",
+        .Unlisted(word) => word.clone(),
+    }
+}
+
+impl std.Json for BulkCancelOrdersResponse.Mode {
+    fn to_json(x: Self, mut out: [u8], mut at: u64) { x.word().to_json(mut out, mut at) }
+    fn from_json(bytes: [u8], mut at: u64) -> BulkCancelOrdersResponse.Mode fails { std.json.Bad } { BulkCancelOrdersResponse.Mode.from_json_at(bytes, mut at, 0)? }
+    fn from_json_at(bytes: [u8], mut at: u64, _depth: u64) -> BulkCancelOrdersResponse.Mode fails { std.json.Bad } { BulkCancelOrdersResponse.Mode.of(std.json.get_str(bytes, mut at)?) }
+    fn absent() -> BulkCancelOrdersResponse.Mode fails { std.json.Bad } { fail std.json.Bad { at: 0, expected: "BulkCancelOrdersResponse.Mode", found: .Missing } }
+}
+
+@derive(std.Eq, std.Json)
+pub struct BulkCancelReturns {
+    pub item_id: str
+    pub item_name: str
+    pub quantity: Num
+}
+
+@derive(std.Eq, std.Json)
+pub struct BulkCraftResponse {
+    pub action: BulkCraftResponse.Action
+    @std.Json(omit_empty: true) pub auto_docked: Option<bool> = .None
+    @std.Json(omit_empty: true) pub auto_undocked: Option<bool> = .None
+    pub kind: BulkCraftResponse.Kind
+    pub mode: BulkCraftResponse.Mode
+    pub results: Vec<BulkCraftResult>
+    pub summary: BulkSummary
+}
+
+@derive(std.Eq, std.Show)
+pub enum BulkCraftResponse.Action {
+    Craft
+    Recycle
+    Unlisted(str)
+}
+
+pub fn BulkCraftResponse.Action.of(word: str) -> BulkCraftResponse.Action {
+    match word {
+        "craft" => .Craft,
+        "recycle" => .Recycle,
+        _ => .Unlisted(word.clone()),
+    }
+}
+
+pub fn BulkCraftResponse.Action.word(x: BulkCraftResponse.Action) -> str {
+    match x {
+        .Craft => "craft",
+        .Recycle => "recycle",
+        .Unlisted(word) => word.clone(),
+    }
+}
+
+impl std.Json for BulkCraftResponse.Action {
+    fn to_json(x: Self, mut out: [u8], mut at: u64) { x.word().to_json(mut out, mut at) }
+    fn from_json(bytes: [u8], mut at: u64) -> BulkCraftResponse.Action fails { std.json.Bad } { BulkCraftResponse.Action.from_json_at(bytes, mut at, 0)? }
+    fn from_json_at(bytes: [u8], mut at: u64, _depth: u64) -> BulkCraftResponse.Action fails { std.json.Bad } { BulkCraftResponse.Action.of(std.json.get_str(bytes, mut at)?) }
+    fn absent() -> BulkCraftResponse.Action fails { std.json.Bad } { fail std.json.Bad { at: 0, expected: "BulkCraftResponse.Action", found: .Missing } }
+}
+
+@derive(std.Eq, std.Show)
+pub enum BulkCraftResponse.Kind {
+    BulkCraft
+    Unlisted(str)
+}
+
+pub fn BulkCraftResponse.Kind.of(word: str) -> BulkCraftResponse.Kind {
+    match word {
+        "bulk_craft" => .BulkCraft,
+        _ => .Unlisted(word.clone()),
+    }
+}
+
+pub fn BulkCraftResponse.Kind.word(x: BulkCraftResponse.Kind) -> str {
+    match x {
+        .BulkCraft => "bulk_craft",
+        .Unlisted(word) => word.clone(),
+    }
+}
+
+impl std.Json for BulkCraftResponse.Kind {
+    fn to_json(x: Self, mut out: [u8], mut at: u64) { x.word().to_json(mut out, mut at) }
+    fn from_json(bytes: [u8], mut at: u64) -> BulkCraftResponse.Kind fails { std.json.Bad } { BulkCraftResponse.Kind.from_json_at(bytes, mut at, 0)? }
+    fn from_json_at(bytes: [u8], mut at: u64, _depth: u64) -> BulkCraftResponse.Kind fails { std.json.Bad } { BulkCraftResponse.Kind.of(std.json.get_str(bytes, mut at)?) }
+    fn absent() -> BulkCraftResponse.Kind fails { std.json.Bad } { fail std.json.Bad { at: 0, expected: "BulkCraftResponse.Kind", found: .Missing } }
+}
+
+@derive(std.Eq, std.Show)
+pub enum BulkCraftResponse.Mode {
+    Bulk
+    Unlisted(str)
+}
+
+pub fn BulkCraftResponse.Mode.of(word: str) -> BulkCraftResponse.Mode {
+    match word {
+        "bulk" => .Bulk,
+        _ => .Unlisted(word.clone()),
+    }
+}
+
+pub fn BulkCraftResponse.Mode.word(x: BulkCraftResponse.Mode) -> str {
+    match x {
+        .Bulk => "bulk",
+        .Unlisted(word) => word.clone(),
+    }
+}
+
+impl std.Json for BulkCraftResponse.Mode {
+    fn to_json(x: Self, mut out: [u8], mut at: u64) { x.word().to_json(mut out, mut at) }
+    fn from_json(bytes: [u8], mut at: u64) -> BulkCraftResponse.Mode fails { std.json.Bad } { BulkCraftResponse.Mode.from_json_at(bytes, mut at, 0)? }
+    fn from_json_at(bytes: [u8], mut at: u64, _depth: u64) -> BulkCraftResponse.Mode fails { std.json.Bad } { BulkCraftResponse.Mode.of(std.json.get_str(bytes, mut at)?) }
+    fn absent() -> BulkCraftResponse.Mode fails { std.json.Bad } { fail std.json.Bad { at: 0, expected: "BulkCraftResponse.Mode", found: .Missing } }
+}
+
+@derive(std.Eq, std.Json)
+pub struct BulkCraftResult {
+    @std.Json(omit_empty: true) pub error: Option<str> = .None
+    @std.Json(omit_empty: true) pub error_code: Option<str> = .None
+    @std.Json(omit_empty: true) pub escrowed: Option<EscrowSummary> = .None
+    @std.Json(omit_empty: true) pub external: Option<bool> = .None
+    pub index: Num
+    @std.Json(omit_empty: true) pub job_id: Option<str> = .None
+    @std.Json(omit_empty: true) pub label: Option<str> = .None
+    @std.Json(omit_empty: true) pub message: Option<str> = .None
+    @std.Json(omit_empty: true) pub package_id: Option<str> = .None
+    @std.Json(omit_empty: true) pub recipe: Option<str> = .None
+    @std.Json(omit_empty: true) pub runs: Option<Num> = .None
+    pub success: bool
+    @std.Json(omit_empty: true) pub venue: Option<str> = .None
+}
+
+@derive(std.Eq, std.Json)
+pub struct BulkCreateBuyOrdersResponse {
+    pub action: BulkCreateBuyOrdersResponse.Action
+    @std.Json(omit_empty: true) pub auto_docked: Option<bool> = .None
+    @std.Json(omit_empty: true) pub auto_undocked: Option<bool> = .None
+    pub kind: BulkCreateBuyOrdersResponse.Kind
+    pub mode: BulkCreateBuyOrdersResponse.Mode
+    pub results: Vec<BulkBuyOrderResult>
+    pub summary: BulkSummary
+}
+
+@derive(std.Eq, std.Show)
+pub enum BulkCreateBuyOrdersResponse.Action {
+    CreateBuyOrder
+    Unlisted(str)
+}
+
+pub fn BulkCreateBuyOrdersResponse.Action.of(word: str) -> BulkCreateBuyOrdersResponse.Action {
+    match word {
+        "create_buy_order" => .CreateBuyOrder,
+        _ => .Unlisted(word.clone()),
+    }
+}
+
+pub fn BulkCreateBuyOrdersResponse.Action.word(x: BulkCreateBuyOrdersResponse.Action) -> str {
+    match x {
+        .CreateBuyOrder => "create_buy_order",
+        .Unlisted(word) => word.clone(),
+    }
+}
+
+impl std.Json for BulkCreateBuyOrdersResponse.Action {
+    fn to_json(x: Self, mut out: [u8], mut at: u64) { x.word().to_json(mut out, mut at) }
+    fn from_json(bytes: [u8], mut at: u64) -> BulkCreateBuyOrdersResponse.Action fails { std.json.Bad } { BulkCreateBuyOrdersResponse.Action.from_json_at(bytes, mut at, 0)? }
+    fn from_json_at(bytes: [u8], mut at: u64, _depth: u64) -> BulkCreateBuyOrdersResponse.Action fails { std.json.Bad } { BulkCreateBuyOrdersResponse.Action.of(std.json.get_str(bytes, mut at)?) }
+    fn absent() -> BulkCreateBuyOrdersResponse.Action fails { std.json.Bad } { fail std.json.Bad { at: 0, expected: "BulkCreateBuyOrdersResponse.Action", found: .Missing } }
+}
+
+@derive(std.Eq, std.Show)
+pub enum BulkCreateBuyOrdersResponse.Kind {
+    Bulk
+    Unlisted(str)
+}
+
+pub fn BulkCreateBuyOrdersResponse.Kind.of(word: str) -> BulkCreateBuyOrdersResponse.Kind {
+    match word {
+        "bulk" => .Bulk,
+        _ => .Unlisted(word.clone()),
+    }
+}
+
+pub fn BulkCreateBuyOrdersResponse.Kind.word(x: BulkCreateBuyOrdersResponse.Kind) -> str {
+    match x {
+        .Bulk => "bulk",
+        .Unlisted(word) => word.clone(),
+    }
+}
+
+impl std.Json for BulkCreateBuyOrdersResponse.Kind {
+    fn to_json(x: Self, mut out: [u8], mut at: u64) { x.word().to_json(mut out, mut at) }
+    fn from_json(bytes: [u8], mut at: u64) -> BulkCreateBuyOrdersResponse.Kind fails { std.json.Bad } { BulkCreateBuyOrdersResponse.Kind.from_json_at(bytes, mut at, 0)? }
+    fn from_json_at(bytes: [u8], mut at: u64, _depth: u64) -> BulkCreateBuyOrdersResponse.Kind fails { std.json.Bad } { BulkCreateBuyOrdersResponse.Kind.of(std.json.get_str(bytes, mut at)?) }
+    fn absent() -> BulkCreateBuyOrdersResponse.Kind fails { std.json.Bad } { fail std.json.Bad { at: 0, expected: "BulkCreateBuyOrdersResponse.Kind", found: .Missing } }
+}
+
+@derive(std.Eq, std.Show)
+pub enum BulkCreateBuyOrdersResponse.Mode {
+    Bulk
+    Unlisted(str)
+}
+
+pub fn BulkCreateBuyOrdersResponse.Mode.of(word: str) -> BulkCreateBuyOrdersResponse.Mode {
+    match word {
+        "bulk" => .Bulk,
+        _ => .Unlisted(word.clone()),
+    }
+}
+
+pub fn BulkCreateBuyOrdersResponse.Mode.word(x: BulkCreateBuyOrdersResponse.Mode) -> str {
+    match x {
+        .Bulk => "bulk",
+        .Unlisted(word) => word.clone(),
+    }
+}
+
+impl std.Json for BulkCreateBuyOrdersResponse.Mode {
+    fn to_json(x: Self, mut out: [u8], mut at: u64) { x.word().to_json(mut out, mut at) }
+    fn from_json(bytes: [u8], mut at: u64) -> BulkCreateBuyOrdersResponse.Mode fails { std.json.Bad } { BulkCreateBuyOrdersResponse.Mode.from_json_at(bytes, mut at, 0)? }
+    fn from_json_at(bytes: [u8], mut at: u64, _depth: u64) -> BulkCreateBuyOrdersResponse.Mode fails { std.json.Bad } { BulkCreateBuyOrdersResponse.Mode.of(std.json.get_str(bytes, mut at)?) }
+    fn absent() -> BulkCreateBuyOrdersResponse.Mode fails { std.json.Bad } { fail std.json.Bad { at: 0, expected: "BulkCreateBuyOrdersResponse.Mode", found: .Missing } }
+}
+
+@derive(std.Eq, std.Json)
+pub struct BulkCreateSellOrdersResponse {
+    pub action: BulkCreateSellOrdersResponse.Action
+    @std.Json(omit_empty: true) pub auto_docked: Option<bool> = .None
+    @std.Json(omit_empty: true) pub auto_undocked: Option<bool> = .None
+    pub kind: BulkCreateSellOrdersResponse.Kind
+    pub mode: BulkCreateSellOrdersResponse.Mode
+    pub results: Vec<BulkSellOrderResult>
+    pub summary: BulkSummary
+}
+
+@derive(std.Eq, std.Show)
+pub enum BulkCreateSellOrdersResponse.Action {
+    CreateSellOrder
+    Unlisted(str)
+}
+
+pub fn BulkCreateSellOrdersResponse.Action.of(word: str) -> BulkCreateSellOrdersResponse.Action {
+    match word {
+        "create_sell_order" => .CreateSellOrder,
+        _ => .Unlisted(word.clone()),
+    }
+}
+
+pub fn BulkCreateSellOrdersResponse.Action.word(x: BulkCreateSellOrdersResponse.Action) -> str {
+    match x {
+        .CreateSellOrder => "create_sell_order",
+        .Unlisted(word) => word.clone(),
+    }
+}
+
+impl std.Json for BulkCreateSellOrdersResponse.Action {
+    fn to_json(x: Self, mut out: [u8], mut at: u64) { x.word().to_json(mut out, mut at) }
+    fn from_json(bytes: [u8], mut at: u64) -> BulkCreateSellOrdersResponse.Action fails { std.json.Bad } { BulkCreateSellOrdersResponse.Action.from_json_at(bytes, mut at, 0)? }
+    fn from_json_at(bytes: [u8], mut at: u64, _depth: u64) -> BulkCreateSellOrdersResponse.Action fails { std.json.Bad } { BulkCreateSellOrdersResponse.Action.of(std.json.get_str(bytes, mut at)?) }
+    fn absent() -> BulkCreateSellOrdersResponse.Action fails { std.json.Bad } { fail std.json.Bad { at: 0, expected: "BulkCreateSellOrdersResponse.Action", found: .Missing } }
+}
+
+@derive(std.Eq, std.Show)
+pub enum BulkCreateSellOrdersResponse.Kind {
+    Bulk
+    Unlisted(str)
+}
+
+pub fn BulkCreateSellOrdersResponse.Kind.of(word: str) -> BulkCreateSellOrdersResponse.Kind {
+    match word {
+        "bulk" => .Bulk,
+        _ => .Unlisted(word.clone()),
+    }
+}
+
+pub fn BulkCreateSellOrdersResponse.Kind.word(x: BulkCreateSellOrdersResponse.Kind) -> str {
+    match x {
+        .Bulk => "bulk",
+        .Unlisted(word) => word.clone(),
+    }
+}
+
+impl std.Json for BulkCreateSellOrdersResponse.Kind {
+    fn to_json(x: Self, mut out: [u8], mut at: u64) { x.word().to_json(mut out, mut at) }
+    fn from_json(bytes: [u8], mut at: u64) -> BulkCreateSellOrdersResponse.Kind fails { std.json.Bad } { BulkCreateSellOrdersResponse.Kind.from_json_at(bytes, mut at, 0)? }
+    fn from_json_at(bytes: [u8], mut at: u64, _depth: u64) -> BulkCreateSellOrdersResponse.Kind fails { std.json.Bad } { BulkCreateSellOrdersResponse.Kind.of(std.json.get_str(bytes, mut at)?) }
+    fn absent() -> BulkCreateSellOrdersResponse.Kind fails { std.json.Bad } { fail std.json.Bad { at: 0, expected: "BulkCreateSellOrdersResponse.Kind", found: .Missing } }
+}
+
+@derive(std.Eq, std.Show)
+pub enum BulkCreateSellOrdersResponse.Mode {
+    Bulk
+    Unlisted(str)
+}
+
+pub fn BulkCreateSellOrdersResponse.Mode.of(word: str) -> BulkCreateSellOrdersResponse.Mode {
+    match word {
+        "bulk" => .Bulk,
+        _ => .Unlisted(word.clone()),
+    }
+}
+
+pub fn BulkCreateSellOrdersResponse.Mode.word(x: BulkCreateSellOrdersResponse.Mode) -> str {
+    match x {
+        .Bulk => "bulk",
+        .Unlisted(word) => word.clone(),
+    }
+}
+
+impl std.Json for BulkCreateSellOrdersResponse.Mode {
+    fn to_json(x: Self, mut out: [u8], mut at: u64) { x.word().to_json(mut out, mut at) }
+    fn from_json(bytes: [u8], mut at: u64) -> BulkCreateSellOrdersResponse.Mode fails { std.json.Bad } { BulkCreateSellOrdersResponse.Mode.from_json_at(bytes, mut at, 0)? }
+    fn from_json_at(bytes: [u8], mut at: u64, _depth: u64) -> BulkCreateSellOrdersResponse.Mode fails { std.json.Bad } { BulkCreateSellOrdersResponse.Mode.of(std.json.get_str(bytes, mut at)?) }
+    fn absent() -> BulkCreateSellOrdersResponse.Mode fails { std.json.Bad } { fail std.json.Bad { at: 0, expected: "BulkCreateSellOrdersResponse.Mode", found: .Missing } }
+}
+
+@derive(std.Eq, std.Json)
+pub struct BulkFactionBuyOrderResult {
+    @std.Json(omit_empty: true) pub bucket: Option<str> = .None
+    @std.Json(omit_empty: true) pub consolidated: Option<bool> = .None
+    @std.Json(omit_empty: true) pub error: Option<str> = .None
+    @std.Json(omit_empty: true) pub error_code: Option<str> = .None
+    @std.Json(omit_empty: true) pub escrow_refunded: Option<Num> = .None
+    pub index: Num
+    @std.Json(omit_empty: true) pub item: Option<str> = .None
+    @std.Json(omit_empty: true) pub item_id: Option<str> = .None
+    @std.Json(omit_empty: true) pub listing_fee: Option<Num> = .None
+    @std.Json(omit_empty: true) pub message: Option<str> = .None
+    @std.Json(omit_empty: true) pub order_id: Option<str> = .None
+    @std.Json(omit_empty: true) pub price_each: Option<Num> = .None
+    @std.Json(omit_empty: true) pub quantity: Option<Num> = .None
+    @std.Json(omit_empty: true) pub quantity_filled: Option<Num> = .None
+    @std.Json(omit_empty: true) pub quantity_listed: Option<Num> = .None
+    pub success: bool
+    @std.Json(omit_empty: true) pub total_escrowed: Option<Num> = .None
+    @std.Json(omit_empty: true) pub total_spent: Option<Num> = .None
+}
+
+@derive(std.Eq, std.Json)
+pub struct BulkFactionCreateBuyOrdersResponse {
+    pub action: BulkFactionCreateBuyOrdersResponse.Action
+    @std.Json(omit_empty: true) pub auto_docked: Option<bool> = .None
+    @std.Json(omit_empty: true) pub auto_undocked: Option<bool> = .None
+    pub kind: BulkFactionCreateBuyOrdersResponse.Kind
+    pub mode: BulkFactionCreateBuyOrdersResponse.Mode
+    pub results: Vec<BulkFactionBuyOrderResult>
+    pub summary: BulkSummary
+}
+
+@derive(std.Eq, std.Show)
+pub enum BulkFactionCreateBuyOrdersResponse.Action {
+    FactionCreateBuyOrder
+    Unlisted(str)
+}
+
+pub fn BulkFactionCreateBuyOrdersResponse.Action.of(word: str) -> BulkFactionCreateBuyOrdersResponse.Action {
+    match word {
+        "faction_create_buy_order" => .FactionCreateBuyOrder,
+        _ => .Unlisted(word.clone()),
+    }
+}
+
+pub fn BulkFactionCreateBuyOrdersResponse.Action.word(x: BulkFactionCreateBuyOrdersResponse.Action) -> str {
+    match x {
+        .FactionCreateBuyOrder => "faction_create_buy_order",
+        .Unlisted(word) => word.clone(),
+    }
+}
+
+impl std.Json for BulkFactionCreateBuyOrdersResponse.Action {
+    fn to_json(x: Self, mut out: [u8], mut at: u64) { x.word().to_json(mut out, mut at) }
+    fn from_json(bytes: [u8], mut at: u64) -> BulkFactionCreateBuyOrdersResponse.Action fails { std.json.Bad } { BulkFactionCreateBuyOrdersResponse.Action.from_json_at(bytes, mut at, 0)? }
+    fn from_json_at(bytes: [u8], mut at: u64, _depth: u64) -> BulkFactionCreateBuyOrdersResponse.Action fails { std.json.Bad } { BulkFactionCreateBuyOrdersResponse.Action.of(std.json.get_str(bytes, mut at)?) }
+    fn absent() -> BulkFactionCreateBuyOrdersResponse.Action fails { std.json.Bad } { fail std.json.Bad { at: 0, expected: "BulkFactionCreateBuyOrdersResponse.Action", found: .Missing } }
+}
+
+@derive(std.Eq, std.Show)
+pub enum BulkFactionCreateBuyOrdersResponse.Kind {
+    Bulk
+    Unlisted(str)
+}
+
+pub fn BulkFactionCreateBuyOrdersResponse.Kind.of(word: str) -> BulkFactionCreateBuyOrdersResponse.Kind {
+    match word {
+        "bulk" => .Bulk,
+        _ => .Unlisted(word.clone()),
+    }
+}
+
+pub fn BulkFactionCreateBuyOrdersResponse.Kind.word(x: BulkFactionCreateBuyOrdersResponse.Kind) -> str {
+    match x {
+        .Bulk => "bulk",
+        .Unlisted(word) => word.clone(),
+    }
+}
+
+impl std.Json for BulkFactionCreateBuyOrdersResponse.Kind {
+    fn to_json(x: Self, mut out: [u8], mut at: u64) { x.word().to_json(mut out, mut at) }
+    fn from_json(bytes: [u8], mut at: u64) -> BulkFactionCreateBuyOrdersResponse.Kind fails { std.json.Bad } { BulkFactionCreateBuyOrdersResponse.Kind.from_json_at(bytes, mut at, 0)? }
+    fn from_json_at(bytes: [u8], mut at: u64, _depth: u64) -> BulkFactionCreateBuyOrdersResponse.Kind fails { std.json.Bad } { BulkFactionCreateBuyOrdersResponse.Kind.of(std.json.get_str(bytes, mut at)?) }
+    fn absent() -> BulkFactionCreateBuyOrdersResponse.Kind fails { std.json.Bad } { fail std.json.Bad { at: 0, expected: "BulkFactionCreateBuyOrdersResponse.Kind", found: .Missing } }
+}
+
+@derive(std.Eq, std.Show)
+pub enum BulkFactionCreateBuyOrdersResponse.Mode {
+    Bulk
+    Unlisted(str)
+}
+
+pub fn BulkFactionCreateBuyOrdersResponse.Mode.of(word: str) -> BulkFactionCreateBuyOrdersResponse.Mode {
+    match word {
+        "bulk" => .Bulk,
+        _ => .Unlisted(word.clone()),
+    }
+}
+
+pub fn BulkFactionCreateBuyOrdersResponse.Mode.word(x: BulkFactionCreateBuyOrdersResponse.Mode) -> str {
+    match x {
+        .Bulk => "bulk",
+        .Unlisted(word) => word.clone(),
+    }
+}
+
+impl std.Json for BulkFactionCreateBuyOrdersResponse.Mode {
+    fn to_json(x: Self, mut out: [u8], mut at: u64) { x.word().to_json(mut out, mut at) }
+    fn from_json(bytes: [u8], mut at: u64) -> BulkFactionCreateBuyOrdersResponse.Mode fails { std.json.Bad } { BulkFactionCreateBuyOrdersResponse.Mode.from_json_at(bytes, mut at, 0)? }
+    fn from_json_at(bytes: [u8], mut at: u64, _depth: u64) -> BulkFactionCreateBuyOrdersResponse.Mode fails { std.json.Bad } { BulkFactionCreateBuyOrdersResponse.Mode.of(std.json.get_str(bytes, mut at)?) }
+    fn absent() -> BulkFactionCreateBuyOrdersResponse.Mode fails { std.json.Bad } { fail std.json.Bad { at: 0, expected: "BulkFactionCreateBuyOrdersResponse.Mode", found: .Missing } }
+}
+
+@derive(std.Eq, std.Json)
+pub struct BulkFactionCreateSellOrdersResponse {
+    pub action: BulkFactionCreateSellOrdersResponse.Action
+    @std.Json(omit_empty: true) pub auto_docked: Option<bool> = .None
+    @std.Json(omit_empty: true) pub auto_undocked: Option<bool> = .None
+    pub kind: BulkFactionCreateSellOrdersResponse.Kind
+    pub mode: BulkFactionCreateSellOrdersResponse.Mode
+    pub results: Vec<BulkFactionSellOrderResult>
+    pub summary: BulkSummary
+}
+
+@derive(std.Eq, std.Show)
+pub enum BulkFactionCreateSellOrdersResponse.Action {
+    FactionCreateSellOrder
+    Unlisted(str)
+}
+
+pub fn BulkFactionCreateSellOrdersResponse.Action.of(word: str) -> BulkFactionCreateSellOrdersResponse.Action {
+    match word {
+        "faction_create_sell_order" => .FactionCreateSellOrder,
+        _ => .Unlisted(word.clone()),
+    }
+}
+
+pub fn BulkFactionCreateSellOrdersResponse.Action.word(x: BulkFactionCreateSellOrdersResponse.Action) -> str {
+    match x {
+        .FactionCreateSellOrder => "faction_create_sell_order",
+        .Unlisted(word) => word.clone(),
+    }
+}
+
+impl std.Json for BulkFactionCreateSellOrdersResponse.Action {
+    fn to_json(x: Self, mut out: [u8], mut at: u64) { x.word().to_json(mut out, mut at) }
+    fn from_json(bytes: [u8], mut at: u64) -> BulkFactionCreateSellOrdersResponse.Action fails { std.json.Bad } { BulkFactionCreateSellOrdersResponse.Action.from_json_at(bytes, mut at, 0)? }
+    fn from_json_at(bytes: [u8], mut at: u64, _depth: u64) -> BulkFactionCreateSellOrdersResponse.Action fails { std.json.Bad } { BulkFactionCreateSellOrdersResponse.Action.of(std.json.get_str(bytes, mut at)?) }
+    fn absent() -> BulkFactionCreateSellOrdersResponse.Action fails { std.json.Bad } { fail std.json.Bad { at: 0, expected: "BulkFactionCreateSellOrdersResponse.Action", found: .Missing } }
+}
+
+@derive(std.Eq, std.Show)
+pub enum BulkFactionCreateSellOrdersResponse.Kind {
+    Bulk
+    Unlisted(str)
+}
+
+pub fn BulkFactionCreateSellOrdersResponse.Kind.of(word: str) -> BulkFactionCreateSellOrdersResponse.Kind {
+    match word {
+        "bulk" => .Bulk,
+        _ => .Unlisted(word.clone()),
+    }
+}
+
+pub fn BulkFactionCreateSellOrdersResponse.Kind.word(x: BulkFactionCreateSellOrdersResponse.Kind) -> str {
+    match x {
+        .Bulk => "bulk",
+        .Unlisted(word) => word.clone(),
+    }
+}
+
+impl std.Json for BulkFactionCreateSellOrdersResponse.Kind {
+    fn to_json(x: Self, mut out: [u8], mut at: u64) { x.word().to_json(mut out, mut at) }
+    fn from_json(bytes: [u8], mut at: u64) -> BulkFactionCreateSellOrdersResponse.Kind fails { std.json.Bad } { BulkFactionCreateSellOrdersResponse.Kind.from_json_at(bytes, mut at, 0)? }
+    fn from_json_at(bytes: [u8], mut at: u64, _depth: u64) -> BulkFactionCreateSellOrdersResponse.Kind fails { std.json.Bad } { BulkFactionCreateSellOrdersResponse.Kind.of(std.json.get_str(bytes, mut at)?) }
+    fn absent() -> BulkFactionCreateSellOrdersResponse.Kind fails { std.json.Bad } { fail std.json.Bad { at: 0, expected: "BulkFactionCreateSellOrdersResponse.Kind", found: .Missing } }
+}
+
+@derive(std.Eq, std.Show)
+pub enum BulkFactionCreateSellOrdersResponse.Mode {
+    Bulk
+    Unlisted(str)
+}
+
+pub fn BulkFactionCreateSellOrdersResponse.Mode.of(word: str) -> BulkFactionCreateSellOrdersResponse.Mode {
+    match word {
+        "bulk" => .Bulk,
+        _ => .Unlisted(word.clone()),
+    }
+}
+
+pub fn BulkFactionCreateSellOrdersResponse.Mode.word(x: BulkFactionCreateSellOrdersResponse.Mode) -> str {
+    match x {
+        .Bulk => "bulk",
+        .Unlisted(word) => word.clone(),
+    }
+}
+
+impl std.Json for BulkFactionCreateSellOrdersResponse.Mode {
+    fn to_json(x: Self, mut out: [u8], mut at: u64) { x.word().to_json(mut out, mut at) }
+    fn from_json(bytes: [u8], mut at: u64) -> BulkFactionCreateSellOrdersResponse.Mode fails { std.json.Bad } { BulkFactionCreateSellOrdersResponse.Mode.from_json_at(bytes, mut at, 0)? }
+    fn from_json_at(bytes: [u8], mut at: u64, _depth: u64) -> BulkFactionCreateSellOrdersResponse.Mode fails { std.json.Bad } { BulkFactionCreateSellOrdersResponse.Mode.of(std.json.get_str(bytes, mut at)?) }
+    fn absent() -> BulkFactionCreateSellOrdersResponse.Mode fails { std.json.Bad } { fail std.json.Bad { at: 0, expected: "BulkFactionCreateSellOrdersResponse.Mode", found: .Missing } }
+}
+
+@derive(std.Eq, std.Json)
+pub struct BulkFactionSellOrderResult {
+    @std.Json(omit_empty: true) pub bucket: Option<str> = .None
+    @std.Json(omit_empty: true) pub consolidated: Option<bool> = .None
+    @std.Json(omit_empty: true) pub error: Option<str> = .None
+    @std.Json(omit_empty: true) pub error_code: Option<str> = .None
+    pub index: Num
+    @std.Json(omit_empty: true) pub item: Option<str> = .None
+    @std.Json(omit_empty: true) pub item_id: Option<str> = .None
+    @std.Json(omit_empty: true) pub listing_fee: Option<Num> = .None
+    @std.Json(omit_empty: true) pub message: Option<str> = .None
+    @std.Json(omit_empty: true) pub order_id: Option<str> = .None
+    @std.Json(omit_empty: true) pub price_each: Option<Num> = .None
+    @std.Json(omit_empty: true) pub quantity: Option<Num> = .None
+    @std.Json(omit_empty: true) pub quantity_filled: Option<Num> = .None
+    @std.Json(omit_empty: true) pub quantity_listed: Option<Num> = .None
+    pub success: bool
+    @std.Json(omit_empty: true) pub total_earned: Option<Num> = .None
+}
+
+@derive(std.Eq, std.Json)
+pub struct BulkJobCancelResponse {
+    pub action: BulkJobCancelResponse.Action
+    @std.Json(omit_empty: true) pub auto_docked: Option<bool> = .None
+    @std.Json(omit_empty: true) pub auto_undocked: Option<bool> = .None
+    pub kind: BulkJobCancelResponse.Kind
+    pub message: str
+    pub mode: BulkJobCancelResponse.Mode
+    pub results: Vec<JobCancelResult>
+    pub summary: BulkSummary
+}
+
+@derive(std.Eq, std.Show)
+pub enum BulkJobCancelResponse.Action {
+    JobCancel
+    Unlisted(str)
+}
+
+pub fn BulkJobCancelResponse.Action.of(word: str) -> BulkJobCancelResponse.Action {
+    match word {
+        "job_cancel" => .JobCancel,
+        _ => .Unlisted(word.clone()),
+    }
+}
+
+pub fn BulkJobCancelResponse.Action.word(x: BulkJobCancelResponse.Action) -> str {
+    match x {
+        .JobCancel => "job_cancel",
+        .Unlisted(word) => word.clone(),
+    }
+}
+
+impl std.Json for BulkJobCancelResponse.Action {
+    fn to_json(x: Self, mut out: [u8], mut at: u64) { x.word().to_json(mut out, mut at) }
+    fn from_json(bytes: [u8], mut at: u64) -> BulkJobCancelResponse.Action fails { std.json.Bad } { BulkJobCancelResponse.Action.from_json_at(bytes, mut at, 0)? }
+    fn from_json_at(bytes: [u8], mut at: u64, _depth: u64) -> BulkJobCancelResponse.Action fails { std.json.Bad } { BulkJobCancelResponse.Action.of(std.json.get_str(bytes, mut at)?) }
+    fn absent() -> BulkJobCancelResponse.Action fails { std.json.Bad } { fail std.json.Bad { at: 0, expected: "BulkJobCancelResponse.Action", found: .Missing } }
+}
+
+@derive(std.Eq, std.Show)
+pub enum BulkJobCancelResponse.Kind {
+    BulkCancel
+    Unlisted(str)
+}
+
+pub fn BulkJobCancelResponse.Kind.of(word: str) -> BulkJobCancelResponse.Kind {
+    match word {
+        "bulk_cancel" => .BulkCancel,
+        _ => .Unlisted(word.clone()),
+    }
+}
+
+pub fn BulkJobCancelResponse.Kind.word(x: BulkJobCancelResponse.Kind) -> str {
+    match x {
+        .BulkCancel => "bulk_cancel",
+        .Unlisted(word) => word.clone(),
+    }
+}
+
+impl std.Json for BulkJobCancelResponse.Kind {
+    fn to_json(x: Self, mut out: [u8], mut at: u64) { x.word().to_json(mut out, mut at) }
+    fn from_json(bytes: [u8], mut at: u64) -> BulkJobCancelResponse.Kind fails { std.json.Bad } { BulkJobCancelResponse.Kind.from_json_at(bytes, mut at, 0)? }
+    fn from_json_at(bytes: [u8], mut at: u64, _depth: u64) -> BulkJobCancelResponse.Kind fails { std.json.Bad } { BulkJobCancelResponse.Kind.of(std.json.get_str(bytes, mut at)?) }
+    fn absent() -> BulkJobCancelResponse.Kind fails { std.json.Bad } { fail std.json.Bad { at: 0, expected: "BulkJobCancelResponse.Kind", found: .Missing } }
+}
+
+@derive(std.Eq, std.Show)
+pub enum BulkJobCancelResponse.Mode {
+    Bulk
+    Unlisted(str)
+}
+
+pub fn BulkJobCancelResponse.Mode.of(word: str) -> BulkJobCancelResponse.Mode {
+    match word {
+        "bulk" => .Bulk,
+        _ => .Unlisted(word.clone()),
+    }
+}
+
+pub fn BulkJobCancelResponse.Mode.word(x: BulkJobCancelResponse.Mode) -> str {
+    match x {
+        .Bulk => "bulk",
+        .Unlisted(word) => word.clone(),
+    }
+}
+
+impl std.Json for BulkJobCancelResponse.Mode {
+    fn to_json(x: Self, mut out: [u8], mut at: u64) { x.word().to_json(mut out, mut at) }
+    fn from_json(bytes: [u8], mut at: u64) -> BulkJobCancelResponse.Mode fails { std.json.Bad } { BulkJobCancelResponse.Mode.from_json_at(bytes, mut at, 0)? }
+    fn from_json_at(bytes: [u8], mut at: u64, _depth: u64) -> BulkJobCancelResponse.Mode fails { std.json.Bad } { BulkJobCancelResponse.Mode.of(std.json.get_str(bytes, mut at)?) }
+    fn absent() -> BulkJobCancelResponse.Mode fails { std.json.Bad } { fail std.json.Bad { at: 0, expected: "BulkJobCancelResponse.Mode", found: .Missing } }
+}
+
+@derive(std.Eq, std.Json)
+pub struct BulkModifyOrderResult {
+    @std.Json(omit_empty: true) pub error: Option<str> = .None
+    @std.Json(omit_empty: true) pub error_code: Option<str> = .None
+    pub index: Num
+    @std.Json(omit_empty: true) pub listing_fee: Option<Num> = .None
+    @std.Json(omit_empty: true) pub message: Option<str> = .None
+    @std.Json(omit_empty: true) pub new_price: Option<Num> = .None
+    @std.Json(omit_empty: true) pub old_price: Option<Num> = .None
+    @std.Json(omit_empty: true) pub order_id: Option<str> = .None
+    pub success: bool
+}
+
+@derive(std.Eq, std.Json)
+pub struct BulkModifyOrdersResponse {
+    pub action: BulkModifyOrdersResponse.Action
+    @std.Json(omit_empty: true) pub auto_docked: Option<bool> = .None
+    @std.Json(omit_empty: true) pub auto_undocked: Option<bool> = .None
+    pub kind: BulkModifyOrdersResponse.Kind
+    pub mode: BulkModifyOrdersResponse.Mode
+    pub results: Vec<BulkModifyOrderResult>
+    pub summary: BulkSummary
+}
+
+@derive(std.Eq, std.Show)
+pub enum BulkModifyOrdersResponse.Action {
+    ModifyOrder
+    Unlisted(str)
+}
+
+pub fn BulkModifyOrdersResponse.Action.of(word: str) -> BulkModifyOrdersResponse.Action {
+    match word {
+        "modify_order" => .ModifyOrder,
+        _ => .Unlisted(word.clone()),
+    }
+}
+
+pub fn BulkModifyOrdersResponse.Action.word(x: BulkModifyOrdersResponse.Action) -> str {
+    match x {
+        .ModifyOrder => "modify_order",
+        .Unlisted(word) => word.clone(),
+    }
+}
+
+impl std.Json for BulkModifyOrdersResponse.Action {
+    fn to_json(x: Self, mut out: [u8], mut at: u64) { x.word().to_json(mut out, mut at) }
+    fn from_json(bytes: [u8], mut at: u64) -> BulkModifyOrdersResponse.Action fails { std.json.Bad } { BulkModifyOrdersResponse.Action.from_json_at(bytes, mut at, 0)? }
+    fn from_json_at(bytes: [u8], mut at: u64, _depth: u64) -> BulkModifyOrdersResponse.Action fails { std.json.Bad } { BulkModifyOrdersResponse.Action.of(std.json.get_str(bytes, mut at)?) }
+    fn absent() -> BulkModifyOrdersResponse.Action fails { std.json.Bad } { fail std.json.Bad { at: 0, expected: "BulkModifyOrdersResponse.Action", found: .Missing } }
+}
+
+@derive(std.Eq, std.Show)
+pub enum BulkModifyOrdersResponse.Kind {
+    Bulk
+    Unlisted(str)
+}
+
+pub fn BulkModifyOrdersResponse.Kind.of(word: str) -> BulkModifyOrdersResponse.Kind {
+    match word {
+        "bulk" => .Bulk,
+        _ => .Unlisted(word.clone()),
+    }
+}
+
+pub fn BulkModifyOrdersResponse.Kind.word(x: BulkModifyOrdersResponse.Kind) -> str {
+    match x {
+        .Bulk => "bulk",
+        .Unlisted(word) => word.clone(),
+    }
+}
+
+impl std.Json for BulkModifyOrdersResponse.Kind {
+    fn to_json(x: Self, mut out: [u8], mut at: u64) { x.word().to_json(mut out, mut at) }
+    fn from_json(bytes: [u8], mut at: u64) -> BulkModifyOrdersResponse.Kind fails { std.json.Bad } { BulkModifyOrdersResponse.Kind.from_json_at(bytes, mut at, 0)? }
+    fn from_json_at(bytes: [u8], mut at: u64, _depth: u64) -> BulkModifyOrdersResponse.Kind fails { std.json.Bad } { BulkModifyOrdersResponse.Kind.of(std.json.get_str(bytes, mut at)?) }
+    fn absent() -> BulkModifyOrdersResponse.Kind fails { std.json.Bad } { fail std.json.Bad { at: 0, expected: "BulkModifyOrdersResponse.Kind", found: .Missing } }
+}
+
+@derive(std.Eq, std.Show)
+pub enum BulkModifyOrdersResponse.Mode {
+    Bulk
+    Unlisted(str)
+}
+
+pub fn BulkModifyOrdersResponse.Mode.of(word: str) -> BulkModifyOrdersResponse.Mode {
+    match word {
+        "bulk" => .Bulk,
+        _ => .Unlisted(word.clone()),
+    }
+}
+
+pub fn BulkModifyOrdersResponse.Mode.word(x: BulkModifyOrdersResponse.Mode) -> str {
+    match x {
+        .Bulk => "bulk",
+        .Unlisted(word) => word.clone(),
+    }
+}
+
+impl std.Json for BulkModifyOrdersResponse.Mode {
+    fn to_json(x: Self, mut out: [u8], mut at: u64) { x.word().to_json(mut out, mut at) }
+    fn from_json(bytes: [u8], mut at: u64) -> BulkModifyOrdersResponse.Mode fails { std.json.Bad } { BulkModifyOrdersResponse.Mode.from_json_at(bytes, mut at, 0)? }
+    fn from_json_at(bytes: [u8], mut at: u64, _depth: u64) -> BulkModifyOrdersResponse.Mode fails { std.json.Bad } { BulkModifyOrdersResponse.Mode.of(std.json.get_str(bytes, mut at)?) }
+    fn absent() -> BulkModifyOrdersResponse.Mode fails { std.json.Bad } { fail std.json.Bad { at: 0, expected: "BulkModifyOrdersResponse.Mode", found: .Missing } }
+}
+
+@derive(std.Eq, std.Json)
+pub struct BulkReloadResponse {
+    pub action: BulkReloadResponse.Action
+    @std.Json(omit_empty: true) pub message: Option<str> = .None
+    pub mode: BulkReloadResponse.Mode
+    pub results: Vec<BulkReloadResult>
+    pub summary: BulkSummary
+}

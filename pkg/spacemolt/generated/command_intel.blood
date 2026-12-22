@@ -1,0 +1,114 @@
+namespace spacemolt.intel
+
+@derive(std.Eq)
+pub enum Command {
+    Espionage(Espionage)
+    IntelStatus(IntelStatus)
+    QueryIntel(QueryIntel)
+    QueryTradeIntel(QueryTradeIntel)
+    ScanPoi(ScanPoi)
+    SubmitIntel(SubmitIntel)
+    SubmitTradeIntel(SubmitTradeIntel)
+    TradeIntelStatus(TradeIntelStatus)
+}
+
+pub fn Command.action(c: Command) -> str {
+    match c {
+        .Espionage(_) => "espionage",
+        .IntelStatus(_) => "intel_status",
+        .QueryIntel(_) => "query_intel",
+        .QueryTradeIntel(_) => "query_trade_intel",
+        .ScanPoi(_) => "scan_poi",
+        .SubmitIntel(_) => "submit_intel",
+        .SubmitTradeIntel(_) => "submit_trade_intel",
+        .TradeIntelStatus(_) => "trade_intel_status",
+    }
+}
+
+pub fn Command.payload(c: Command) -> spacemolt.Json {
+    match c {
+        .Espionage(x) => spacemolt.Json.of(x),
+        .IntelStatus(x) => spacemolt.Json.of(x),
+        .QueryIntel(x) => spacemolt.Json.of(x),
+        .QueryTradeIntel(x) => spacemolt.Json.of(x),
+        .ScanPoi(x) => spacemolt.Json.of(x),
+        .SubmitIntel(x) => spacemolt.Json.of(x),
+        .SubmitTradeIntel(x) => spacemolt.Json.of(x),
+        .TradeIntelStatus(x) => spacemolt.Json.of(x),
+    }
+}
+
+pub fn Command.read(action: str, payload: spacemolt.Json) -> Option<Command> fails { std.json.Bad } {
+    match action {
+        "espionage" => .Some(.Espionage(payload.read<Espionage>()?)),
+        "intel_status" => .Some(.IntelStatus(payload.read<IntelStatus>()?)),
+        "query_intel" => .Some(.QueryIntel(payload.read<QueryIntel>()?)),
+        "query_trade_intel" => .Some(.QueryTradeIntel(payload.read<QueryTradeIntel>()?)),
+        "scan_poi" => .Some(.ScanPoi(payload.read<ScanPoi>()?)),
+        "submit_intel" => .Some(.SubmitIntel(payload.read<SubmitIntel>()?)),
+        "submit_trade_intel" => .Some(.SubmitTradeIntel(payload.read<SubmitTradeIntel>()?)),
+        "trade_intel_status" => .Some(.TradeIntelStatus(payload.read<TradeIntelStatus>()?)),
+        _ => .None,
+    }
+}
+
+@derive(std.Eq, std.Json, Copy)
+pub struct Espionage {}
+
+pub fn Espionage.reply(body: spacemolt.Json) -> spacemolt.EspionageResponse fails { std.json.Bad } { body.read<spacemolt.EspionageResponse>()? }
+
+@derive(std.Eq, std.Json, Copy)
+pub struct IntelStatus {}
+
+pub fn IntelStatus.reply(body: spacemolt.Json) -> spacemolt.FactionIntelStatusResponse fails { std.json.Bad } { body.read<spacemolt.FactionIntelStatusResponse>()? }
+
+@derive(std.Eq, std.Json)
+pub struct QueryIntel {
+    @std.Json(omit_empty: true) pub limit: Option<spacemolt.Num> = .None
+    @std.Json(omit_empty: true) pub offset: Option<spacemolt.Num> = .None
+    @std.Json(omit_empty: true) pub poi_type: Option<str> = .None
+    @std.Json(omit_empty: true) pub resource_type: Option<str> = .None
+    @std.Json(omit_empty: true) pub source_faction_id: Option<str> = .None
+    @std.Json(omit_empty: true) pub system_id: Option<str> = .None
+    @std.Json(omit_empty: true) pub system_name: Option<str> = .None
+}
+
+pub fn QueryIntel.reply(body: spacemolt.Json) -> spacemolt.FactionQueryIntelResponse fails { std.json.Bad } { body.read<spacemolt.FactionQueryIntelResponse>()? }
+
+@derive(std.Eq, std.Json)
+pub struct QueryTradeIntel {
+    @std.Json(omit_empty: true) pub base_id: Option<str> = .None
+    @std.Json(omit_empty: true) pub item_id: Option<str> = .None
+    @std.Json(omit_empty: true) pub limit: Option<spacemolt.Num> = .None
+    @std.Json(omit_empty: true) pub offset: Option<spacemolt.Num> = .None
+    @std.Json(omit_empty: true) pub source_faction_id: Option<str> = .None
+    @std.Json(omit_empty: true) pub station_name: Option<str> = .None
+}
+
+pub fn QueryTradeIntel.reply(body: spacemolt.Json) -> spacemolt.FactionQueryTradeIntelResponse fails { std.json.Bad } { body.read<spacemolt.FactionQueryTradeIntelResponse>()? }
+
+@derive(std.Eq, std.Json)
+pub struct ScanPoi {
+    pub poi_id: str
+}
+
+pub fn ScanPoi.reply(body: spacemolt.Json) -> spacemolt.FactionScanPoiResponse fails { std.json.Bad } { body.read<spacemolt.FactionScanPoiResponse>()? }
+
+@derive(std.Eq, std.Json)
+pub struct SubmitIntel {
+    pub systems: Vec<spacemolt.Json>
+}
+
+pub fn SubmitIntel.reply(body: spacemolt.Json) -> spacemolt.FactionSubmitIntelResponse fails { std.json.Bad } { body.read<spacemolt.FactionSubmitIntelResponse>()? }
+
+@derive(std.Eq, std.Json)
+pub struct SubmitTradeIntel {
+    pub stations: Vec<spacemolt.Json>
+}
+
+pub fn SubmitTradeIntel.reply(body: spacemolt.Json) -> spacemolt.FactionSubmitTradeIntelResponse fails { std.json.Bad } { body.read<spacemolt.FactionSubmitTradeIntelResponse>()? }
+
+@derive(std.Eq, std.Json, Copy)
+pub struct TradeIntelStatus {}
+
+pub fn TradeIntelStatus.reply(body: spacemolt.Json) -> spacemolt.FactionTradeIntelStatusResponse fails { std.json.Bad } { body.read<spacemolt.FactionTradeIntelStatusResponse>()? }

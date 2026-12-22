@@ -1,0 +1,256 @@
+namespace spacemolt.battle
+
+@derive(std.Eq)
+pub enum Command {
+    Advance(Advance)
+    DefaultStance(DefaultStance)
+    Engage(Engage)
+    Log(Log)
+    Reload(Reload)
+    Retreat(Retreat)
+    SelfDestruct(SelfDestruct)
+    Stance(Stance)
+    Status(Status)
+    Summary(Summary)
+    Target(Target)
+}
+
+pub fn Command.action(c: Command) -> str {
+    match c {
+        .Advance(_) => "advance",
+        .DefaultStance(_) => "default_stance",
+        .Engage(_) => "engage",
+        .Log(_) => "log",
+        .Reload(_) => "reload",
+        .Retreat(_) => "retreat",
+        .SelfDestruct(_) => "self_destruct",
+        .Stance(_) => "stance",
+        .Status(_) => "status",
+        .Summary(_) => "summary",
+        .Target(_) => "target",
+    }
+}
+
+pub fn Command.payload(c: Command) -> spacemolt.Json {
+    match c {
+        .Advance(x) => spacemolt.Json.of(x),
+        .DefaultStance(x) => spacemolt.Json.of(x),
+        .Engage(x) => spacemolt.Json.of(x),
+        .Log(x) => spacemolt.Json.of(x),
+        .Reload(x) => spacemolt.Json.of(x),
+        .Retreat(x) => spacemolt.Json.of(x),
+        .SelfDestruct(x) => spacemolt.Json.of(x),
+        .Stance(x) => spacemolt.Json.of(x),
+        .Status(x) => spacemolt.Json.of(x),
+        .Summary(x) => spacemolt.Json.of(x),
+        .Target(x) => spacemolt.Json.of(x),
+    }
+}
+
+pub fn Command.read(action: str, payload: spacemolt.Json) -> Option<Command> fails { std.json.Bad } {
+    match action {
+        "advance" => .Some(.Advance(payload.read<Advance>()?)),
+        "default_stance" => .Some(.DefaultStance(payload.read<DefaultStance>()?)),
+        "engage" => .Some(.Engage(payload.read<Engage>()?)),
+        "log" => .Some(.Log(payload.read<Log>()?)),
+        "reload" => .Some(.Reload(payload.read<Reload>()?)),
+        "retreat" => .Some(.Retreat(payload.read<Retreat>()?)),
+        "self_destruct" => .Some(.SelfDestruct(payload.read<SelfDestruct>()?)),
+        "stance" => .Some(.Stance(payload.read<Stance>()?)),
+        "status" => .Some(.Status(payload.read<Status>()?)),
+        "summary" => .Some(.Summary(payload.read<Summary>()?)),
+        "target" => .Some(.Target(payload.read<Target>()?)),
+        _ => .None,
+    }
+}
+
+@derive(std.Eq, std.Json, Copy)
+pub struct Advance {}
+
+pub fn Advance.reply(body: spacemolt.Json) -> spacemolt.BattleResponse fails { std.json.Bad } { body.read<spacemolt.BattleResponse>()? }
+
+@derive(std.Eq, std.Json)
+pub struct DefaultStance {
+    pub id: DefaultStance.Id
+}
+
+@derive(std.Eq, std.Show)
+pub enum DefaultStance.Id {
+    Auto
+    Fire
+    Evade
+    Brace
+    Flee
+    Unlisted(str)
+}
+
+pub fn DefaultStance.Id.of(word: str) -> DefaultStance.Id {
+    match word {
+        "auto" => .Auto,
+        "fire" => .Fire,
+        "evade" => .Evade,
+        "brace" => .Brace,
+        "flee" => .Flee,
+        _ => .Unlisted(word.clone()),
+    }
+}
+
+pub fn DefaultStance.Id.word(x: DefaultStance.Id) -> str {
+    match x {
+        .Auto => "auto",
+        .Fire => "fire",
+        .Evade => "evade",
+        .Brace => "brace",
+        .Flee => "flee",
+        .Unlisted(word) => word.clone(),
+    }
+}
+
+impl std.Json for DefaultStance.Id {
+    fn to_json(x: Self, mut out: [u8], mut at: u64) { x.word().to_json(mut out, mut at) }
+    fn from_json(bytes: [u8], mut at: u64) -> DefaultStance.Id fails { std.json.Bad } { DefaultStance.Id.from_json_at(bytes, mut at, 0)? }
+    fn from_json_at(bytes: [u8], mut at: u64, _depth: u64) -> DefaultStance.Id fails { std.json.Bad } { DefaultStance.Id.of(std.json.get_str(bytes, mut at)?) }
+    fn absent() -> DefaultStance.Id fails { std.json.Bad } { fail std.json.Bad { at: 0, expected: "DefaultStance.Id", found: .Missing } }
+}
+
+pub fn DefaultStance.reply(body: spacemolt.Json) -> spacemolt.BattleResponse fails { std.json.Bad } { body.read<spacemolt.BattleResponse>()? }
+
+@derive(std.Eq, std.Json, Copy)
+pub struct Engage {
+    @std.Json(omit_empty: true) pub side_id: Option<spacemolt.Num> = .None
+}
+
+pub fn Engage.reply(body: spacemolt.Json) -> spacemolt.BattleResponse fails { std.json.Bad } { body.read<spacemolt.BattleResponse>()? }
+
+@derive(std.Eq, std.Json)
+pub struct Log {
+    pub id: str
+    @std.Json(omit_empty: true) pub limit: Option<spacemolt.Num> = .None
+    @std.Json(omit_empty: true) pub tick_end: Option<spacemolt.Num> = .None
+    @std.Json(omit_empty: true) pub tick_start: Option<spacemolt.Num> = .None
+}
+
+pub fn Log.reply(body: spacemolt.Json) -> spacemolt.GetBattleLogResponse fails { std.json.Bad } { body.read<spacemolt.GetBattleLogResponse>()? }
+
+@derive(std.Eq, std.Json)
+pub struct Reload {
+    @std.Json(omit_empty: true) pub id: Option<str> = .None
+    @std.Json(omit_empty: true) pub target: Option<str> = .None
+    @std.Json(omit_empty: true) pub weapons: Option<Vec<Reload.Weapons>> = .None
+}
+
+@derive(std.Eq, std.Json)
+pub struct Reload.Weapons {
+    @std.Json(omit_empty: true) pub ammo_item_id: Option<str> = .None
+    @std.Json(omit_empty: true) pub weapon_instance_id: Option<str> = .None
+}
+
+pub fn Reload.reply(body: spacemolt.Json) -> spacemolt.BattleReloadReply fails { std.json.Bad } { body.read<spacemolt.BattleReloadReply>()? }
+
+@derive(std.Eq, std.Json, Copy)
+pub struct Retreat {}
+
+pub fn Retreat.reply(body: spacemolt.Json) -> spacemolt.BattleResponse fails { std.json.Bad } { body.read<spacemolt.BattleResponse>()? }
+
+@derive(std.Eq, std.Json, Copy)
+pub struct SelfDestruct {}
+
+pub fn SelfDestruct.reply(body: spacemolt.Json) -> spacemolt.BattleResponse fails { std.json.Bad } { body.read<spacemolt.BattleResponse>()? }
+
+@derive(std.Eq, std.Json)
+pub struct Stance {
+    pub id: Stance.Id
+    @std.Json(omit_empty: true) pub intent: Option<Stance.Intent> = .None
+    @std.Json(omit_empty: true) pub marines: Option<spacemolt.Num> = .None
+    @std.Json(omit_empty: true) pub target: Option<str> = .None
+}
+
+@derive(std.Eq, std.Show)
+pub enum Stance.Intent {
+    Capture
+    Plunder
+    Unlisted(str)
+}
+
+pub fn Stance.Intent.of(word: str) -> Stance.Intent {
+    match word {
+        "capture" => .Capture,
+        "plunder" => .Plunder,
+        _ => .Unlisted(word.clone()),
+    }
+}
+
+pub fn Stance.Intent.word(x: Stance.Intent) -> str {
+    match x {
+        .Capture => "capture",
+        .Plunder => "plunder",
+        .Unlisted(word) => word.clone(),
+    }
+}
+
+impl std.Json for Stance.Intent {
+    fn to_json(x: Self, mut out: [u8], mut at: u64) { x.word().to_json(mut out, mut at) }
+    fn from_json(bytes: [u8], mut at: u64) -> Stance.Intent fails { std.json.Bad } { Stance.Intent.from_json_at(bytes, mut at, 0)? }
+    fn from_json_at(bytes: [u8], mut at: u64, _depth: u64) -> Stance.Intent fails { std.json.Bad } { Stance.Intent.of(std.json.get_str(bytes, mut at)?) }
+    fn absent() -> Stance.Intent fails { std.json.Bad } { fail std.json.Bad { at: 0, expected: "Stance.Intent", found: .Missing } }
+}
+
+@derive(std.Eq, std.Show)
+pub enum Stance.Id {
+    Fire
+    Evade
+    Brace
+    Flee
+    Board
+    Unlisted(str)
+}
+
+pub fn Stance.Id.of(word: str) -> Stance.Id {
+    match word {
+        "fire" => .Fire,
+        "evade" => .Evade,
+        "brace" => .Brace,
+        "flee" => .Flee,
+        "board" => .Board,
+        _ => .Unlisted(word.clone()),
+    }
+}
+
+pub fn Stance.Id.word(x: Stance.Id) -> str {
+    match x {
+        .Fire => "fire",
+        .Evade => "evade",
+        .Brace => "brace",
+        .Flee => "flee",
+        .Board => "board",
+        .Unlisted(word) => word.clone(),
+    }
+}
+
+impl std.Json for Stance.Id {
+    fn to_json(x: Self, mut out: [u8], mut at: u64) { x.word().to_json(mut out, mut at) }
+    fn from_json(bytes: [u8], mut at: u64) -> Stance.Id fails { std.json.Bad } { Stance.Id.from_json_at(bytes, mut at, 0)? }
+    fn from_json_at(bytes: [u8], mut at: u64, _depth: u64) -> Stance.Id fails { std.json.Bad } { Stance.Id.of(std.json.get_str(bytes, mut at)?) }
+    fn absent() -> Stance.Id fails { std.json.Bad } { fail std.json.Bad { at: 0, expected: "Stance.Id", found: .Missing } }
+}
+
+pub fn Stance.reply(body: spacemolt.Json) -> spacemolt.BattleResponse fails { std.json.Bad } { body.read<spacemolt.BattleResponse>()? }
+
+@derive(std.Eq, std.Json, Copy)
+pub struct Status {}
+
+pub fn Status.reply(body: spacemolt.Json) -> spacemolt.GetBattleStatusResponse fails { std.json.Bad } { body.read<spacemolt.GetBattleStatusResponse>()? }
+
+@derive(std.Eq, std.Json)
+pub struct Summary {
+    pub id: str
+}
+
+pub fn Summary.reply(body: spacemolt.Json) -> spacemolt.BattleSummaryResponse fails { std.json.Bad } { body.read<spacemolt.BattleSummaryResponse>()? }
+
+@derive(std.Eq, std.Json)
+pub struct Target {
+    pub id: str
+}
+
+pub fn Target.reply(body: spacemolt.Json) -> spacemolt.BattleResponse fails { std.json.Bad } { body.read<spacemolt.BattleResponse>()? }

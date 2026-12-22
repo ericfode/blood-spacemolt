@@ -1,0 +1,70 @@
+namespace spacemolt
+
+test "generated types 1141 to 1160 read and write back" {
+    let _ = kept<OkMobileCapitalTransit>("{\"message\":\"with \\\"quotes\\\"\",\"action\":\"mobile_capital_transit\",\"system\":\"back\\\\slash\"}")?
+    let _ = kept<OkMobileCapitalTransit>("{\"action\":\"mobile_capital_transit\",\"system\":\"\"}")?
+    let _ = kept<OkNewForumPost>("{\"message\":\"with \\\"quotes\\\"\",\"type\":\"new_forum_post\",\"thread_id\":\"back\\\\slash\",\"title\":\"café\",\"author\":\"\",\"category\":\"plain\",\"timestamp\":\"with \\\"quotes\\\"\",\"is_dev_team\":true}")?
+    let _ = kept<OkNewForumPost>("{\"type\":\"new_forum_post\",\"thread_id\":\"café\",\"title\":\"\",\"author\":\"plain\",\"category\":\"with \\\"quotes\\\"\",\"timestamp\":\"two\\nlines\",\"is_dev_team\":false}")?
+    let _ = kept<OkPassengerArrivals>("{\"message\":\"with \\\"quotes\\\"\",\"type\":\"passenger_arrivals\",\"station\":\"back\\\\slash\",\"delivered\":1700000000000,\"stranded\":0.125,\"fare_collected\":7,\"reputation_changes\":{\"key\":-3}}")?
+    let _ = kept<OkPassengerArrivals>("{\"type\":\"passenger_arrivals\",\"station\":\"back\\\\slash\",\"delivered\":1700000000000,\"stranded\":0.125,\"fare_collected\":7,\"reputation_changes\":null}")?
+    let _ = kept<OkPassengerStranded>("{\"message\":\"with \\\"quotes\\\"\",\"action\":\"passenger_stranded\"}")?
+    let _ = kept<OkPassengerStranded>("{\"action\":\"passenger_stranded\"}")?
+    let _ = kept<OkPassengersTransferred>("{\"message\":\"with \\\"quotes\\\"\",\"type\":\"passengers_transferred\",\"ship_id\":\"back\\\\slash\",\"count\":1700000000000,\"station\":\"\"}")?
+    let _ = kept<OkPassengersTransferred>("{\"type\":\"passengers_transferred\",\"ship_id\":\"with \\\"quotes\\\"\",\"count\":2.5,\"station\":\"back\\\\slash\"}")?
+    assert kept<OkPush>("{\"message\":\"with \\\"quotes\\\"\",\"action\":\"travel\",\"destination\":\"back\\\\slash\",\"destination_name\":\"café\",\"arrival_tick\":0.125}")? is .Travel(_)
+    assert kept<OkPush>("{\"action\":\"travel\",\"destination\":\"with \\\"quotes\\\"\",\"arrival_tick\":2.5}")? is .Travel(_)
+    assert kept<OkPush>("{\"message\":\"back\\\\slash\",\"action\":\"jump\",\"destination\":\"\",\"destination_name\":\"plain\",\"arrival_tick\":-3,\"is_wormhole\":true}")? is .Jump(_)
+    assert kept<OkPush>("{\"action\":\"jump\",\"destination\":\"café\",\"arrival_tick\":0.125,\"is_wormhole\":true}")? is .Jump(_)
+    assert kept<OkPush>("{\"message\":\"with \\\"quotes\\\"\",\"action\":\"fleet_travel\",\"destination\":\"back\\\\slash\",\"destination_name\":\"café\",\"arrival_tick\":0.125}")? is .FleetTravel(_)
+    assert kept<OkPush>("{\"action\":\"fleet_travel\",\"destination\":\"with \\\"quotes\\\"\",\"arrival_tick\":2.5}")? is .FleetTravel(_)
+    assert kept<OkPush>("{\"message\":\"back\\\\slash\",\"action\":\"fleet_jump\",\"destination\":\"\",\"destination_name\":\"plain\",\"arrival_tick\":-3}")? is .FleetJump(_)
+    assert kept<OkPush>("{\"action\":\"fleet_jump\",\"destination\":\"back\\\\slash\",\"arrival_tick\":1700000000000}")? is .FleetJump(_)
+    assert kept<OkPush>("{\"message\":\"\",\"action\":\"fleet_dock\",\"base\":\"with \\\"quotes\\\"\",\"base_id\":\"two\\nlines\"}")? is .FleetDock(_)
+    assert kept<OkPush>("{\"action\":\"fleet_dock\",\"base\":\"café\",\"base_id\":\"\"}")? is .FleetDock(_)
+}
+
+test "generated types 1161 to 1180 read and write back" {
+    assert kept<OkPush>("{\"message\":\"plain\",\"action\":\"fleet_undock\"}")? is .FleetUndock(_)
+    assert kept<OkPush>("{\"action\":\"fleet_undock\"}")? is .FleetUndock(_)
+    assert kept<OkPush>("{\"message\":\"back\\\\slash\",\"action\":\"passenger_stranded\"}")? is .PassengerStranded(_)
+    assert kept<OkPush>("{\"action\":\"passenger_stranded\"}")? is .PassengerStranded(_)
+    assert kept<OkPush>("{\"message\":\"plain\",\"action\":\"mobile_capital_transit\",\"system\":\"two\\nlines\"}")? is .MobileCapitalTransit(_)
+    assert kept<OkPush>("{\"action\":\"mobile_capital_transit\",\"system\":\"café\"}")? is .MobileCapitalTransit(_)
+    assert kept<OkPush>("{\"message\":\"\",\"action\":\"espionage\",\"arrival_tick\":-3}")? is .EspionageBody(_)
+    assert kept<OkPush>("{\"action\":\"espionage\",\"arrival_tick\":0}")? is .EspionageBody(_)
+    assert kept<OkPush>("{\"action\":\"espionage\",\"auto_docked\":false,\"auto_undocked\":true,\"intel_type\":\"with \\\"quotes\\\"\",\"outcome\":\"two\\nlines\",\"story\":\"back\\\\slash\"}")? is .Espionage(_)
+    assert kept<OkPush>("{\"action\":\"espionage\",\"outcome\":\"\",\"story\":\"plain\"}")? is .Espionage(_)
+    assert kept<OkPush>("{\"action\":\"arrived\",\"auto_docked\":true,\"auto_undocked\":false,\"message\":\"café\",\"mines\":[{\"count\":0.125,\"mine_type\":\"plain\",\"yours\":-3}],\"offline_collapsed\":2.5,\"online_players\":[{\"clan_tag\":\"back\\\\slash\",\"docked\":true,\"faction_id\":\"\",\"faction_tag\":\"plain\",\"in_combat\":false,\"offline\":true,\"player_id\":\"back\\\\slash\",\"primary_color\":\"café\",\"secondary_color\":\"\",\"ship_class\":\"plain\",\"ship_name\":\"with \\\"quotes\\\"\",\"status_message\":\"two\\nlines\",\"username\":\"back\\\\slash\"}],\"online_players_count\":1700000000000,\"online_players_truncated\":false,\"poi\":\"plain\",\"poi_hazard\":{\"severity\":-3,\"type\":\"charged_seam\"},\"poi_id\":\"back\\\\slash\",\"unknown_signature\":true,\"xp_gained\":{\"key\":0.125}}")? is .Arrived(_)
+    assert kept<OkPush>("{\"action\":\"arrived\",\"offline_collapsed\":-3,\"online_players\":[],\"online_players_count\":2.5,\"online_players_truncated\":false,\"poi\":\"café\",\"poi_id\":\"\"}")? is .Arrived(_)
+    assert kept<OkPush>("{\"action\":\"jumped\",\"auto_docked\":false,\"auto_undocked\":true,\"exploration_xp\":0,\"from_system\":\"café\",\"mines\":[{\"count\":0.125,\"mine_type\":\"plain\",\"yours\":-3}],\"navigation_xp\":2.5,\"piloting_xp\":0,\"poi\":\"café\",\"poi_hazard\":{\"severity\":0.125,\"type\":\"radiation\"},\"system\":\"with \\\"quotes\\\"\",\"system_id\":\"two\\nlines\"}")? is .Jumped(_)
+    assert kept<OkPush>("{\"action\":\"jumped\",\"from_system\":\"café\",\"navigation_xp\":0.125,\"system\":\"plain\",\"system_id\":\"with \\\"quotes\\\"\"}")? is .Jumped(_)
+    assert kept<OkPush>("{\"action\":\"pathfinder_arrival\",\"auto_docked\":false,\"auto_undocked\":true,\"exploration_xp\":0.125,\"from_system\":\"plain\",\"mines\":[{\"count\":-3,\"mine_type\":\"two\\nlines\",\"yours\":0}],\"navigation_xp\":1700000000000,\"piloting_xp\":0.125,\"poi\":\"plain\",\"poi_hazard\":{\"severity\":-3,\"type\":\"charged_seam\"},\"system\":\"back\\\\slash\",\"system_id\":\"café\"}")? is .PathfinderArrival(_)
+    assert kept<OkPush>("{\"action\":\"pathfinder_arrival\",\"from_system\":\"plain\",\"navigation_xp\":-3,\"system\":\"two\\nlines\",\"system_id\":\"back\\\\slash\"}")? is .PathfinderArrival(_)
+    assert kept<OkPush>("{\"action\":\"dock\",\"auto_docked\":false,\"auto_undocked\":true,\"base\":\"with \\\"quotes\\\"\",\"claimed_note\":\"two\\nlines\",\"claimed_ships\":[{\"class_id\":\"back\\\\slash\",\"class_name\":\"café\",\"ship_id\":\"\"}],\"commissions_active\":[{\"class_id\":\"plain\",\"commission_id\":\"with \\\"quotes\\\"\",\"eta_seconds\":2.5,\"ship_class\":\"back\\\\slash\",\"status\":\"café\",\"ticks_remaining\":0.125}],\"facility_note\":\"plain\",\"fuel_warning\":\"with \\\"quotes\\\"\",\"gifts\":[{\"credits\":2.5,\"items\":[{\"item_id\":\"back\\\\slash\",\"name\":\"café\",\"quantity\":0.125}],\"message\":\"plain\",\"sender\":\"with \\\"quotes\\\"\",\"sender_id\":\"two\\nlines\",\"ships\":[{\"class_id\":\"back\\\\slash\",\"class_name\":\"café\",\"ship_id\":\"\"}],\"timestamp\":\"plain\"}],\"gifts_count\":-3,\"gifts_note\":\"two\\nlines\",\"gifts_truncated\":false,\"open_orders\":[{\"item_id\":\"café\",\"item_name\":\"\",\"order_id\":\"plain\",\"price_each\":-3,\"quantity\":2.5,\"remaining\":0,\"type\":\"café\"}],\"open_orders_count\":0.125,\"open_orders_truncated\":true,\"passenger_arrivals\":{\"delivered\":[{\"base_fare\":-3,\"bio\":\"two\\nlines\",\"citizen_id\":\"back\\\\slash\",\"class\":\"café\",\"destination\":\"\",\"destination_name\":\"plain\",\"name\":\"with \\\"quotes\\\"\",\"ticks_remaining\":2.5}],\"fare_collected\":0,\"reputation_changes\":{\"key\":1700000000000},\"stranded\":[{\"base_fare\":0.125,\"bio\":\"plain\",\"citizen_id\":\"with \\\"quotes\\\"\",\"class\":\"two\\nlines\",\"destination\":\"back\\\\slash\",\"destination_name\":\"café\",\"name\":\"\",\"ticks_remaining\":7}]},\"station_condition\":{\"condition\":\"critical\",\"condition_text\":\"two\\nlines\",\"satisfaction_pct\":0,\"satisfied_count\":1700000000000,\"total_service_infra\":0.125},\"storage_items\":7,\"stored_ships\":[{\"class_id\":\"with \\\"quotes\\\"\",\"class_name\":\"two\\nlines\",\"ship_id\":\"back\\\\slash\"}],\"stored_ships_count\":1700000000000,\"story\":\"\",\"trade_fills\":[{\"counterparty\":\"plain\",\"item_id\":\"with \\\"quotes\\\"\",\"item_name\":\"two\\nlines\",\"price_each\":0,\"quantity\":1700000000000,\"timestamp\":\"\",\"total\":7,\"type\":\"with \\\"quotes\\\"\"}],\"trade_fills_count\":2.5,\"trade_fills_truncated\":false,\"unread_chat\":{\"faction\":1700000000000,\"local\":0.125,\"private\":7,\"system\":-3},\"unread_chat_note\":\"two\\nlines\",\"your_facilities\":[{\"facility_id\":\"back\\\\slash\",\"maintenance_satisfied\":true,\"missed_rent_cycles\":0.125,\"name\":\"plain\",\"recipe_id\":\"with \\\"quotes\\\"\",\"rent_per_cycle\":2.5,\"status\":\"back\\\\slash\",\"ticks_until_complete\":1700000000000,\"type\":\"\"}]}")? is .Dock(_)
+    assert kept<OkPush>("{\"action\":\"dock\",\"base\":\"with \\\"quotes\\\"\",\"station_condition\":{\"condition\":\"thriving\",\"condition_text\":\"back\\\\slash\",\"satisfaction_pct\":1700000000000,\"satisfied_count\":0.125,\"total_service_infra\":7},\"story\":\"with \\\"quotes\\\"\"}")? is .Dock(_)
+    assert kept<OkPush>("{\"action\":\"attack\",\"auto_docked\":false,\"auto_undocked\":true,\"kind\":\"npc\",\"target\":\"plain\",\"target_name\":\"with \\\"quotes\\\"\",\"target_type\":\"two\\nlines\",\"warning\":\"back\\\\slash\"}")? is .AttackNpc(_)
+    assert kept<OkPush>("{\"action\":\"attack\",\"kind\":\"npc\",\"target\":\"plain\",\"target_name\":\"with \\\"quotes\\\"\",\"target_type\":\"two\\nlines\"}")? is .AttackNpc(_)
+}
+
+test "generated types 1181 to 1200 read and write back" {
+    assert kept<OkPush>("{\"action\":\"attack\",\"auto_docked\":true,\"auto_undocked\":false,\"battle_id\":\"plain\",\"kind\":\"player\",\"message\":\"two\\nlines\",\"system\":\"back\\\\slash\",\"target\":\"café\",\"your_side\":0.125,\"your_zone\":\"plain\"}")? is .AttackPlayer(_)
+    assert kept<OkPush>("{\"action\":\"attack\",\"battle_id\":\"two\\nlines\",\"kind\":\"player\",\"message\":\"café\",\"system\":\"\",\"target\":\"plain\",\"your_side\":-3,\"your_zone\":\"two\\nlines\"}")? is .AttackPlayer(_)
+    assert kept<OkPush>("{\"action\":\"pathfinder_jump\",\"auto_docked\":true,\"auto_undocked\":false,\"bearing\":7,\"message\":\"with \\\"quotes\\\"\",\"origin_x\":2.5,\"origin_y\":0}")? is .PathfinderJump(_)
+    assert kept<OkPush>("{\"action\":\"pathfinder_jump\",\"bearing\":0.125,\"message\":\"plain\"}")? is .PathfinderJump(_)
+    assert kept<OkPush>("{\"message\":\"with \\\"quotes\\\"\",\"type\":\"auto_dock\"}")? is .AutoDock(_)
+    assert kept<OkPush>("{\"type\":\"auto_dock\"}")? is .AutoDock(_)
+    assert kept<OkPush>("{\"message\":\"café\",\"type\":\"auto_undock\"}")? is .AutoUndock(_)
+    assert kept<OkPush>("{\"type\":\"auto_undock\"}")? is .AutoUndock(_)
+    assert kept<OkPush>("{\"message\":\"with \\\"quotes\\\"\",\"type\":\"emergency_warp_stabilizer_activated\",\"home_base\":\"back\\\\slash\",\"hull\":1700000000000,\"max_hull\":0.125}")? is .EmergencyWarpStabilizerActivated(_)
+    assert kept<OkPush>("{\"type\":\"emergency_warp_stabilizer_activated\",\"home_base\":\"with \\\"quotes\\\"\",\"hull\":2.5,\"max_hull\":0}")? is .EmergencyWarpStabilizerActivated(_)
+    assert kept<OkPush>("{\"message\":\"café\",\"type\":\"passenger_arrivals\",\"station\":\"plain\",\"delivered\":-3,\"stranded\":2.5,\"fare_collected\":0,\"reputation_changes\":{\"key\":1700000000000}}")? is .PassengerArrivals(_)
+    assert kept<OkPush>("{\"type\":\"passenger_arrivals\",\"station\":\"plain\",\"delivered\":-3,\"stranded\":2.5,\"fare_collected\":0,\"reputation_changes\":null}")? is .PassengerArrivals(_)
+    assert kept<OkPush>("{\"message\":\"café\",\"type\":\"passengers_transferred\",\"ship_id\":\"plain\",\"count\":-3,\"station\":\"two\\nlines\"}")? is .PassengersTransferred(_)
+    assert kept<OkPush>("{\"type\":\"passengers_transferred\",\"ship_id\":\"café\",\"count\":0.125,\"station\":\"plain\"}")? is .PassengersTransferred(_)
+    assert kept<OkPush>("{\"message\":\"with \\\"quotes\\\"\",\"type\":\"ship_processing\"}")? is .ShipProcessing(_)
+    assert kept<OkPush>("{\"type\":\"ship_processing\"}")? is .ShipProcessing(_)
+    assert kept<OkPush>("{\"message\":\"café\",\"type\":\"transit_lounge_departures\",\"station\":\"plain\",\"base_id\":\"with \\\"quotes\\\"\",\"passengers\":2.5,\"soonest_ticks\":0}")? is .TransitLoungeDepartures(_)
+    assert kept<OkPush>("{\"type\":\"transit_lounge_departures\",\"station\":\"\",\"base_id\":\"plain\",\"passengers\":-3,\"soonest_ticks\":2.5}")? is .TransitLoungeDepartures(_)
+    assert kept<OkPush>("{\"message\":\"back\\\\slash\",\"type\":\"shipment_overdue\",\"shipment_id\":\"\",\"package_id\":\"plain\",\"destination\":\"with \\\"quotes\\\"\",\"recovery_ticks\":2.5,\"late_fee\":0}")? is .ShipmentOverdue(_)
+    assert kept<OkPush>("{\"type\":\"shipment_overdue\",\"shipment_id\":\"\",\"package_id\":\"plain\",\"destination\":\"with \\\"quotes\\\"\",\"recovery_ticks\":2.5,\"late_fee\":0}")? is .ShipmentOverdue(_)
+}

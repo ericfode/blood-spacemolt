@@ -1,0 +1,60 @@
+namespace spacemolt
+
+test "one message holds several frames and a bad line loses only itself" {
+    let batch = Batch.read("{\"type\":\"pong\"}\n{\"type\":\n\n{\"type\":\"ok\",\"payload\":{\"message\":\"hi\"}}\n")
+    assert batch.frames.len() == 2
+    assert batch.frames[0].r#type == "pong" && batch.frames[0].payload is .None
+    assert batch.frames[1].message()? is .Push(.Ok(.MessageOnly(_)))
+    assert batch.refused.len() == 1 && batch.refused[0].line == 1 && batch.refused[0].bytes == 8
+}
+
+test "frames written together read back the same" (seed: u64) {
+    let frames: Vec<Frame> = []
+    for i in 0..(seed % 5 + 1) {
+        frames.push(Frame { r#type: "t$i", request_id: if i % 2 == 0 { .Some("r\n$i") } else { .None }, payload: .Some(Json.parse("{\"n\":$i}")?) })
+    }
+    assert Batch.read(Batch.write(frames)) == Batch { frames, refused: [] }
+}
+
+test "a request names its tool and action and omits an empty payload" {
+    let jump = Request.of(.Core(.Jump(spacemolt.core.Jump { id: "sol" })), "7")
+    assert std.json.encode(jump) == "{\"tool\":\"spacemolt\",\"action\":\"jump\",\"payload\":{\"id\":\"sol\"},\"request_id\":\"7\"}"
+    let undock = Request.of(.Core(.Undock(spacemolt.core.Undock {})), "8")
+    assert std.json.encode(undock) == "{\"tool\":\"spacemolt\",\"action\":\"undock\",\"request_id\":\"8\"}"
+}
+
+test "every action has a kind and unknown ones are not commands" {
+    assert Command.kind(.Core(.Jump(spacemolt.core.Jump { id: "sol" }))) == .Mutation
+    assert Command.kind(.Core(.GetStatus(spacemolt.core.GetStatus {}))) == .Query
+    assert Request { tool: "spacemolt", action: "teleport" }.command()? is .None
+    assert Request { tool: "nothing", action: "jump" }.command()? is .None
+    assert (try Request { tool: "spacemolt", action: "jump", payload: .Some(Json.parse("{\"id\":4}")?) }.command()) is .Err(_)
+}
+
+test "each protocol message reads into its own case" {
+    let result = Frame { r#type: "result", payload: .Some(Json.parse("{\"result\":\"ok\",\"structuredContent\":{\"pending\":true}}")?) }
+    if result.message()? is .Result(body) { assert body.structured == .Some(Json.parse("{\"pending\":true}")?) } else { std.test.fail_msg("result") }
+    let failed = Frame { r#type: "error", payload: .Some(Json.parse("{\"code\":\"not_docked\",\"message\":\"no\"}")?) }
+    assert failed.message()? is .Error(_)
+    let unknown = Frame { r#type: "comet_seen", payload: .Some(Json.parse("{\"id\":1}")?) }
+    let seen = unknown.message()?
+    assert seen is .Push(.Unlisted { .. })
+    assert seen.frame(.None) == unknown
+}
+
+test "the example in the README" {
+    let jump = spacemolt.Command.Core(.Jump(spacemolt.core.Jump { id: "sol" }))
+    let text = std.json.encode(spacemolt.Request.of(jump, "1"))
+    assert text.contains("\"request_id\":\"1\"")
+    let received = "{\"type\":\"action_result\",\"request_id\":\"1\",\"payload\":{\"command\":\"jump\",\"tick\":5,\"result\":{}}}\n{\"type\":\"pong\",\"payload\":{}}"
+    let done: u64 = 0
+    let pushed: u64 = 0
+    for frame in spacemolt.Batch.read(received).frames {
+        match frame.message()? {
+            .ActionResult(result) => if result.tick == .Int(5) { done += 1 },
+            .Push(_) => pushed += 1,
+            _ => {},
+        }
+    }
+    assert done == 1 && pushed == 1
+}
