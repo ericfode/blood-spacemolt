@@ -1,0 +1,128 @@
+namespace spacemolt.fake
+
+@derive(std.Json)
+priv struct Welcome {
+    priv current_tick: u64
+    priv game_info: str
+    priv help_text: str
+    priv release_date: str
+    priv release_notes: Vec<str>
+    priv server_time: u64
+    priv terms: str
+    priv tick_rate: u64
+    priv version: str
+    priv website: str
+}
+
+@derive(std.Json)
+priv struct SignedIn {
+    priv player: Player
+    priv poi: Poi
+    priv ship: Ship
+    priv system: StarSystem
+}
+
+@derive(std.Json)
+priv struct Player {
+    priv credits: u64
+    priv empire: str
+    priv id: str
+    priv username: str
+}
+
+@derive(std.Json)
+priv struct Poi {
+    priv has_base: bool
+    priv id: str
+    priv name: str
+    priv position: Position
+    priv r#type: str
+}
+
+@derive(std.Json, Copy)
+priv struct Position {
+    priv x: i64
+    priv y: i64
+}
+
+@derive(std.Json)
+priv struct Ship {
+    priv cargo_capacity: u64
+    priv class_id: str
+    priv fuel: u64
+    priv hull: u64
+    priv id: str
+    priv max_fuel: u64
+    priv max_hull: u64
+    priv name: str
+}
+
+@derive(std.Json)
+priv struct StarSystem {
+    priv connections: Vec<str>
+    priv id: str
+    priv is_stronghold: bool
+    priv name: str
+    priv pois: Vec<str>
+    priv police_level: u64
+}
+
+@derive(std.Json)
+priv struct Trouble {
+    priv code: str
+    priv message: str
+}
+
+@derive(std.Json)
+priv struct Structured {
+    priv result: str
+    @std.Json(rename: "structuredContent") priv structured: spacemolt.Json
+}
+
+@derive(std.Json)
+priv struct Queued {
+    priv pending: bool
+    priv command: str
+    priv message: str
+}
+
+@derive(std.Json)
+priv struct Nested {
+    priv details: Queued
+}
+
+@derive(std.Json)
+priv struct Failed {
+    priv command: str
+    priv tick: u64
+    priv code: str
+    priv message: str
+}
+
+@derive(std.Json)
+priv struct Done {
+    priv command: str
+    priv tick: u64
+    priv result: Outcome
+}
+
+@derive(std.Json)
+priv struct Outcome {
+    @std.Json(omit_empty: true) priv details: Option<spacemolt.Json> = .None
+}
+
+priv fn welcome(now_ms: u64, tick_ms: u64) -> Welcome {
+    Welcome {
+        current_tick: now_ms / tick_ms, game_info: "", help_text: "", release_date: "", release_notes: [], server_time: now_ms / 1000,
+        terms: "", tick_rate: tick_ms / 1000, version: "fake", website: "",
+    }
+}
+
+priv fn signed_in(pilot: str) -> SignedIn {
+    SignedIn {
+        player: Player { credits: 0, empire: "solarian", id: pilot.clone(), username: pilot.clone() },
+        poi: Poi { has_base: true, id: "home", name: "Home", position: Position { x: 0, y: 0 }, r#type: "station" },
+        ship: Ship { cargo_capacity: 50, class_id: "starter", fuel: 100, hull: 100, id: "ship", max_fuel: 100, max_hull: 100, name: "Ship" },
+        system: StarSystem { connections: [], id: "start", is_stronghold: false, name: "Start", pois: [], police_level: 0 },
+    }
+}

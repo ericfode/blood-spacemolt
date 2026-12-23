@@ -35,6 +35,14 @@ pub enum Arrival {
     Unmatched { frame: Frame }
 }
 
+@derive(std.FromName, Copy)
+priv enum SettlingType {
+    Result
+    ActionResult
+    ActionError
+    Error
+}
+
 pub fn Exchange.new() -> Exchange { Exchange { waiting: [] } }
 
 pub fn Exchange.waiting(e: Exchange) -> [Waiting] { e.waiting }
@@ -57,11 +65,8 @@ pub fn Exchange.arrive(mut e: Exchange, frame: Frame) -> Arrival {
     let .Some(request_id) = frame.request_id else { return .Unmatched { frame: frame.clone() } }
     let .Some(i) = e.find(request_id) else { return .Unmatched { frame: frame.clone() } }
     let mutation = e.waiting[i].mutation
-    match frame.r#type {
-        "result" | "action_error" | "error" => {},
-        "action_result" => if !mutation { return .Ignored { frame: frame.clone() } },
-        _ => return .Unmatched { frame: frame.clone() },
-    }
+    let .Some(reply) = SettlingType.from_name(frame.r#type) else { return .Unmatched { frame: frame.clone() } }
+    if reply is .ActionResult && !mutation { return .Ignored { frame: frame.clone() } }
     let read = try frame.message()
     let outcome: Outcome = match move read {
         .Ok(.Result(body)) => {

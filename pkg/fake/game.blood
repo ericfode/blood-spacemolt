@@ -109,8 +109,7 @@ pub fn Game.join(mut g: Game, conn: u64, now_ms: u64) {
     }
     let _ = g.seats.insert(conn, Seat { pilot: "", joined_ms: now_ms, open: [] })
     g.schedule(conn, now_ms + g.rules.sign_in_within_ms, .SignInBy)
-    let tick = now_ms / g.rules.tick_ms
-    g.say(conn, now_ms, spacemolt.Frame { r#type: "welcome", payload: .Some(json("{\"current_tick\":$tick,\"game_info\":\"\",\"help_text\":\"\",\"release_date\":\"\",\"release_notes\":[],\"server_time\":${now_ms / 1000},\"terms\":\"\",\"tick_rate\":${g.rules.tick_ms / 1000},\"version\":\"fake\",\"website\":\"\"}")) })
+    g.say(conn, now_ms, spacemolt.Frame { r#type: "welcome", payload: .Some(spacemolt.Json.of(welcome(now_ms, g.rules.tick_ms))) })
 }
 
 pub fn Game.leave(mut g: Game, conn: u64) {
@@ -177,10 +176,6 @@ pub fn Game.act(mut g: Game, now_ms: u64) -> Vec<Act> {
     acts
 }
 
-priv fn json(text: str) -> spacemolt.Json { spacemolt.Json.parse(text) ?? spacemolt.Json.empty() }
-
-priv fn quoted(text: str) -> str { std.json.encode(text) }
-
 priv fn Game.serve(mut g: Game, conn: u64, request: spacemolt.Request, now_ms: u64) {
     let pilot = g.pilot_of(conn)
     g.heard.push(Heard { conn, pilot: pilot.clone(), at_ms: now_ms, request: request.clone() })
@@ -197,7 +192,7 @@ priv fn Game.serve(mut g: Game, conn: u64, request: spacemolt.Request, now_ms: u
                 .Some(.Silence) => {},
                 .Some(.Refuse { code, message }) => g.refuse(conn, now_ms, id, code, message),
                 other => {
-                    if command.kind() is .Query { g.tell(conn, id, other, now_ms) } else { g.carry_out(conn, request, other, now_ms) }
+                    if command.kind() is .Query { g.tell(conn, id, other, now_ms) } else { g.carry_out(conn, request, command is .Battle(_), other, now_ms) }
                 },
             }
         },
@@ -213,46 +208,44 @@ priv fn Game.sign_in(mut g: Game, conn: u64, pilot: str, id: Option<str>, now_ms
     }
     let _ = g.pilots.insert(pilot.clone(), conn)
     let _ = g.seats.insert(conn, Seat { pilot: pilot.clone(), joined_ms: now_ms, open: [] })
-    let name = quoted(pilot)
-    let payload = json("{\"player\":{\"credits\":0,\"empire\":\"solarian\",\"id\":$name,\"username\":$name},\"poi\":{\"has_base\":true,\"id\":\"home\",\"name\":\"Home\",\"position\":{\"x\":0,\"y\":0},\"type\":\"station\"},\"ship\":{\"cargo_capacity\":50,\"class_id\":\"starter\",\"fuel\":100,\"hull\":100,\"id\":\"ship\",\"max_fuel\":100,\"max_hull\":100,\"name\":\"Ship\"},\"system\":{\"connections\":[],\"id\":\"start\",\"is_stronghold\":false,\"name\":\"Start\",\"pois\":[],\"police_level\":0}}")
-    g.say_sure(conn, now_ms, spacemolt.Frame { r#type: "logged_in", request_id: id.clone(), payload: .Some(payload) })
+    g.say_sure(conn, now_ms, spacemolt.Frame { r#type: "logged_in", request_id: id.clone(), payload: .Some(spacemolt.Json.of(signed_in(pilot))) })
 }
 
 priv fn Game.tell(mut g: Game, conn: u64, id: Option<str>, answer: Option<Answer>, now_ms: u64) {
     match answer {
         .Some(.Fail { code, message }) => g.refuse(conn, now_ms, id, code, message),
-        .Some(.Reply(body)) => g.say(conn, g.soon(now_ms), result(id, body.view())),
-        _ => g.say(conn, g.soon(now_ms), result(id, "{}")),
+        .Some(.Reply(body)) => g.say(conn, g.soon(now_ms), result(id, body)),
+        _ => g.say(conn, g.soon(now_ms), result(id, spacemolt.Json.empty())),
     }
 }
 
-priv fn Game.carry_out(mut g: Game, conn: u64, request: spacemolt.Request, answer: Option<Answer>, now_ms: u64) {
+priv fn Game.carry_out(mut g: Game, conn: u64, request: spacemolt.Request, battle: bool, answer: Option<Answer>, now_ms: u64) {
     let id: str = if request.request_id is .Some(r) { r.clone() } else { "" }
-    let battle = request.tool == "spacemolt_battle"
     if !battle && g.is_busy(conn) { return g.refuse(conn, now_ms, request.request_id, "action_pending", "another action is waiting for its tick") }
     if !battle { g.occupy(conn, id) }
-    let command = quoted(request.action)
-    let mark = "{\"pending\":true,\"command\":$command,\"message\":\"queued\"}"
+    let mark = Queued { pending: true, command: request.action.clone(), message: "queued" }
     let accepted_ms = g.soon(now_ms)
-    g.say(conn, accepted_ms, result(request.request_id, if g.roll(2) == 0 { mark } else { "{\"details\":$mark}" }))
+    g.say(conn, accepted_ms, result(request.request_id, if g.roll(2) == 0 { spacemolt.Json.of(mark) } else { spacemolt.Json.of(Nested { details: mark }) }))
     let tick = accepted_ms / g.rules.tick_ms + 1
     let at_ms = tick * g.rules.tick_ms + g.roll(g.rules.outcome_within_ms + 1)
-    let head = "{\"command\":$command,\"tick\":$tick"
-    let frame = match answer {
-        .Some(.Fail { code, message }) => spacemolt.Frame { r#type: "action_error", request_id: request.request_id.clone(), payload: .Some(json("$head,\"code\":${quoted(code)},\"message\":${quoted(message)}}")) },
-        .Some(.Reply(body)) => spacemolt.Frame { r#type: "action_result", request_id: request.request_id.clone(), payload: .Some(json("$head,\"result\":{\"details\":${body.view()}}}")) },
-        _ => spacemolt.Frame { r#type: "action_result", request_id: request.request_id.clone(), payload: .Some(json("$head,\"result\":{}}")) },
+    let command = request.action.clone()
+    let (kind, payload): (str, spacemolt.Json) = match answer {
+        .Some(.Fail { code, message }) => ("action_error", spacemolt.Json.of(Failed { command, tick, code: code.clone(), message: message.clone() })),
+        .Some(.Reply(body)) => ("action_result", spacemolt.Json.of(Done { command, tick, result: Outcome { details: .Some(body.clone()) } })),
+        _ => ("action_result", spacemolt.Json.of(Done { command, tick, result: Outcome {} })),
     }
+    let frame = spacemolt.Frame { r#type: kind, request_id: request.request_id.clone(), payload: .Some(payload) }
     g.schedule(conn, at_ms, .Close(id))
     g.say(conn, at_ms, frame)
 }
 
-priv fn result(id: Option<str>, structured: str) -> spacemolt.Frame {
-    spacemolt.Frame { r#type: "result", request_id: id.clone(), payload: .Some(json("{\"result\":\"\",\"structuredContent\":$structured}")) }
+priv fn result(id: Option<str>, structured: spacemolt.Json) -> spacemolt.Frame {
+    spacemolt.Frame { r#type: "result", request_id: id.clone(), payload: .Some(spacemolt.Json.of(Structured { result: "", structured: structured.clone() })) }
 }
 
 priv fn Game.refuse(mut g: Game, conn: u64, now_ms: u64, id: Option<str>, code: str, message: str) {
-    g.say(conn, g.soon(now_ms), spacemolt.Frame { r#type: "error", request_id: id.clone(), payload: .Some(json("{\"code\":${quoted(code)},\"message\":${quoted(message)}}")) })
+    let trouble = Trouble { code: code.clone(), message: message.clone() }
+    g.say(conn, g.soon(now_ms), spacemolt.Frame { r#type: "error", request_id: id.clone(), payload: .Some(spacemolt.Json.of(trouble)) })
 }
 
 priv fn Game.say(mut g: Game, conn: u64, at_ms: u64, frame: spacemolt.Frame) {

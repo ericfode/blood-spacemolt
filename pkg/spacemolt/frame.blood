@@ -83,14 +83,7 @@ pub fn Batch.read(message: str) -> Batch {
     read
 }
 
-pub fn Batch.write(frames: [Frame]) -> str {
-    let out = ""
-    for i in 0..frames.len() {
-        if i > 0 { out.push("\n") }
-        out.push(std.json.encode(frames[i]))
-    }
-    out
-}
+pub fn Batch.write(frames: [Frame]) -> str { std.text.join([std.json.encode(frame) for frame in frames], "\n") }
 
 @derive(std.Eq, std.Json)
 pub struct ResultBody {
