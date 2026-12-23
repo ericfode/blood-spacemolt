@@ -37,6 +37,9 @@ pub enum Answer {
     Silence
 }
 
+@derive(std.Eq, std.Hash)
+priv struct Asked { priv pilot: Option<str>, priv tool: str, priv action: str }
+
 priv struct Seat {
     priv pilot: str
     priv joined_ms: u64
@@ -62,7 +65,7 @@ pub struct Game {
     priv order: u64
     priv seats: Map<u64, Seat>
     priv pilots: Map<str, u64>
-    priv answers: Map<str, Answer>
+    priv answers: Map<Asked, Answer>
     priv due: Vec<Due>
     priv acts: Vec<Act>
     priv heard: Vec<Heard>
@@ -79,7 +82,11 @@ pub fn Game.new(rules: Rules, seed: u64) -> Game {
 
 pub fn Game.set_rules(mut g: Game, rules: Rules) { g.rules = rules.clone() }
 
-pub fn Game.answer(mut g: Game, tool: str, action: str, move answer: Answer) { let _ = g.answers.insert("$tool/$action", answer) }
+pub fn Game.answer(mut g: Game, tool: str, action: str, move answer: Answer) { let _ = g.answers.insert(Asked { pilot: .None, tool: tool.clone(), action: action.clone() }, answer) }
+
+pub fn Game.answer_to(mut g: Game, pilot: str, tool: str, action: str, move answer: Answer) {
+    let _ = g.answers.insert(Asked { pilot: .Some(pilot.clone()), tool: tool.clone(), action: action.clone() }, answer)
+}
 
 pub fn Game.heard(g: Game) -> [Heard] { g.heard }
 
@@ -187,8 +194,7 @@ priv fn Game.serve(mut g: Game, conn: u64, request: spacemolt.Request, now_ms: u
         .Ok(.Some(.Auth(.Login(login)))) => g.sign_in(conn, login.username, id, now_ms),
         .Ok(.Some(command)) => {
             if pilot.is_empty() && !(command is .Auth(_)) { return g.refuse(conn, now_ms, id, "not_authenticated", "sign in first") }
-            let answer: Option<Answer> = try g.answers.get("${request.tool}/${request.action}")
-            match move answer {
+            match g.answer_for(pilot, request.tool, request.action) {
                 .Some(.Silence) => {},
                 .Some(.Refuse { code, message }) => g.refuse(conn, now_ms, id, code, message),
                 other => {
@@ -197,6 +203,12 @@ priv fn Game.serve(mut g: Game, conn: u64, request: spacemolt.Request, now_ms: u
             }
         },
     }
+}
+
+priv fn Game.answer_for(g: Game, pilot: str, tool: str, action: str) -> Option<Answer> {
+    let to_all = Asked { pilot: .None, tool: tool.clone(), action: action.clone() }
+    let own: Option<Answer> = try g.answers.get(Asked { pilot: .Some(pilot.clone()), ..to_all.clone() })
+    if own is .Some(_) { own } else { try g.answers.get(to_all) }
 }
 
 priv fn Game.sign_in(mut g: Game, conn: u64, pilot: str, id: Option<str>, now_ms: u64) {

@@ -58,7 +58,7 @@ for event in std.mem.take(mut events) {
 
 ## Fake game
 
-`pkg/fake` (`spacemolt.fake`) is the game as a pure value: `join`, `hear` and `leave` go in with a time, `act` returns what to say. `Rules` set the tick, delays that reorder answers, and how often a frame is dropped, repeated, garbled or the connection cut, all repeatable from a seed. `answer` sets the reply of a command, and `heard`, `sign_ins` and `busiest_minute` tell a test what arrived. `pkg/fake_server` (`spacemolt.fake.server`) serves it on localhost, with TLS when given an identity. `Server.open`, `step`, `cut` and `close` are the whole of it, and its tests hold 2,000 signed-in pilots at once.
+`pkg/fake` (`spacemolt.fake`) is the game as a pure value: `join`, `hear` and `leave` go in with a time, `act` returns what to say. `Rules` set the tick, delays that reorder answers, and how often a frame is dropped, repeated, garbled or the connection cut, all repeatable from a seed. `answer` sets the reply of a command for every pilot and `answer_to` for one, and `heard`, `sign_ins` and `busiest_minute` tell a test what arrived. `pkg/fake_server` (`spacemolt.fake.server`) serves it on localhost, with TLS when given an identity. `Server.open`, `step`, `cut` and `close` are the whole of it, and its tests hold 2,000 signed-in pilots at once.
 
 ## Using the packages that open sockets
 
