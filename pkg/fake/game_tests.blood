@@ -51,6 +51,22 @@ test "a query is answered with what the test told the game to say" {
     assert said(game.act(6)) == ["1 error r"]
 }
 
+test "what the test tells the game for one pilot goes to that pilot, and everyone else hears the answer for all" {
+    let game = seated(Rules {}, 1)
+    game.join(2, 0)
+    game.hear(2, sign_in("in", "grace"), 0)
+    let _ = game.act(0)
+    game.answer_to("ada", "spacemolt", "get_status", .Refuse { code: "busy", message: "later" })
+    game.hear(1, status("a"), 5)
+    game.hear(2, status("b"), 5)
+    assert said(game.act(5)) == ["1 error a", "2 result b"]
+    game.answer("spacemolt", "get_status", .Refuse { code: "closed", message: "for all" })
+    game.answer_to("ada", "spacemolt", "get_status", .Reply(spacemolt.Json.empty()))
+    game.hear(1, status("c"), 6)
+    game.hear(2, status("d"), 6)
+    assert said(game.act(6)) == ["1 result c", "2 error d"]
+}
+
 test "a second sign-in replaces the first connection" {
     let game = seated(Rules {}, 1)
     game.join(2, 5)
