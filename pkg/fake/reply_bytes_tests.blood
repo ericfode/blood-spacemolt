@@ -1,0 +1,49 @@
+namespace spacemolt.fake
+
+priv fn texts(acts: Vec<Act>) -> Vec<str> {
+    let out: Vec<str> = []
+    for act in acts {
+        if act is .Say { text, .. } { for line in text.split("\n") { out.push(line.clone()) } }
+    }
+    out
+}
+
+priv fn ask(mut game: Game, command: spacemolt.Command, id: str, at: u64) { game.hear(1, std.json.encode(spacemolt.Request.of(command, id)), at) }
+
+priv fn leap() -> spacemolt.Command { .Core(.Jump(spacemolt.core.Jump { id: "sol" })) }
+
+test "the fake writes these exact bytes" {
+    let game = Game.new(Rules {}, 1)
+    game.join(1, 0)
+    let said = texts(game.act(0))
+    game.hear(1, sign_in("in", "ada"), 0)
+    for line in texts(game.act(0)) { said.push(line.clone()) }
+    game.hear(1, "junk", 1)
+    ask(mut game, leap(), "a", 10)
+    ask(mut game, leap(), "b", 20)
+    for line in texts(game.act(20)) { said.push(line.clone()) }
+    for line in texts(game.act(1000)) { said.push(line.clone()) }
+    game.answer("spacemolt", "jump", .Reply(spacemolt.Json.parse("{\"fuel\":1}")?))
+    ask(mut game, leap(), "c", 2000)
+    for line in texts(game.act(2000)) { said.push(line.clone()) }
+    for line in texts(game.act(3000)) { said.push(line.clone()) }
+    game.answer("spacemolt", "jump", .Fail { code: "no_fuel", message: "dry \"tank\"" })
+    ask(mut game, leap(), "d", 4000)
+    for line in texts(game.act(4000)) { said.push(line.clone()) }
+    for line in texts(game.act(5000)) { said.push(line.clone()) }
+    ask(mut game, .Core(.GetStatus(spacemolt.core.GetStatus {})), "q", 6000)
+    for line in texts(game.act(6000)) { said.push(line.clone()) }
+    assert said == [
+        "{\"type\":\"welcome\",\"payload\":{\"current_tick\":0,\"game_info\":\"\",\"help_text\":\"\",\"release_date\":\"\",\"release_notes\":[],\"server_time\":0,\"terms\":\"\",\"tick_rate\":1,\"version\":\"fake\",\"website\":\"\"}}",
+        "{\"type\":\"logged_in\",\"request_id\":\"in\",\"payload\":{\"player\":{\"credits\":0,\"empire\":\"solarian\",\"id\":\"ada\",\"username\":\"ada\"},\"poi\":{\"has_base\":true,\"id\":\"home\",\"name\":\"Home\",\"position\":{\"x\":0,\"y\":0},\"type\":\"station\"},\"ship\":{\"cargo_capacity\":50,\"class_id\":\"starter\",\"fuel\":100,\"hull\":100,\"id\":\"ship\",\"max_fuel\":100,\"max_hull\":100,\"name\":\"Ship\"},\"system\":{\"connections\":[],\"id\":\"start\",\"is_stronghold\":false,\"name\":\"Start\",\"pois\":[],\"police_level\":0}}}",
+        "{\"type\":\"error\",\"payload\":{\"code\":\"invalid_payload\",\"message\":\"the request is not JSON\"}}",
+        "{\"type\":\"result\",\"request_id\":\"a\",\"payload\":{\"result\":\"\",\"structuredContent\":{\"pending\":true,\"command\":\"jump\",\"message\":\"queued\"}}}",
+        "{\"type\":\"error\",\"request_id\":\"b\",\"payload\":{\"code\":\"action_pending\",\"message\":\"another action is waiting for its tick\"}}",
+        "{\"type\":\"action_result\",\"request_id\":\"a\",\"payload\":{\"command\":\"jump\",\"tick\":1,\"result\":{}}}",
+        "{\"type\":\"result\",\"request_id\":\"c\",\"payload\":{\"result\":\"\",\"structuredContent\":{\"details\":{\"pending\":true,\"command\":\"jump\",\"message\":\"queued\"}}}}",
+        "{\"type\":\"action_result\",\"request_id\":\"c\",\"payload\":{\"command\":\"jump\",\"tick\":3,\"result\":{\"details\":{\"fuel\":1}}}}",
+        "{\"type\":\"result\",\"request_id\":\"d\",\"payload\":{\"result\":\"\",\"structuredContent\":{\"pending\":true,\"command\":\"jump\",\"message\":\"queued\"}}}",
+        "{\"type\":\"action_error\",\"request_id\":\"d\",\"payload\":{\"command\":\"jump\",\"tick\":5,\"code\":\"no_fuel\",\"message\":\"dry \\\"tank\\\"\"}}",
+        "{\"type\":\"result\",\"request_id\":\"q\",\"payload\":{\"result\":\"\",\"structuredContent\":{}}}",
+    ]
+}
