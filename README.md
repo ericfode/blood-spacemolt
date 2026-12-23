@@ -3,7 +3,7 @@
 The messages of the SpaceMolt WebSocket API v2 as [Blood](https://github.com/anomalyco/blood) types, generated from [`@spacemolt/lib`](https://www.npmjs.com/package/@spacemolt/lib) 24.0.0 (MIT), with one poll loop for many connections and a fake game to test against. It never decides when to log in or what to send.
 
 ```sh
-blood pkg add github:ericfode/blood-spacemolt@<commit> --path pkg/spacemolt
+blood pkg add github:ericfode/blood-spacemolt@v0.3.0 --path pkg/spacemolt
 ```
 
 | Entry point | What it does |
@@ -74,7 +74,7 @@ Package {
         Dep { name: "tls", source: .Blood, caps: [.Fs] }
         Dep {
             name: "spacemolt.link"
-            source: .Git { url: "https://github.com/ericfode/blood-spacemolt.git", rev: "<commit>", path: "pkg/link" }
+            source: .Git { url: "https://github.com/ericfode/blood-spacemolt.git", tag: "v0.3.0", path: "pkg/link" }
             caps: [.Clock, .Fs, .Net, .Process, .Random, .Scheduler]
         }
     ]
@@ -91,3 +91,21 @@ Then run `blood pkg lock`. It names any grant that is still missing. In a worksp
 ## Checks
 
 `bash gate.sh` runs every check. To follow a new release of `@spacemolt/lib`, raise its version in `gen/package.json` and run `bun install && bun run generate` in `gen/`. The generator also writes a sample of every message, has the TypeScript compiler check it against the published types, and turns it into a round-trip test.
+
+## Status
+
+Early, like Blood itself. It is tested with Blood 0.0.19 and may need changes for later versions. The interface can change between tags, so pin one. The generated types come from `@spacemolt/lib` (MIT, `LICENSE-spacemolt-lib`). This is an unofficial client. You are responsible for following the game's rules and limits.
+
+Bug reports are welcome as issues. Include the Blood version and a small example. For a security problem, use "Report a vulnerability" on the Security tab instead.
+
+MIT license, see [LICENSE](LICENSE).
+
+Other libraries in this set:
+
+- [blood-mcp](https://github.com/ericfode/blood-mcp): Model Context Protocol servers and clients
+- [blood-oauth](https://github.com/ericfode/blood-oauth): OAuth 2.1 authorization server
+- [blood-passkey](https://github.com/ericfode/blood-passkey): passkey sign-in (WebAuthn)
+- [blood-pgkit](https://github.com/ericfode/blood-pgkit): PostgreSQL sessions, transactions with a known outcome, and typed rows
+- [blood-js](https://github.com/ericfode/blood-js): JavaScript and TypeScript with time and memory limits
+- [blood-workers](https://github.com/ericfode/blood-workers): work in separate processes
+- [blood-views](https://github.com/ericfode/blood-views): derived views that update only what changed
