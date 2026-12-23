@@ -1,6 +1,125 @@
 namespace spacemolt
 
 @derive(std.Eq, std.Json)
+pub struct FactionOwnedFacilityEntry {
+    @std.Json(omit_empty: true) pub arrears_owed: Option<Num> = .None
+    pub base_id: str
+    pub base_name: str
+    @std.Json(omit_empty: true) pub custom_name: Option<str> = .None
+    @std.Json(omit_empty: true) pub damaged: Option<bool> = .None
+    @std.Json(omit_empty: true) pub dismantling: Option<bool> = .None
+    pub facility_id: str
+    pub labor_per_run: Num
+    @std.Json(omit_empty: true) pub missed_rent_cycles: Option<Num> = .None
+    pub name: str
+    @std.Json(omit_empty: true) pub power_throttled: Option<bool> = .None
+    pub rent_per_cycle: Num
+    @std.Json(omit_empty: true) pub rental_fee_per_run: Option<Num> = .None
+    @std.Json(omit_empty: true) pub repair_complete_tick: Option<Num> = .None
+    @std.Json(omit_empty: true) pub specialization_unavailable: Option<bool> = .None
+    @std.Json(omit_empty: true) pub system_id: Option<str> = .None
+    @std.Json(omit_empty: true) pub ticks_until_complete: Option<Num> = .None
+    pub r#type: str
+    @std.Json(omit_empty: true) pub under_construction: Option<bool> = .None
+}
+
+@derive(std.Eq, std.Json)
+pub struct FactionPersonnelEmployment {
+    pub assigned_prize_crew: Num
+    pub assigned_prize_marines: Num
+    pub fit_crew: Num
+    pub fit_marines: Num
+    pub inbound_crew: Num
+    pub injured_crew: Num
+    pub injured_marines: Num
+    pub owned_ship_crew: Num
+    pub owned_ship_marines: Num
+    pub reserve_crew: Num
+    pub reserve_marines: Num
+    pub total_crew: Num
+    pub total_marines: Num
+}
+
+@derive(std.Eq, std.Json)
+pub struct FactionPersonnelResponse {
+    pub action: FactionPersonnelResponse.Action
+    @std.Json(omit_empty: true) pub auto_docked: Option<bool> = .None
+    @std.Json(omit_empty: true) pub auto_undocked: Option<bool> = .None
+    pub base_id: str
+    @std.Json(omit_empty: true) pub cost: Option<Num> = .None
+    pub crew_capacity: Num
+    @std.Json(omit_empty: true) pub crew_moved: Option<Num> = .None
+    @std.Json(omit_empty: true) pub crew_pool_remaining: Option<Num> = .None
+    pub fit_crew: Num
+    pub fit_marines: Num
+    pub inbound_crew: Num
+    pub inbound_prizes: Num
+    pub injured_crew: Num
+    pub injured_marines: Num
+    pub marine_capacity: Num
+    @std.Json(omit_empty: true) pub marine_pool_remaining: Option<Num> = .None
+    @std.Json(omit_empty: true) pub marines_moved: Option<Num> = .None
+    pub medical_available: Num
+    pub medical_capacity: Num
+}
+
+@derive(std.Eq, std.Show)
+pub enum FactionPersonnelResponse.Action {
+    Status
+    Recruit
+    Deposit
+    Withdraw
+    Unlisted(str)
+}
+
+pub fn FactionPersonnelResponse.Action.of(word: str) -> FactionPersonnelResponse.Action {
+    match word {
+        "status" => .Status,
+        "recruit" => .Recruit,
+        "deposit" => .Deposit,
+        "withdraw" => .Withdraw,
+        _ => .Unlisted(word.clone()),
+    }
+}
+
+pub fn FactionPersonnelResponse.Action.word(x: FactionPersonnelResponse.Action) -> str {
+    match x {
+        .Status => "status",
+        .Recruit => "recruit",
+        .Deposit => "deposit",
+        .Withdraw => "withdraw",
+        .Unlisted(word) => word.clone(),
+    }
+}
+
+impl std.Json for FactionPersonnelResponse.Action {
+    fn to_json(x: Self, mut out: [u8], mut at: u64) { x.word().to_json(mut out, mut at) }
+    fn from_json(bytes: [u8], mut at: u64) -> FactionPersonnelResponse.Action fails { std.json.Bad } { FactionPersonnelResponse.Action.from_json_at(bytes, mut at, 0)? }
+    fn from_json_at(bytes: [u8], mut at: u64, _depth: u64) -> FactionPersonnelResponse.Action fails { std.json.Bad } { FactionPersonnelResponse.Action.of(std.json.get_str(bytes, mut at)?) }
+    fn absent() -> FactionPersonnelResponse.Action fails { std.json.Bad } { fail std.json.Bad { at: 0, expected: "FactionPersonnelResponse.Action", found: .Missing } }
+}
+
+@derive(std.Eq, std.Json)
+pub struct FactionPostMissionResponse {
+    @std.Json(omit_empty: true) pub auto_docked: Option<bool> = .None
+    @std.Json(omit_empty: true) pub auto_undocked: Option<bool> = .None
+    pub escrowed: EscrowedRewards
+    pub message: str
+    pub status: str
+    pub template_id: str
+    pub title: str
+}
+
+@derive(std.Eq, std.Json)
+pub struct FactionPrepayTaxResponse {
+    pub action: str
+    pub amount_prepaid: Num
+    pub faction_credits: Num
+    pub message: str
+    pub tax_prepaid_balance: Num
+}
+
+@derive(std.Eq, std.Json)
 pub struct FactionPromoteResponse {
     pub message: str
     pub new_role: str
@@ -411,6 +530,7 @@ pub struct Fill {
     @std.Json(omit_empty: true) pub counterparty: Option<str> = .None
     pub price_each: Num
     pub quantity: Num
+    @std.Json(omit_empty: true) pub reserve_bonus: Option<Num> = .None
     @std.Json(omit_empty: true) pub source: Option<str> = .None
     pub subtotal: Num
 }
@@ -429,6 +549,11 @@ pub struct FindRouteResponse {
     @std.Json(omit_empty: true) pub target_poi_name: Option<str> = .None
     pub target_system: str
     pub total_jumps: Num
+}
+
+@derive(std.Eq, std.Json)
+pub struct FineResponse {
+    pub fine: FactionFine
 }
 
 @derive(std.Eq, std.Json)
@@ -779,135 +904,4 @@ impl std.Json for FleetDeclineResponse.Action {
 pub struct FleetDisbanded {
     @std.Json(omit_empty: true) pub message: Option<str> = .None
     pub action: FleetDisbanded.Action
-}
-
-@derive(std.Eq, std.Show)
-pub enum FleetDisbanded.Action {
-    FleetDisbanded
-    Unlisted(str)
-}
-
-pub fn FleetDisbanded.Action.of(word: str) -> FleetDisbanded.Action {
-    match word {
-        "fleet_disbanded" => .FleetDisbanded,
-        _ => .Unlisted(word.clone()),
-    }
-}
-
-pub fn FleetDisbanded.Action.word(x: FleetDisbanded.Action) -> str {
-    match x {
-        .FleetDisbanded => "fleet_disbanded",
-        .Unlisted(word) => word.clone(),
-    }
-}
-
-impl std.Json for FleetDisbanded.Action {
-    fn to_json(x: Self, mut out: [u8], mut at: u64) { x.word().to_json(mut out, mut at) }
-    fn from_json(bytes: [u8], mut at: u64) -> FleetDisbanded.Action fails { std.json.Bad } { FleetDisbanded.Action.from_json_at(bytes, mut at, 0)? }
-    fn from_json_at(bytes: [u8], mut at: u64, _depth: u64) -> FleetDisbanded.Action fails { std.json.Bad } { FleetDisbanded.Action.of(std.json.get_str(bytes, mut at)?) }
-    fn absent() -> FleetDisbanded.Action fails { std.json.Bad } { fail std.json.Bad { at: 0, expected: "FleetDisbanded.Action", found: .Missing } }
-}
-
-@derive(std.Eq, std.Json)
-pub struct FleetInvite {
-    @std.Json(omit_empty: true) pub message: Option<str> = .None
-    pub action: FleetInvite.Action
-    pub fleet_id: str
-    pub leader_name: str
-    pub leader_id: str
-    pub arena_only: bool
-}
-
-@derive(std.Eq, std.Show)
-pub enum FleetInvite.Action {
-    FleetInvite
-    Unlisted(str)
-}
-
-pub fn FleetInvite.Action.of(word: str) -> FleetInvite.Action {
-    match word {
-        "fleet_invite" => .FleetInvite,
-        _ => .Unlisted(word.clone()),
-    }
-}
-
-pub fn FleetInvite.Action.word(x: FleetInvite.Action) -> str {
-    match x {
-        .FleetInvite => "fleet_invite",
-        .Unlisted(word) => word.clone(),
-    }
-}
-
-impl std.Json for FleetInvite.Action {
-    fn to_json(x: Self, mut out: [u8], mut at: u64) { x.word().to_json(mut out, mut at) }
-    fn from_json(bytes: [u8], mut at: u64) -> FleetInvite.Action fails { std.json.Bad } { FleetInvite.Action.from_json_at(bytes, mut at, 0)? }
-    fn from_json_at(bytes: [u8], mut at: u64, _depth: u64) -> FleetInvite.Action fails { std.json.Bad } { FleetInvite.Action.of(std.json.get_str(bytes, mut at)?) }
-    fn absent() -> FleetInvite.Action fails { std.json.Bad } { fail std.json.Bad { at: 0, expected: "FleetInvite.Action", found: .Missing } }
-}
-
-@derive(std.Eq, std.Json)
-pub struct FleetKicked {
-    @std.Json(omit_empty: true) pub message: Option<str> = .None
-    pub action: FleetKicked.Action
-}
-
-@derive(std.Eq, std.Show)
-pub enum FleetKicked.Action {
-    FleetKicked
-    Unlisted(str)
-}
-
-pub fn FleetKicked.Action.of(word: str) -> FleetKicked.Action {
-    match word {
-        "fleet_kicked" => .FleetKicked,
-        _ => .Unlisted(word.clone()),
-    }
-}
-
-pub fn FleetKicked.Action.word(x: FleetKicked.Action) -> str {
-    match x {
-        .FleetKicked => "fleet_kicked",
-        .Unlisted(word) => word.clone(),
-    }
-}
-
-impl std.Json for FleetKicked.Action {
-    fn to_json(x: Self, mut out: [u8], mut at: u64) { x.word().to_json(mut out, mut at) }
-    fn from_json(bytes: [u8], mut at: u64) -> FleetKicked.Action fails { std.json.Bad } { FleetKicked.Action.from_json_at(bytes, mut at, 0)? }
-    fn from_json_at(bytes: [u8], mut at: u64, _depth: u64) -> FleetKicked.Action fails { std.json.Bad } { FleetKicked.Action.of(std.json.get_str(bytes, mut at)?) }
-    fn absent() -> FleetKicked.Action fails { std.json.Bad } { fail std.json.Bad { at: 0, expected: "FleetKicked.Action", found: .Missing } }
-}
-
-@derive(std.Eq, std.Json)
-pub struct FleetLeaderPromoted {
-    @std.Json(omit_empty: true) pub message: Option<str> = .None
-    pub action: FleetLeaderPromoted.Action
-    pub new_leader: str
-}
-
-@derive(std.Eq, std.Show)
-pub enum FleetLeaderPromoted.Action {
-    FleetLeaderPromoted
-    Unlisted(str)
-}
-
-pub fn FleetLeaderPromoted.Action.of(word: str) -> FleetLeaderPromoted.Action {
-    match word {
-        "fleet_leader_promoted" => .FleetLeaderPromoted,
-        _ => .Unlisted(word.clone()),
-    }
-}
-
-pub fn FleetLeaderPromoted.Action.word(x: FleetLeaderPromoted.Action) -> str {
-    match x {
-        .FleetLeaderPromoted => "fleet_leader_promoted",
-        .Unlisted(word) => word.clone(),
-    }
-}
-
-impl std.Json for FleetLeaderPromoted.Action {
-    fn to_json(x: Self, mut out: [u8], mut at: u64) { x.word().to_json(mut out, mut at) }
-    fn from_json(bytes: [u8], mut at: u64) -> FleetLeaderPromoted.Action fails { std.json.Bad } { FleetLeaderPromoted.Action.from_json_at(bytes, mut at, 0)? }
-    fn from_json_at(bytes: [u8], mut at: u64, _depth: u64) -> FleetLeaderPromoted.Action fails { std.json.Bad } { FleetLeaderPromoted.Action.of(std.json.get_str(bytes, mut at)?) }
-    fn absent() -> FleetLeaderPromoted.Action fails { std.json.Bad } { fail std.json.Bad { at: 0, expected: "FleetLeaderPromoted.Action", found: .Missing } }
 }

@@ -1,6 +1,6 @@
 # blood-spacemolt
 
-The messages of the SpaceMolt WebSocket API v2 as [Blood](https://github.com/anomalyco/blood) types, generated from [`@spacemolt/lib`](https://www.npmjs.com/package/@spacemolt/lib) 24.0.0 (MIT), with one poll loop for many connections and a fake game to test against. It never decides when to log in or what to send.
+The messages of the SpaceMolt WebSocket API v2 as [Blood](https://github.com/anomalyco/blood) types, generated from [`@spacemolt/lib`](https://www.npmjs.com/package/@spacemolt/lib) 25.4.1 (MIT), with one poll loop for many connections and a fake game to test against. It never decides when to log in or what to send.
 
 ```sh
 blood pkg add github:ericfode/blood-spacemolt@v0.3.0 --path pkg/spacemolt
@@ -90,7 +90,7 @@ Then run `blood pkg lock`. It names any grant that is still missing. In a worksp
 
 ## Checks
 
-`bash gate.sh` runs every check. To follow a new release of `@spacemolt/lib`, raise its version in `gen/package.json` and run `bun install && bun run generate` in `gen/`. The generator also writes a sample of every message, has the TypeScript compiler check it against the published types, and turns it into a round-trip test.
+`bash gate.sh` runs every check. To follow a new release of `@spacemolt/lib`, raise its version in `gen/package.json` and run `bun install && bun run generate` in `gen/`. Where the game sends something else than the library publishes, `gen/corrections.ts` says so, and the generator stops when a correction no longer applies. The generator also writes a sample of every message, has the TypeScript compiler check it against the published types, and turns it into a round-trip test.
 
 ## Status
 

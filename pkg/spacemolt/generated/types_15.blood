@@ -1,5 +1,194 @@
 namespace spacemolt
 
+@derive(std.Eq, std.Json)
+pub struct ReleaseTowResponse {
+    pub action: str
+    pub message: str
+    pub wreck_id: str
+}
+
+@derive(std.Eq, std.Json)
+pub struct ReloadResponse {
+    pub action: str
+    pub ammo_id: str
+    pub ammo_name: str
+    pub current_ammo: Num
+    pub magazine_size: Num
+    @std.Json(omit_empty: true) pub previous_ammo: Option<str> = .None
+    @std.Json(omit_empty: true) pub rounds_discarded: Option<Num> = .None
+    pub weapon_id: str
+    pub weapon_name: str
+}
+
+@derive(std.Eq, std.Json)
+pub struct RemoteRepairSource {
+    pub amount: Num
+    pub source_id: str
+}
+
+@derive(std.Eq, std.Json)
+pub struct RepairResponse {
+    pub action: str
+    @std.Json(omit_empty: true) pub cost: Option<Num> = .None
+    @std.Json(omit_empty: true) pub fleet_id: Option<str> = .None
+    @std.Json(omit_empty: true) pub has_arm: Option<bool> = .None
+    @std.Json(omit_empty: true) pub hull: Option<Num> = .None
+    @std.Json(omit_empty: true) pub item_id: Option<str> = .None
+    @std.Json(omit_empty: true) pub item_name: Option<str> = .None
+    @std.Json(omit_empty: true) pub kits_used: Option<Num> = .None
+    @std.Json(omit_empty: true) pub max_hull: Option<Num> = .None
+    @std.Json(omit_empty: true) pub members: Option<Vec<FleetShipHull>> = .None
+    @std.Json(omit_empty: true) pub message: Option<str> = .None
+    @std.Json(omit_empty: true) pub piloting_xp: Option<Num> = .None
+    @std.Json(omit_empty: true) pub repaired: Option<Num> = .None
+    pub source: str
+    @std.Json(omit_empty: true) pub target_hull_max: Option<Num> = .None
+    @std.Json(omit_empty: true) pub target_hull_now: Option<Num> = .None
+    @std.Json(omit_empty: true) pub target_player_id: Option<str> = .None
+    @std.Json(omit_empty: true) pub target_player_name: Option<str> = .None
+}
+
+@derive(std.Eq, std.Json)
+pub struct RepeaterInfo {
+    pub hull: Num
+    pub in_battle: bool
+    pub max_hull: Num
+    pub max_shield: Num
+    pub name: str
+    pub repeater_id: str
+    pub shield: Num
+    pub ship_class: str
+}
+
+@derive(std.Eq, std.Json)
+pub struct ReportResponse {
+    pub message: str
+    pub report_id: str
+}
+
+@derive(std.Eq, std.Json)
+pub struct ResourceInfo {
+    @std.Json(omit_empty: true) pub depletion_percent: Option<Num> = .None
+    @std.Json(omit_empty: true) pub lock_minimum_stock: Option<Num> = .None
+    @std.Json(omit_empty: true) pub max_remaining: Option<Num> = .None
+    pub name: str
+    pub remaining: Num
+    pub remaining_display: str
+    pub resource_id: str
+    pub richness: Num
+    @std.Json(omit_empty: true) pub supported_power: Option<Num> = .None
+    @std.Json(omit_empty: true) pub too_sparse: Option<bool> = .None
+}
+
+@derive(std.Eq, std.Json)
+pub struct ReturnedItems {
+    pub item_id: str
+    pub quantity: Num
+}
+
+@derive(std.Eq, std.Json)
+pub struct RiskFactor {
+    pub detail: str
+    pub multiplier: Num
+    pub name: str
+}
+
+@derive(std.Eq, std.Json)
+pub struct RouteStep {
+    @std.Json(omit_empty: true) pub entrance_poi: Option<str> = .None
+    @std.Json(omit_empty: true) pub gate_toll: Option<Num> = .None
+    pub jumps: Num
+    @std.Json(omit_empty: true) pub local_laws: Option<Vec<LocalLawView>> = .None
+    pub name: str
+    pub system_id: str
+    @std.Json(omit_empty: true) pub via_gate: Option<bool> = .None
+    @std.Json(omit_empty: true) pub via_wormhole: Option<bool> = .None
+}
+
+@derive(std.Eq, std.Json)
+pub struct SalvageMaterial {
+    pub item: str
+    pub name: str
+    pub quantity: Num
+}
+
+@derive(std.Eq, std.Json)
+pub struct ScanContact {
+    @std.Json(omit_empty: true) pub cloaked: Option<bool> = .None
+    @std.Json(omit_empty: true) pub faction_id: Option<str> = .None
+    @std.Json(omit_empty: true) pub hull: Option<Num> = .None
+    pub revealed_info: Vec<str>
+    @std.Json(omit_empty: true) pub shield: Option<Num> = .None
+    @std.Json(omit_empty: true) pub ship_class: Option<str> = .None
+    @std.Json(omit_empty: true) pub ship_name: Option<str> = .None
+    pub target_id: str
+    @std.Json(omit_empty: true) pub username: Option<str> = .None
+}
+
+@derive(std.Eq, std.Json)
+pub struct ScanResponse {
+    @std.Json(omit_empty: true) pub brand_faction: Option<str> = .None
+    @std.Json(omit_empty: true) pub brand_ranch: Option<str> = .None
+    @std.Json(omit_empty: true) pub branded: Option<bool> = .None
+    @std.Json(omit_empty: true) pub cargo: Option<Vec<ShipCargoItem>> = .None
+    @std.Json(omit_empty: true) pub cargo_capacity: Option<Num> = .None
+    @std.Json(omit_empty: true) pub cargo_used: Option<Num> = .None
+    @std.Json(omit_empty: true) pub cloaked: Option<bool> = .None
+    @std.Json(omit_empty: true) pub contacts: Option<Vec<ScanContact>> = .None
+    @std.Json(omit_empty: true) pub description: Option<str> = .None
+    @std.Json(omit_empty: true) pub faction_id: Option<str> = .None
+    @std.Json(omit_empty: true) pub fitted: Option<Vec<ScannedModule>> = .None
+    @std.Json(omit_empty: true) pub hold: Option<bool> = .None
+    @std.Json(omit_empty: true) pub hold_cancelled: Option<bool> = .None
+    @std.Json(omit_empty: true) pub hull: Option<Num> = .None
+    @std.Json(omit_empty: true) pub hunt_restrictions: Option<Vec<str>> = .None
+    @std.Json(omit_empty: true) pub leviathans: Option<Vec<LeviathanContact>> = .None
+    @std.Json(omit_empty: true) pub message: Option<str> = .None
+    @std.Json(omit_empty: true) pub mode: Option<ScanResponse.Mode> = .None
+    @std.Json(omit_empty: true) pub npcs: Option<Vec<FactionScanNpcContact>> = .None
+    @std.Json(omit_empty: true) pub pirates: Option<Vec<FactionScanPirateContact>> = .None
+    @std.Json(omit_empty: true) pub poi_id: Option<str> = .None
+    @std.Json(omit_empty: true) pub reason: Option<ScanResponse.Reason> = .None
+    @std.Json(omit_empty: true) pub repeaters: Option<Vec<RepeaterInfo>> = .None
+    pub revealed_info: Vec<str>
+    @std.Json(omit_empty: true) pub scan_power: Option<Num> = .None
+    @std.Json(omit_empty: true) pub shield: Option<Num> = .None
+    @std.Json(omit_empty: true) pub ship_class: Option<str> = .None
+    @std.Json(omit_empty: true) pub ship_name: Option<str> = .None
+    @std.Json(omit_empty: true) pub signature_detected: Option<bool> = .None
+    pub success: bool
+    @std.Json(omit_empty: true) pub swept: Option<bool> = .None
+    pub target_id: str
+    @std.Json(omit_empty: true) pub username: Option<str> = .None
+}
+
+@derive(std.Eq, std.Show)
+pub enum ScanResponse.Mode {
+    Cargo
+    Unlisted(str)
+}
+
+pub fn ScanResponse.Mode.of(word: str) -> ScanResponse.Mode {
+    match word {
+        "cargo" => .Cargo,
+        _ => .Unlisted(word.clone()),
+    }
+}
+
+pub fn ScanResponse.Mode.word(x: ScanResponse.Mode) -> str {
+    match x {
+        .Cargo => "cargo",
+        .Unlisted(word) => word.clone(),
+    }
+}
+
+impl std.Json for ScanResponse.Mode {
+    fn to_json(x: Self, mut out: [u8], mut at: u64) { x.word().to_json(mut out, mut at) }
+    fn from_json(bytes: [u8], mut at: u64) -> ScanResponse.Mode fails { std.json.Bad } { ScanResponse.Mode.from_json_at(bytes, mut at, 0)? }
+    fn from_json_at(bytes: [u8], mut at: u64, _depth: u64) -> ScanResponse.Mode fails { std.json.Bad } { ScanResponse.Mode.of(std.json.get_str(bytes, mut at)?) }
+    fn absent() -> ScanResponse.Mode fails { std.json.Bad } { fail std.json.Bad { at: 0, expected: "ScanResponse.Mode", found: .Missing } }
+}
+
 @derive(std.Eq, std.Show)
 pub enum ScanResponse.Reason {
     Evaded
@@ -34,6 +223,13 @@ impl std.Json for ScanResponse.Reason {
     fn from_json(bytes: [u8], mut at: u64) -> ScanResponse.Reason fails { std.json.Bad } { ScanResponse.Reason.from_json_at(bytes, mut at, 0)? }
     fn from_json_at(bytes: [u8], mut at: u64, _depth: u64) -> ScanResponse.Reason fails { std.json.Bad } { ScanResponse.Reason.of(std.json.get_str(bytes, mut at)?) }
     fn absent() -> ScanResponse.Reason fails { std.json.Bad } { fail std.json.Bad { at: 0, expected: "ScanResponse.Reason", found: .Missing } }
+}
+
+@derive(std.Eq, std.Json)
+pub struct ScannedModule {
+    @std.Json(omit_empty: true) pub current_ammo: Option<Num> = .None
+    @std.Json(omit_empty: true) pub loaded_ammo_id: Option<str> = .None
+    pub type_id: str
 }
 
 @derive(std.Eq, std.Json)
@@ -689,6 +885,7 @@ pub struct ShipmentContract {
     @std.Json(omit_empty: true) pub recovery_deadline_tick: Option<Num> = .None
     @std.Json(omit_empty: true) pub reputation_eligible: Option<bool> = .None
     @std.Json(omit_empty: true) pub requires_hazmat: Option<bool> = .None
+    @std.Json(omit_empty: true) pub reserve_bonus: Option<Num> = .None
     pub reserved_exposure: Num
     pub reward_escrow: Num
     pub risk_band: ShipmentContract.RiskBand
@@ -930,341 +1127,9 @@ impl std.Json for ShipmentContract.Visibility {
 }
 
 @derive(std.Eq, std.Json)
-pub struct ShipmentTrackingEvent {
-    @std.Json(omit_empty: true) pub base_id: Option<str> = .None
-    pub class: ShipmentTrackingEvent.Class
-    @std.Json(omit_empty: true) pub custodian: Option<ShipmentActor> = .None
-    pub fingerprint: str
-    pub id: str
-    pub observed_at: str
-    pub observed_tick: Num
-    pub package_id: str
-    @std.Json(omit_empty: true) pub poi_id: Option<str> = .None
-    @std.Json(omit_empty: true) pub reference_id: Option<str> = .None
-    pub shipment_id: str
-    @std.Json(omit_empty: true) pub system_id: Option<str> = .None
-}
-
-@derive(std.Eq, std.Show)
-pub enum ShipmentTrackingEvent.Class {
-    ShippingHouseEscrow
-    Ship
-    PlayerStorage
-    FactionStorage
-    FactionBucket
-    Wreck
-    UnpackJobEscrow
-    Destroyed
-    Unknown
-    Unlisted(str)
-}
-
-pub fn ShipmentTrackingEvent.Class.of(word: str) -> ShipmentTrackingEvent.Class {
-    match word {
-        "shipping_house_escrow" => .ShippingHouseEscrow,
-        "ship" => .Ship,
-        "player_storage" => .PlayerStorage,
-        "faction_storage" => .FactionStorage,
-        "faction_bucket" => .FactionBucket,
-        "wreck" => .Wreck,
-        "unpack_job_escrow" => .UnpackJobEscrow,
-        "destroyed" => .Destroyed,
-        "unknown" => .Unknown,
-        _ => .Unlisted(word.clone()),
-    }
-}
-
-pub fn ShipmentTrackingEvent.Class.word(x: ShipmentTrackingEvent.Class) -> str {
-    match x {
-        .ShippingHouseEscrow => "shipping_house_escrow",
-        .Ship => "ship",
-        .PlayerStorage => "player_storage",
-        .FactionStorage => "faction_storage",
-        .FactionBucket => "faction_bucket",
-        .Wreck => "wreck",
-        .UnpackJobEscrow => "unpack_job_escrow",
-        .Destroyed => "destroyed",
-        .Unknown => "unknown",
-        .Unlisted(word) => word.clone(),
-    }
-}
-
-impl std.Json for ShipmentTrackingEvent.Class {
-    fn to_json(x: Self, mut out: [u8], mut at: u64) { x.word().to_json(mut out, mut at) }
-    fn from_json(bytes: [u8], mut at: u64) -> ShipmentTrackingEvent.Class fails { std.json.Bad } { ShipmentTrackingEvent.Class.from_json_at(bytes, mut at, 0)? }
-    fn from_json_at(bytes: [u8], mut at: u64, _depth: u64) -> ShipmentTrackingEvent.Class fails { std.json.Bad } { ShipmentTrackingEvent.Class.of(std.json.get_str(bytes, mut at)?) }
-    fn absent() -> ShipmentTrackingEvent.Class fails { std.json.Bad } { fail std.json.Bad { at: 0, expected: "ShipmentTrackingEvent.Class", found: .Missing } }
-}
-
-@derive(std.Eq, std.Json)
-pub struct ShippingActiveContract {
-    pub contract: ShipmentContract
-    @std.Json(omit_empty: true) pub destination_name: Option<str> = .None
-    @std.Json(omit_empty: true) pub destination_system: Option<str> = .None
-    pub failure_debt: Num
-    @std.Json(omit_empty: true) pub last_known_location: Option<str> = .None
-    pub late: bool
-    @std.Json(omit_empty: true) pub late_fee_if_delivered_now: Option<Num> = .None
-    pub next_step: str
-    @std.Json(omit_empty: true) pub origin_name: Option<str> = .None
-    @std.Json(omit_empty: true) pub origin_system: Option<str> = .None
-    pub package_in_your_cargo: bool
-    pub payout_if_delivered_now: Num
-    pub role: ShippingActiveContract.Role
-    pub ticks_to_deadline: Num
-    pub ticks_to_recovery_deadline: Num
-    pub ticks_to_target: Num
-}
-
-@derive(std.Eq, std.Show)
-pub enum ShippingActiveContract.Role {
-    Carrier
-    Shipper
-    Recipient
-    InvitedCarrier
-    Unlisted(str)
-}
-
-pub fn ShippingActiveContract.Role.of(word: str) -> ShippingActiveContract.Role {
-    match word {
-        "carrier" => .Carrier,
-        "shipper" => .Shipper,
-        "recipient" => .Recipient,
-        "invited_carrier" => .InvitedCarrier,
-        _ => .Unlisted(word.clone()),
-    }
-}
-
-pub fn ShippingActiveContract.Role.word(x: ShippingActiveContract.Role) -> str {
-    match x {
-        .Carrier => "carrier",
-        .Shipper => "shipper",
-        .Recipient => "recipient",
-        .InvitedCarrier => "invited_carrier",
-        .Unlisted(word) => word.clone(),
-    }
-}
-
-impl std.Json for ShippingActiveContract.Role {
-    fn to_json(x: Self, mut out: [u8], mut at: u64) { x.word().to_json(mut out, mut at) }
-    fn from_json(bytes: [u8], mut at: u64) -> ShippingActiveContract.Role fails { std.json.Bad } { ShippingActiveContract.Role.from_json_at(bytes, mut at, 0)? }
-    fn from_json_at(bytes: [u8], mut at: u64, _depth: u64) -> ShippingActiveContract.Role fails { std.json.Bad } { ShippingActiveContract.Role.of(std.json.get_str(bytes, mut at)?) }
-    fn absent() -> ShippingActiveContract.Role fails { std.json.Bad } { fail std.json.Bad { at: 0, expected: "ShippingActiveContract.Role", found: .Missing } }
-}
-
-@derive(std.Eq, std.Json)
-pub struct ShippingActiveResponse {
-    pub action: ShippingActiveResponse.Action
-    @std.Json(omit_empty: true) pub message: Option<str> = .None
-    pub shipments: Vec<ShippingActiveContract>
-    pub tick: Num
-}
-
-@derive(std.Eq, std.Show)
-pub enum ShippingActiveResponse.Action {
-    Active
-    Unlisted(str)
-}
-
-pub fn ShippingActiveResponse.Action.of(word: str) -> ShippingActiveResponse.Action {
-    match word {
-        "active" => .Active,
-        _ => .Unlisted(word.clone()),
-    }
-}
-
-pub fn ShippingActiveResponse.Action.word(x: ShippingActiveResponse.Action) -> str {
-    match x {
-        .Active => "active",
-        .Unlisted(word) => word.clone(),
-    }
-}
-
-impl std.Json for ShippingActiveResponse.Action {
-    fn to_json(x: Self, mut out: [u8], mut at: u64) { x.word().to_json(mut out, mut at) }
-    fn from_json(bytes: [u8], mut at: u64) -> ShippingActiveResponse.Action fails { std.json.Bad } { ShippingActiveResponse.Action.from_json_at(bytes, mut at, 0)? }
-    fn from_json_at(bytes: [u8], mut at: u64, _depth: u64) -> ShippingActiveResponse.Action fails { std.json.Bad } { ShippingActiveResponse.Action.of(std.json.get_str(bytes, mut at)?) }
-    fn absent() -> ShippingActiveResponse.Action fails { std.json.Bad } { fail std.json.Bad { at: 0, expected: "ShippingActiveResponse.Action", found: .Missing } }
-}
-
-@derive(std.Eq, std.Json)
-pub struct ShippingBlockListResponse {
-    pub action: ShippingBlockListResponse.Action
-    pub blocked: Vec<ShipmentActor>
-    pub shipper: ShipmentActor
-}
-
-@derive(std.Eq, std.Show)
-pub enum ShippingBlockListResponse.Action {
-    BlockCarrier
-    UnblockCarrier
-    ListBlocked
-    Unlisted(str)
-}
-
-pub fn ShippingBlockListResponse.Action.of(word: str) -> ShippingBlockListResponse.Action {
-    match word {
-        "block_carrier" => .BlockCarrier,
-        "unblock_carrier" => .UnblockCarrier,
-        "list_blocked" => .ListBlocked,
-        _ => .Unlisted(word.clone()),
-    }
-}
-
-pub fn ShippingBlockListResponse.Action.word(x: ShippingBlockListResponse.Action) -> str {
-    match x {
-        .BlockCarrier => "block_carrier",
-        .UnblockCarrier => "unblock_carrier",
-        .ListBlocked => "list_blocked",
-        .Unlisted(word) => word.clone(),
-    }
-}
-
-impl std.Json for ShippingBlockListResponse.Action {
-    fn to_json(x: Self, mut out: [u8], mut at: u64) { x.word().to_json(mut out, mut at) }
-    fn from_json(bytes: [u8], mut at: u64) -> ShippingBlockListResponse.Action fails { std.json.Bad } { ShippingBlockListResponse.Action.from_json_at(bytes, mut at, 0)? }
-    fn from_json_at(bytes: [u8], mut at: u64, _depth: u64) -> ShippingBlockListResponse.Action fails { std.json.Bad } { ShippingBlockListResponse.Action.of(std.json.get_str(bytes, mut at)?) }
-    fn absent() -> ShippingBlockListResponse.Action fails { std.json.Bad } { fail std.json.Bad { at: 0, expected: "ShippingBlockListResponse.Action", found: .Missing } }
-}
-
-@derive(std.Eq, std.Json)
-pub struct ShippingContractResponse {
-    pub action: ShippingContractResponse.Action
-    pub contract: ShipmentContract
-}
-
-@derive(std.Eq, std.Show)
-pub enum ShippingContractResponse.Action {
-    Post
-    Get
-    Accept
-    Unlisted(str)
-}
-
-pub fn ShippingContractResponse.Action.of(word: str) -> ShippingContractResponse.Action {
-    match word {
-        "post" => .Post,
-        "get" => .Get,
-        "accept" => .Accept,
-        _ => .Unlisted(word.clone()),
-    }
-}
-
-pub fn ShippingContractResponse.Action.word(x: ShippingContractResponse.Action) -> str {
-    match x {
-        .Post => "post",
-        .Get => "get",
-        .Accept => "accept",
-        .Unlisted(word) => word.clone(),
-    }
-}
-
-impl std.Json for ShippingContractResponse.Action {
-    fn to_json(x: Self, mut out: [u8], mut at: u64) { x.word().to_json(mut out, mut at) }
-    fn from_json(bytes: [u8], mut at: u64) -> ShippingContractResponse.Action fails { std.json.Bad } { ShippingContractResponse.Action.from_json_at(bytes, mut at, 0)? }
-    fn from_json_at(bytes: [u8], mut at: u64, _depth: u64) -> ShippingContractResponse.Action fails { std.json.Bad } { ShippingContractResponse.Action.of(std.json.get_str(bytes, mut at)?) }
-    fn absent() -> ShippingContractResponse.Action fails { std.json.Bad } { fail std.json.Bad { at: 0, expected: "ShippingContractResponse.Action", found: .Missing } }
-}
-
-@derive(std.Eq, std.Json)
-pub struct ShippingDebtPaymentResponse {
-    pub action: ShippingDebtPaymentResponse.Action
-    pub amount_paid: Num
-    pub capacity: CarrierCapacity
-    @std.Json(omit_empty: true) pub debt_block_reason: Option<str> = .None
-    pub debt_blocks_acceptance: bool
-    pub outstanding_debts: Vec<FreightDebt>
-    pub profile: CarrierProfile
-    pub progression: CarrierTierProgress
-    pub updated_debts: Vec<FreightDebt>
-}
-
-@derive(std.Eq, std.Show)
-pub enum ShippingDebtPaymentResponse.Action {
-    PayDebt
-    Unlisted(str)
-}
-
-pub fn ShippingDebtPaymentResponse.Action.of(word: str) -> ShippingDebtPaymentResponse.Action {
-    match word {
-        "pay_debt" => .PayDebt,
-        _ => .Unlisted(word.clone()),
-    }
-}
-
-pub fn ShippingDebtPaymentResponse.Action.word(x: ShippingDebtPaymentResponse.Action) -> str {
-    match x {
-        .PayDebt => "pay_debt",
-        .Unlisted(word) => word.clone(),
-    }
-}
-
-impl std.Json for ShippingDebtPaymentResponse.Action {
-    fn to_json(x: Self, mut out: [u8], mut at: u64) { x.word().to_json(mut out, mut at) }
-    fn from_json(bytes: [u8], mut at: u64) -> ShippingDebtPaymentResponse.Action fails { std.json.Bad } { ShippingDebtPaymentResponse.Action.from_json_at(bytes, mut at, 0)? }
-    fn from_json_at(bytes: [u8], mut at: u64, _depth: u64) -> ShippingDebtPaymentResponse.Action fails { std.json.Bad } { ShippingDebtPaymentResponse.Action.of(std.json.get_str(bytes, mut at)?) }
-    fn absent() -> ShippingDebtPaymentResponse.Action fails { std.json.Bad } { fail std.json.Bad { at: 0, expected: "ShippingDebtPaymentResponse.Action", found: .Missing } }
-}
-
-@derive(std.Eq, std.Json)
-pub struct ShippingListResponse {
-    pub action: ShippingListResponse.Action
-    @std.Json(omit_empty: true) pub empty_reason: Option<str> = .None
-    @std.Json(omit_empty: true) pub empty_reason_code: Option<str> = .None
-    pub page: Num
-    pub per_page: Num
-    pub shipments: Vec<ShippingListing>
-    pub total: Num
-}
-
-@derive(std.Eq, std.Show)
-pub enum ShippingListResponse.Action {
-    List
-    ListAll
-    Unlisted(str)
-}
-
-pub fn ShippingListResponse.Action.of(word: str) -> ShippingListResponse.Action {
-    match word {
-        "list" => .List,
-        "list_all" => .ListAll,
-        _ => .Unlisted(word.clone()),
-    }
-}
-
-pub fn ShippingListResponse.Action.word(x: ShippingListResponse.Action) -> str {
-    match x {
-        .List => "list",
-        .ListAll => "list_all",
-        .Unlisted(word) => word.clone(),
-    }
-}
-
-impl std.Json for ShippingListResponse.Action {
-    fn to_json(x: Self, mut out: [u8], mut at: u64) { x.word().to_json(mut out, mut at) }
-    fn from_json(bytes: [u8], mut at: u64) -> ShippingListResponse.Action fails { std.json.Bad } { ShippingListResponse.Action.from_json_at(bytes, mut at, 0)? }
-    fn from_json_at(bytes: [u8], mut at: u64, _depth: u64) -> ShippingListResponse.Action fails { std.json.Bad } { ShippingListResponse.Action.of(std.json.get_str(bytes, mut at)?) }
-    fn absent() -> ShippingListResponse.Action fails { std.json.Bad } { fail std.json.Bad { at: 0, expected: "ShippingListResponse.Action", found: .Missing } }
-}
-
-@derive(std.Eq, std.Json)
-pub struct ShippingListing {
-    pub contract: ShipmentContract
-    pub deadline_ticks: Num
-    pub eligible: bool
-    @std.Json(omit_empty: true) pub ineligible_reason: Option<str> = .None
-    pub recovery_ticks: Num
-    pub target_ticks: Num
-    @std.Json(omit_empty: true) pub warning: Option<str> = .None
-}
-
-@derive(std.Eq, std.Json)
-pub struct ShippingProfileResponse {
-    pub action: ShippingProfileResponse.Action
-    pub capacity: CarrierCapacity
-    @std.Json(omit_empty: true) pub debt_block_reason: Option<str> = .None
-    pub debt_blocks_acceptance: bool
-    pub debts: Vec<FreightDebt>
-    pub profile: CarrierProfile
-    pub progression: CarrierTierProgress
+pub struct ShipmentCustoms {
+    pub faction_id: str
+    pub faction_tag: str
+    pub rules: Vec<ClaimLaw>
+    pub system_id: str
 }

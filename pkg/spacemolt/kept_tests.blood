@@ -20,3 +20,13 @@ priv fn push_kept(text: str) needs { std.test.Asserts } fails { std.json.Bad } {
     if message is .Push(push) { assert !(push is .Unlisted { .. }) } else { std.test.fail_msg("not a push") }
     std.test.assert_eq("push", std.json.encode(message.frame(.None)), text)
 }
+
+test "a place's richness is a number, which the published library calls text" {
+    let read = kept<Poi>("{\"id\":\"p1\",\"name\":\"Plain Belt\",\"resources\":[{\"resource_id\":\"plain_ore\",\"richness\":40}],\"system_id\":\"s1\",\"type\":\"asteroid_belt\"}")?
+    assert read.resources is .Some(_)
+}
+
+test "a facility without jobs says null, which the published library leaves out" {
+    let read = kept<FacilityJobListResponse>("{\"action\":\"job_list\",\"facility_id\":\"f1\",\"jobs\":null,\"total_jobs\":0,\"venue\":\"facility\"}")?
+    assert read.jobs is .None
+}

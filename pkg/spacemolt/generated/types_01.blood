@@ -615,6 +615,7 @@ pub struct AttackLogEntry {
     @std.Json(omit_empty: true) pub mine_duration: Option<Num> = .None
     @std.Json(omit_empty: true) pub off_buff_pct: Option<Num> = .None
     pub raw_damage: Num
+    @std.Json(omit_empty: true) pub reflected_energy: Option<Num> = .None
     @std.Json(omit_empty: true) pub secondary_kind: Option<str> = .None
     pub shield_damage: Num
     @std.Json(omit_empty: true) pub shield_drain_requested: Option<Num> = .None
@@ -622,6 +623,7 @@ pub struct AttackLogEntry {
     @std.Json(omit_empty: true) pub shield_resist_pct: Option<Num> = .None
     @std.Json(omit_empty: true) pub shield_transfer_pct: Option<Num> = .None
     @std.Json(omit_empty: true) pub shield_transferred: Option<Num> = .None
+    @std.Json(omit_empty: true) pub shock_damage: Option<Num> = .None
     @std.Json(omit_empty: true) pub splash: Option<bool> = .None
     @std.Json(omit_empty: true) pub stance_mult: Option<Num> = .None
     @std.Json(omit_empty: true) pub system_disable_ticks: Option<Num> = .None
@@ -813,6 +815,7 @@ pub struct BaseCostResponse {
     pub founding_fee: Num
     pub max_per_faction: Num
     pub outpost_founding_fee: Num
+    pub outpost_site_eligible: bool
     @std.Json(omit_empty: true) pub reason: Option<str> = .None
     pub requirements: str
     pub station_core_item: str

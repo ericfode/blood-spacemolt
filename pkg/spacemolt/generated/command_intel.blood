@@ -64,6 +64,7 @@ pub fn IntelStatus.reply(body: spacemolt.Json) -> spacemolt.FactionIntelStatusRe
 
 @derive(std.Eq, std.Json)
 pub struct QueryIntel {
+    @std.Json(omit_empty: true) pub empire: Option<str> = .None
     @std.Json(omit_empty: true) pub limit: Option<spacemolt.Num> = .None
     @std.Json(omit_empty: true) pub offset: Option<spacemolt.Num> = .None
     @std.Json(omit_empty: true) pub poi_type: Option<str> = .None

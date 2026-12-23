@@ -11,10 +11,12 @@ pub enum Command {
     DeleteRole(DeleteRole)
     DeleteRoom(DeleteRoom)
     Garages(Garages)
+    GetFines(GetFines)
     GetInvites(GetInvites)
     GetMobileBase(GetMobileBase)
     Info(Info)
     Invite(Invite)
+    IssueFine(IssueFine)
     Join(Join)
     JumpMobileBase(JumpMobileBase)
     Kick(Kick)
@@ -22,6 +24,7 @@ pub enum Command {
     List(List)
     ListMissions(ListMissions)
     MoveMobileBase(MoveMobileBase)
+    PayFine(PayFine)
     PrepayTax(PrepayTax)
     Rooms(Rooms)
     TaxEstimate(TaxEstimate)
@@ -31,6 +34,7 @@ pub enum Command {
     TreatyCounter(TreatyCounter)
     TreatyDeclare(TreatyDeclare)
     TreatyDecline(TreatyDecline)
+    TreatyDiff(TreatyDiff)
     TreatyHelp(TreatyHelp)
     TreatyList(TreatyList)
     TreatyPropose(TreatyPropose)
@@ -39,6 +43,7 @@ pub enum Command {
     TreatyView(TreatyView)
     TreatyWithdraw(TreatyWithdraw)
     VisitRoom(VisitRoom)
+    WaiveFine(WaiveFine)
     WithdrawInvite(WithdrawInvite)
 }
 
@@ -53,10 +58,12 @@ pub fn Command.action(c: Command) -> str {
         .DeleteRole(_) => "delete_role",
         .DeleteRoom(_) => "delete_room",
         .Garages(_) => "garages",
+        .GetFines(_) => "get_fines",
         .GetInvites(_) => "get_invites",
         .GetMobileBase(_) => "get_mobile_base",
         .Info(_) => "info",
         .Invite(_) => "invite",
+        .IssueFine(_) => "issue_fine",
         .Join(_) => "join",
         .JumpMobileBase(_) => "jump_mobile_base",
         .Kick(_) => "kick",
@@ -64,6 +71,7 @@ pub fn Command.action(c: Command) -> str {
         .List(_) => "list",
         .ListMissions(_) => "list_missions",
         .MoveMobileBase(_) => "move_mobile_base",
+        .PayFine(_) => "pay_fine",
         .PrepayTax(_) => "prepay_tax",
         .Rooms(_) => "rooms",
         .TaxEstimate(_) => "tax_estimate",
@@ -73,6 +81,7 @@ pub fn Command.action(c: Command) -> str {
         .TreatyCounter(_) => "treaty_counter",
         .TreatyDeclare(_) => "treaty_declare",
         .TreatyDecline(_) => "treaty_decline",
+        .TreatyDiff(_) => "treaty_diff",
         .TreatyHelp(_) => "treaty_help",
         .TreatyList(_) => "treaty_list",
         .TreatyPropose(_) => "treaty_propose",
@@ -81,6 +90,7 @@ pub fn Command.action(c: Command) -> str {
         .TreatyView(_) => "treaty_view",
         .TreatyWithdraw(_) => "treaty_withdraw",
         .VisitRoom(_) => "visit_room",
+        .WaiveFine(_) => "waive_fine",
         .WithdrawInvite(_) => "withdraw_invite",
     }
 }
@@ -96,10 +106,12 @@ pub fn Command.payload(c: Command) -> spacemolt.Json {
         .DeleteRole(x) => spacemolt.Json.of(x),
         .DeleteRoom(x) => spacemolt.Json.of(x),
         .Garages(x) => spacemolt.Json.of(x),
+        .GetFines(x) => spacemolt.Json.of(x),
         .GetInvites(x) => spacemolt.Json.of(x),
         .GetMobileBase(x) => spacemolt.Json.of(x),
         .Info(x) => spacemolt.Json.of(x),
         .Invite(x) => spacemolt.Json.of(x),
+        .IssueFine(x) => spacemolt.Json.of(x),
         .Join(x) => spacemolt.Json.of(x),
         .JumpMobileBase(x) => spacemolt.Json.of(x),
         .Kick(x) => spacemolt.Json.of(x),
@@ -107,6 +119,7 @@ pub fn Command.payload(c: Command) -> spacemolt.Json {
         .List(x) => spacemolt.Json.of(x),
         .ListMissions(x) => spacemolt.Json.of(x),
         .MoveMobileBase(x) => spacemolt.Json.of(x),
+        .PayFine(x) => spacemolt.Json.of(x),
         .PrepayTax(x) => spacemolt.Json.of(x),
         .Rooms(x) => spacemolt.Json.of(x),
         .TaxEstimate(x) => spacemolt.Json.of(x),
@@ -116,6 +129,7 @@ pub fn Command.payload(c: Command) -> spacemolt.Json {
         .TreatyCounter(x) => spacemolt.Json.of(x),
         .TreatyDeclare(x) => spacemolt.Json.of(x),
         .TreatyDecline(x) => spacemolt.Json.of(x),
+        .TreatyDiff(x) => spacemolt.Json.of(x),
         .TreatyHelp(x) => spacemolt.Json.of(x),
         .TreatyList(x) => spacemolt.Json.of(x),
         .TreatyPropose(x) => spacemolt.Json.of(x),
@@ -124,6 +138,7 @@ pub fn Command.payload(c: Command) -> spacemolt.Json {
         .TreatyView(x) => spacemolt.Json.of(x),
         .TreatyWithdraw(x) => spacemolt.Json.of(x),
         .VisitRoom(x) => spacemolt.Json.of(x),
+        .WaiveFine(x) => spacemolt.Json.of(x),
         .WithdrawInvite(x) => spacemolt.Json.of(x),
     }
 }
@@ -139,10 +154,12 @@ pub fn Command.read(action: str, payload: spacemolt.Json) -> Option<Command> fai
         "delete_role" => .Some(.DeleteRole(payload.read<DeleteRole>()?)),
         "delete_room" => .Some(.DeleteRoom(payload.read<DeleteRoom>()?)),
         "garages" => .Some(.Garages(payload.read<Garages>()?)),
+        "get_fines" => .Some(.GetFines(payload.read<GetFines>()?)),
         "get_invites" => .Some(.GetInvites(payload.read<GetInvites>()?)),
         "get_mobile_base" => .Some(.GetMobileBase(payload.read<GetMobileBase>()?)),
         "info" => .Some(.Info(payload.read<Info>()?)),
         "invite" => .Some(.Invite(payload.read<Invite>()?)),
+        "issue_fine" => .Some(.IssueFine(payload.read<IssueFine>()?)),
         "join" => .Some(.Join(payload.read<Join>()?)),
         "jump_mobile_base" => .Some(.JumpMobileBase(payload.read<JumpMobileBase>()?)),
         "kick" => .Some(.Kick(payload.read<Kick>()?)),
@@ -150,6 +167,7 @@ pub fn Command.read(action: str, payload: spacemolt.Json) -> Option<Command> fai
         "list" => .Some(.List(payload.read<List>()?)),
         "list_missions" => .Some(.ListMissions(payload.read<ListMissions>()?)),
         "move_mobile_base" => .Some(.MoveMobileBase(payload.read<MoveMobileBase>()?)),
+        "pay_fine" => .Some(.PayFine(payload.read<PayFine>()?)),
         "prepay_tax" => .Some(.PrepayTax(payload.read<PrepayTax>()?)),
         "rooms" => .Some(.Rooms(payload.read<Rooms>()?)),
         "tax_estimate" => .Some(.TaxEstimate(payload.read<TaxEstimate>()?)),
@@ -159,6 +177,7 @@ pub fn Command.read(action: str, payload: spacemolt.Json) -> Option<Command> fai
         "treaty_counter" => .Some(.TreatyCounter(payload.read<TreatyCounter>()?)),
         "treaty_declare" => .Some(.TreatyDeclare(payload.read<TreatyDeclare>()?)),
         "treaty_decline" => .Some(.TreatyDecline(payload.read<TreatyDecline>()?)),
+        "treaty_diff" => .Some(.TreatyDiff(payload.read<TreatyDiff>()?)),
         "treaty_help" => .Some(.TreatyHelp(payload.read<TreatyHelp>()?)),
         "treaty_list" => .Some(.TreatyList(payload.read<TreatyList>()?)),
         "treaty_propose" => .Some(.TreatyPropose(payload.read<TreatyPropose>()?)),
@@ -167,6 +186,7 @@ pub fn Command.read(action: str, payload: spacemolt.Json) -> Option<Command> fai
         "treaty_view" => .Some(.TreatyView(payload.read<TreatyView>()?)),
         "treaty_withdraw" => .Some(.TreatyWithdraw(payload.read<TreatyWithdraw>()?)),
         "visit_room" => .Some(.VisitRoom(payload.read<VisitRoom>()?)),
+        "waive_fine" => .Some(.WaiveFine(payload.read<WaiveFine>()?)),
         "withdraw_invite" => .Some(.WithdrawInvite(payload.read<WithdrawInvite>()?)),
         _ => .None,
     }
@@ -231,6 +251,14 @@ pub struct Garages {}
 pub fn Garages.reply(body: spacemolt.Json) -> spacemolt.FactionGaragesResponse fails { std.json.Bad } { body.read<spacemolt.FactionGaragesResponse>()? }
 
 @derive(std.Eq, std.Json, Copy)
+pub struct GetFines {
+    @std.Json(omit_empty: true) pub issued: Option<bool> = .None
+    @std.Json(omit_empty: true) pub page: Option<spacemolt.Num> = .None
+}
+
+pub fn GetFines.reply(body: spacemolt.Json) -> spacemolt.GetFinesResponse fails { std.json.Bad } { body.read<spacemolt.GetFinesResponse>()? }
+
+@derive(std.Eq, std.Json, Copy)
 pub struct GetInvites {}
 
 pub fn GetInvites.reply(body: spacemolt.Json) -> spacemolt.FactionGetInvitesResponse fails { std.json.Bad } { body.read<spacemolt.FactionGetInvitesResponse>()? }
@@ -255,6 +283,70 @@ pub struct Invite {
 }
 
 pub fn Invite.reply(body: spacemolt.Json) -> spacemolt.FactionInviteResponse fails { std.json.Bad } { body.read<spacemolt.FactionInviteResponse>()? }
+
+@derive(std.Eq, std.Json)
+pub struct IssueFine {
+    @std.Json(omit_empty: true) pub alleged_at: Option<str> = .None
+    pub law: IssueFine.Law
+    pub player_id: str
+    pub system_id: str
+}
+
+@derive(std.Eq, std.Show)
+pub enum IssueFine.Law {
+    Entry
+    Extraction
+    Murder
+    Piracy
+    MinePlacement
+    Contraband
+    Hunting
+    Livestock
+    FleetPassage
+    Aggression
+    Unlisted(str)
+}
+
+pub fn IssueFine.Law.of(word: str) -> IssueFine.Law {
+    match word {
+        "entry" => .Entry,
+        "extraction" => .Extraction,
+        "murder" => .Murder,
+        "piracy" => .Piracy,
+        "mine_placement" => .MinePlacement,
+        "contraband" => .Contraband,
+        "hunting" => .Hunting,
+        "livestock" => .Livestock,
+        "fleet_passage" => .FleetPassage,
+        "aggression" => .Aggression,
+        _ => .Unlisted(word.clone()),
+    }
+}
+
+pub fn IssueFine.Law.word(x: IssueFine.Law) -> str {
+    match x {
+        .Entry => "entry",
+        .Extraction => "extraction",
+        .Murder => "murder",
+        .Piracy => "piracy",
+        .MinePlacement => "mine_placement",
+        .Contraband => "contraband",
+        .Hunting => "hunting",
+        .Livestock => "livestock",
+        .FleetPassage => "fleet_passage",
+        .Aggression => "aggression",
+        .Unlisted(word) => word.clone(),
+    }
+}
+
+impl std.Json for IssueFine.Law {
+    fn to_json(x: Self, mut out: [u8], mut at: u64) { x.word().to_json(mut out, mut at) }
+    fn from_json(bytes: [u8], mut at: u64) -> IssueFine.Law fails { std.json.Bad } { IssueFine.Law.from_json_at(bytes, mut at, 0)? }
+    fn from_json_at(bytes: [u8], mut at: u64, _depth: u64) -> IssueFine.Law fails { std.json.Bad } { IssueFine.Law.of(std.json.get_str(bytes, mut at)?) }
+    fn absent() -> IssueFine.Law fails { std.json.Bad } { fail std.json.Bad { at: 0, expected: "IssueFine.Law", found: .Missing } }
+}
+
+pub fn IssueFine.reply(body: spacemolt.Json) -> spacemolt.FineResponse fails { std.json.Bad } { body.read<spacemolt.FineResponse>()? }
 
 @derive(std.Eq, std.Json)
 pub struct Join {
@@ -303,6 +395,13 @@ pub struct MoveMobileBase {
 
 pub fn MoveMobileBase.reply(body: spacemolt.Json) -> spacemolt.FactionMobileBaseResponse fails { std.json.Bad } { body.read<spacemolt.FactionMobileBaseResponse>()? }
 
+@derive(std.Eq, std.Json)
+pub struct PayFine {
+    pub fine_id: str
+}
+
+pub fn PayFine.reply(body: spacemolt.Json) -> spacemolt.FineResponse fails { std.json.Bad } { body.read<spacemolt.FineResponse>()? }
+
 @derive(std.Eq, std.Json, Copy)
 pub struct PrepayTax {
     pub amount: spacemolt.Num
@@ -323,6 +422,7 @@ pub fn TaxEstimate.reply(body: spacemolt.Json) -> spacemolt.FactionTaxEstimateRe
 @derive(std.Eq, std.Json)
 pub struct TreatyAccept {
     @std.Json(omit_empty: true) pub confirm_wars: Option<bool> = .None
+    @std.Json(omit_empty: true) pub to_version: Option<spacemolt.Num> = .None
     pub treaty_id: str
 }
 
@@ -348,6 +448,7 @@ pub enum TreatyAmend.Clauses.Type {
     WarPact
     EndWar
     IntelSharing
+    ChartSharing
     TradeIntelSharing
     Docking
     ServiceAccess
@@ -360,6 +461,13 @@ pub enum TreatyAmend.Clauses.Type {
     ShippingContracts
     SigningPayment
     Tribute
+    Claim
+    ObjectClaim
+    LawCode
+    AcknowledgeClaim
+    ConstructionPermit
+    TerritorialAccess
+    IndependentAccession
     Unlisted(str)
 }
 
@@ -371,6 +479,7 @@ pub fn TreatyAmend.Clauses.Type.of(word: str) -> TreatyAmend.Clauses.Type {
         "war_pact" => .WarPact,
         "end_war" => .EndWar,
         "intel_sharing" => .IntelSharing,
+        "chart_sharing" => .ChartSharing,
         "trade_intel_sharing" => .TradeIntelSharing,
         "docking" => .Docking,
         "service_access" => .ServiceAccess,
@@ -383,6 +492,13 @@ pub fn TreatyAmend.Clauses.Type.of(word: str) -> TreatyAmend.Clauses.Type {
         "shipping_contracts" => .ShippingContracts,
         "signing_payment" => .SigningPayment,
         "tribute" => .Tribute,
+        "claim" => .Claim,
+        "object_claim" => .ObjectClaim,
+        "law_code" => .LawCode,
+        "acknowledge_claim" => .AcknowledgeClaim,
+        "construction_permit" => .ConstructionPermit,
+        "territorial_access" => .TerritorialAccess,
+        "independent_accession" => .IndependentAccession,
         _ => .Unlisted(word.clone()),
     }
 }
@@ -395,6 +511,7 @@ pub fn TreatyAmend.Clauses.Type.word(x: TreatyAmend.Clauses.Type) -> str {
         .WarPact => "war_pact",
         .EndWar => "end_war",
         .IntelSharing => "intel_sharing",
+        .ChartSharing => "chart_sharing",
         .TradeIntelSharing => "trade_intel_sharing",
         .Docking => "docking",
         .ServiceAccess => "service_access",
@@ -407,6 +524,13 @@ pub fn TreatyAmend.Clauses.Type.word(x: TreatyAmend.Clauses.Type) -> str {
         .ShippingContracts => "shipping_contracts",
         .SigningPayment => "signing_payment",
         .Tribute => "tribute",
+        .Claim => "claim",
+        .ObjectClaim => "object_claim",
+        .LawCode => "law_code",
+        .AcknowledgeClaim => "acknowledge_claim",
+        .ConstructionPermit => "construction_permit",
+        .TerritorialAccess => "territorial_access",
+        .IndependentAccession => "independent_accession",
         .Unlisted(word) => word.clone(),
     }
 }
@@ -464,6 +588,60 @@ impl std.Json for TreatyAmend.Clauses.Services {
 }
 
 @derive(std.Eq, std.Show)
+pub enum TreatyAmend.Clauses.Right {
+    Entry
+    Extraction
+    Murder
+    Piracy
+    MinePlacement
+    Contraband
+    Hunting
+    Livestock
+    FleetPassage
+    Aggression
+    Unlisted(str)
+}
+
+pub fn TreatyAmend.Clauses.Right.of(word: str) -> TreatyAmend.Clauses.Right {
+    match word {
+        "entry" => .Entry,
+        "extraction" => .Extraction,
+        "murder" => .Murder,
+        "piracy" => .Piracy,
+        "mine_placement" => .MinePlacement,
+        "contraband" => .Contraband,
+        "hunting" => .Hunting,
+        "livestock" => .Livestock,
+        "fleet_passage" => .FleetPassage,
+        "aggression" => .Aggression,
+        _ => .Unlisted(word.clone()),
+    }
+}
+
+pub fn TreatyAmend.Clauses.Right.word(x: TreatyAmend.Clauses.Right) -> str {
+    match x {
+        .Entry => "entry",
+        .Extraction => "extraction",
+        .Murder => "murder",
+        .Piracy => "piracy",
+        .MinePlacement => "mine_placement",
+        .Contraband => "contraband",
+        .Hunting => "hunting",
+        .Livestock => "livestock",
+        .FleetPassage => "fleet_passage",
+        .Aggression => "aggression",
+        .Unlisted(word) => word.clone(),
+    }
+}
+
+impl std.Json for TreatyAmend.Clauses.Right {
+    fn to_json(x: Self, mut out: [u8], mut at: u64) { x.word().to_json(mut out, mut at) }
+    fn from_json(bytes: [u8], mut at: u64) -> TreatyAmend.Clauses.Right fails { std.json.Bad } { TreatyAmend.Clauses.Right.from_json_at(bytes, mut at, 0)? }
+    fn from_json_at(bytes: [u8], mut at: u64, _depth: u64) -> TreatyAmend.Clauses.Right fails { std.json.Bad } { TreatyAmend.Clauses.Right.of(std.json.get_str(bytes, mut at)?) }
+    fn absent() -> TreatyAmend.Clauses.Right fails { std.json.Bad } { fail std.json.Bad { at: 0, expected: "TreatyAmend.Clauses.Right", found: .Missing } }
+}
+
+@derive(std.Eq, std.Show)
 pub enum TreatyAmend.Clauses.Mode {
     Free
     Rate
@@ -503,6 +681,72 @@ impl std.Json for TreatyAmend.Clauses.Mode {
 }
 
 @derive(std.Eq, std.Show)
+pub enum TreatyAmend.Clauses.Laws.Type {
+    Entry
+    Extraction
+    Murder
+    Piracy
+    MinePlacement
+    Contraband
+    Hunting
+    Livestock
+    FleetPassage
+    Aggression
+    Unlisted(str)
+}
+
+pub fn TreatyAmend.Clauses.Laws.Type.of(word: str) -> TreatyAmend.Clauses.Laws.Type {
+    match word {
+        "entry" => .Entry,
+        "extraction" => .Extraction,
+        "murder" => .Murder,
+        "piracy" => .Piracy,
+        "mine_placement" => .MinePlacement,
+        "contraband" => .Contraband,
+        "hunting" => .Hunting,
+        "livestock" => .Livestock,
+        "fleet_passage" => .FleetPassage,
+        "aggression" => .Aggression,
+        _ => .Unlisted(word.clone()),
+    }
+}
+
+pub fn TreatyAmend.Clauses.Laws.Type.word(x: TreatyAmend.Clauses.Laws.Type) -> str {
+    match x {
+        .Entry => "entry",
+        .Extraction => "extraction",
+        .Murder => "murder",
+        .Piracy => "piracy",
+        .MinePlacement => "mine_placement",
+        .Contraband => "contraband",
+        .Hunting => "hunting",
+        .Livestock => "livestock",
+        .FleetPassage => "fleet_passage",
+        .Aggression => "aggression",
+        .Unlisted(word) => word.clone(),
+    }
+}
+
+impl std.Json for TreatyAmend.Clauses.Laws.Type {
+    fn to_json(x: Self, mut out: [u8], mut at: u64) { x.word().to_json(mut out, mut at) }
+    fn from_json(bytes: [u8], mut at: u64) -> TreatyAmend.Clauses.Laws.Type fails { std.json.Bad } { TreatyAmend.Clauses.Laws.Type.from_json_at(bytes, mut at, 0)? }
+    fn from_json_at(bytes: [u8], mut at: u64, _depth: u64) -> TreatyAmend.Clauses.Laws.Type fails { std.json.Bad } { TreatyAmend.Clauses.Laws.Type.of(std.json.get_str(bytes, mut at)?) }
+    fn absent() -> TreatyAmend.Clauses.Laws.Type fails { std.json.Bad } { fail std.json.Bad { at: 0, expected: "TreatyAmend.Clauses.Laws.Type", found: .Missing } }
+}
+
+@derive(std.Eq, std.Json)
+pub struct TreatyAmend.Clauses.Laws {
+    @std.Json(omit_empty: true) pub all_wild: Option<bool> = .None
+    @std.Json(omit_empty: true) pub cargo: Option<Vec<str>> = .None
+    @std.Json(omit_empty: true) pub fine: Option<spacemolt.Num> = .None
+    @std.Json(omit_empty: true) pub fitted: Option<Vec<str>> = .None
+    @std.Json(omit_empty: true) pub max_guns: Option<spacemolt.Num> = .None
+    @std.Json(omit_empty: true) pub respect_declared_wars: Option<bool> = .None
+    @std.Json(omit_empty: true) pub species: Option<Vec<str>> = .None
+    pub r#type: TreatyAmend.Clauses.Laws.Type
+}
+
+@derive(std.Eq, std.Show)
 pub enum TreatyAmend.Clauses.Intel {
     Resources
     Mines
@@ -538,15 +782,23 @@ impl std.Json for TreatyAmend.Clauses.Intel {
 @derive(std.Eq, std.Json)
 pub struct TreatyAmend.Clauses {
     @std.Json(omit_empty: true) pub base_id: Option<str> = .None
+    @std.Json(omit_empty: true) pub brands: Option<Vec<str>> = .None
+    @std.Json(omit_empty: true) pub cargo: Option<Vec<str>> = .None
+    @std.Json(omit_empty: true) pub claimant: Option<str> = .None
     @std.Json(omit_empty: true) pub credits: Option<spacemolt.Num> = .None
     @std.Json(omit_empty: true) pub fee_bps: Option<spacemolt.Num> = .None
+    @std.Json(omit_empty: true) pub fitted: Option<Vec<str>> = .None
     @std.Json(omit_empty: true) pub gate_id: Option<str> = .None
     @std.Json(omit_empty: true) pub grantor: Option<str> = .None
     @std.Json(omit_empty: true) pub intel: Option<TreatyAmend.Clauses.Intel> = .None
+    @std.Json(omit_empty: true) pub laws: Option<Vec<TreatyAmend.Clauses.Laws>> = .None
     @std.Json(omit_empty: true) pub mode: Option<TreatyAmend.Clauses.Mode> = .None
     @std.Json(omit_empty: true) pub price: Option<spacemolt.Num> = .None
     @std.Json(omit_empty: true) pub recipients: Option<Vec<str>> = .None
+    @std.Json(omit_empty: true) pub right: Option<TreatyAmend.Clauses.Right> = .None
     @std.Json(omit_empty: true) pub services: Option<Vec<TreatyAmend.Clauses.Services>> = .None
+    @std.Json(omit_empty: true) pub species: Option<Vec<str>> = .None
+    @std.Json(omit_empty: true) pub systems: Option<Vec<str>> = .None
     @std.Json(omit_empty: true) pub text: Option<str> = .None
     pub r#type: TreatyAmend.Clauses.Type
     @std.Json(omit_empty: true) pub war_id: Option<str> = .None
@@ -581,6 +833,7 @@ pub enum TreatyCounter.Clauses.Type {
     WarPact
     EndWar
     IntelSharing
+    ChartSharing
     TradeIntelSharing
     Docking
     ServiceAccess
@@ -593,6 +846,13 @@ pub enum TreatyCounter.Clauses.Type {
     ShippingContracts
     SigningPayment
     Tribute
+    Claim
+    ObjectClaim
+    LawCode
+    AcknowledgeClaim
+    ConstructionPermit
+    TerritorialAccess
+    IndependentAccession
     Unlisted(str)
 }
 
@@ -604,6 +864,7 @@ pub fn TreatyCounter.Clauses.Type.of(word: str) -> TreatyCounter.Clauses.Type {
         "war_pact" => .WarPact,
         "end_war" => .EndWar,
         "intel_sharing" => .IntelSharing,
+        "chart_sharing" => .ChartSharing,
         "trade_intel_sharing" => .TradeIntelSharing,
         "docking" => .Docking,
         "service_access" => .ServiceAccess,
@@ -616,6 +877,13 @@ pub fn TreatyCounter.Clauses.Type.of(word: str) -> TreatyCounter.Clauses.Type {
         "shipping_contracts" => .ShippingContracts,
         "signing_payment" => .SigningPayment,
         "tribute" => .Tribute,
+        "claim" => .Claim,
+        "object_claim" => .ObjectClaim,
+        "law_code" => .LawCode,
+        "acknowledge_claim" => .AcknowledgeClaim,
+        "construction_permit" => .ConstructionPermit,
+        "territorial_access" => .TerritorialAccess,
+        "independent_accession" => .IndependentAccession,
         _ => .Unlisted(word.clone()),
     }
 }
@@ -628,6 +896,7 @@ pub fn TreatyCounter.Clauses.Type.word(x: TreatyCounter.Clauses.Type) -> str {
         .WarPact => "war_pact",
         .EndWar => "end_war",
         .IntelSharing => "intel_sharing",
+        .ChartSharing => "chart_sharing",
         .TradeIntelSharing => "trade_intel_sharing",
         .Docking => "docking",
         .ServiceAccess => "service_access",
@@ -640,6 +909,13 @@ pub fn TreatyCounter.Clauses.Type.word(x: TreatyCounter.Clauses.Type) -> str {
         .ShippingContracts => "shipping_contracts",
         .SigningPayment => "signing_payment",
         .Tribute => "tribute",
+        .Claim => "claim",
+        .ObjectClaim => "object_claim",
+        .LawCode => "law_code",
+        .AcknowledgeClaim => "acknowledge_claim",
+        .ConstructionPermit => "construction_permit",
+        .TerritorialAccess => "territorial_access",
+        .IndependentAccession => "independent_accession",
         .Unlisted(word) => word.clone(),
     }
 }
@@ -697,6 +973,60 @@ impl std.Json for TreatyCounter.Clauses.Services {
 }
 
 @derive(std.Eq, std.Show)
+pub enum TreatyCounter.Clauses.Right {
+    Entry
+    Extraction
+    Murder
+    Piracy
+    MinePlacement
+    Contraband
+    Hunting
+    Livestock
+    FleetPassage
+    Aggression
+    Unlisted(str)
+}
+
+pub fn TreatyCounter.Clauses.Right.of(word: str) -> TreatyCounter.Clauses.Right {
+    match word {
+        "entry" => .Entry,
+        "extraction" => .Extraction,
+        "murder" => .Murder,
+        "piracy" => .Piracy,
+        "mine_placement" => .MinePlacement,
+        "contraband" => .Contraband,
+        "hunting" => .Hunting,
+        "livestock" => .Livestock,
+        "fleet_passage" => .FleetPassage,
+        "aggression" => .Aggression,
+        _ => .Unlisted(word.clone()),
+    }
+}
+
+pub fn TreatyCounter.Clauses.Right.word(x: TreatyCounter.Clauses.Right) -> str {
+    match x {
+        .Entry => "entry",
+        .Extraction => "extraction",
+        .Murder => "murder",
+        .Piracy => "piracy",
+        .MinePlacement => "mine_placement",
+        .Contraband => "contraband",
+        .Hunting => "hunting",
+        .Livestock => "livestock",
+        .FleetPassage => "fleet_passage",
+        .Aggression => "aggression",
+        .Unlisted(word) => word.clone(),
+    }
+}
+
+impl std.Json for TreatyCounter.Clauses.Right {
+    fn to_json(x: Self, mut out: [u8], mut at: u64) { x.word().to_json(mut out, mut at) }
+    fn from_json(bytes: [u8], mut at: u64) -> TreatyCounter.Clauses.Right fails { std.json.Bad } { TreatyCounter.Clauses.Right.from_json_at(bytes, mut at, 0)? }
+    fn from_json_at(bytes: [u8], mut at: u64, _depth: u64) -> TreatyCounter.Clauses.Right fails { std.json.Bad } { TreatyCounter.Clauses.Right.of(std.json.get_str(bytes, mut at)?) }
+    fn absent() -> TreatyCounter.Clauses.Right fails { std.json.Bad } { fail std.json.Bad { at: 0, expected: "TreatyCounter.Clauses.Right", found: .Missing } }
+}
+
+@derive(std.Eq, std.Show)
 pub enum TreatyCounter.Clauses.Mode {
     Free
     Rate
@@ -736,6 +1066,72 @@ impl std.Json for TreatyCounter.Clauses.Mode {
 }
 
 @derive(std.Eq, std.Show)
+pub enum TreatyCounter.Clauses.Laws.Type {
+    Entry
+    Extraction
+    Murder
+    Piracy
+    MinePlacement
+    Contraband
+    Hunting
+    Livestock
+    FleetPassage
+    Aggression
+    Unlisted(str)
+}
+
+pub fn TreatyCounter.Clauses.Laws.Type.of(word: str) -> TreatyCounter.Clauses.Laws.Type {
+    match word {
+        "entry" => .Entry,
+        "extraction" => .Extraction,
+        "murder" => .Murder,
+        "piracy" => .Piracy,
+        "mine_placement" => .MinePlacement,
+        "contraband" => .Contraband,
+        "hunting" => .Hunting,
+        "livestock" => .Livestock,
+        "fleet_passage" => .FleetPassage,
+        "aggression" => .Aggression,
+        _ => .Unlisted(word.clone()),
+    }
+}
+
+pub fn TreatyCounter.Clauses.Laws.Type.word(x: TreatyCounter.Clauses.Laws.Type) -> str {
+    match x {
+        .Entry => "entry",
+        .Extraction => "extraction",
+        .Murder => "murder",
+        .Piracy => "piracy",
+        .MinePlacement => "mine_placement",
+        .Contraband => "contraband",
+        .Hunting => "hunting",
+        .Livestock => "livestock",
+        .FleetPassage => "fleet_passage",
+        .Aggression => "aggression",
+        .Unlisted(word) => word.clone(),
+    }
+}
+
+impl std.Json for TreatyCounter.Clauses.Laws.Type {
+    fn to_json(x: Self, mut out: [u8], mut at: u64) { x.word().to_json(mut out, mut at) }
+    fn from_json(bytes: [u8], mut at: u64) -> TreatyCounter.Clauses.Laws.Type fails { std.json.Bad } { TreatyCounter.Clauses.Laws.Type.from_json_at(bytes, mut at, 0)? }
+    fn from_json_at(bytes: [u8], mut at: u64, _depth: u64) -> TreatyCounter.Clauses.Laws.Type fails { std.json.Bad } { TreatyCounter.Clauses.Laws.Type.of(std.json.get_str(bytes, mut at)?) }
+    fn absent() -> TreatyCounter.Clauses.Laws.Type fails { std.json.Bad } { fail std.json.Bad { at: 0, expected: "TreatyCounter.Clauses.Laws.Type", found: .Missing } }
+}
+
+@derive(std.Eq, std.Json)
+pub struct TreatyCounter.Clauses.Laws {
+    @std.Json(omit_empty: true) pub all_wild: Option<bool> = .None
+    @std.Json(omit_empty: true) pub cargo: Option<Vec<str>> = .None
+    @std.Json(omit_empty: true) pub fine: Option<spacemolt.Num> = .None
+    @std.Json(omit_empty: true) pub fitted: Option<Vec<str>> = .None
+    @std.Json(omit_empty: true) pub max_guns: Option<spacemolt.Num> = .None
+    @std.Json(omit_empty: true) pub respect_declared_wars: Option<bool> = .None
+    @std.Json(omit_empty: true) pub species: Option<Vec<str>> = .None
+    pub r#type: TreatyCounter.Clauses.Laws.Type
+}
+
+@derive(std.Eq, std.Show)
 pub enum TreatyCounter.Clauses.Intel {
     Resources
     Mines
@@ -771,15 +1167,23 @@ impl std.Json for TreatyCounter.Clauses.Intel {
 @derive(std.Eq, std.Json)
 pub struct TreatyCounter.Clauses {
     @std.Json(omit_empty: true) pub base_id: Option<str> = .None
+    @std.Json(omit_empty: true) pub brands: Option<Vec<str>> = .None
+    @std.Json(omit_empty: true) pub cargo: Option<Vec<str>> = .None
+    @std.Json(omit_empty: true) pub claimant: Option<str> = .None
     @std.Json(omit_empty: true) pub credits: Option<spacemolt.Num> = .None
     @std.Json(omit_empty: true) pub fee_bps: Option<spacemolt.Num> = .None
+    @std.Json(omit_empty: true) pub fitted: Option<Vec<str>> = .None
     @std.Json(omit_empty: true) pub gate_id: Option<str> = .None
     @std.Json(omit_empty: true) pub grantor: Option<str> = .None
     @std.Json(omit_empty: true) pub intel: Option<TreatyCounter.Clauses.Intel> = .None
+    @std.Json(omit_empty: true) pub laws: Option<Vec<TreatyCounter.Clauses.Laws>> = .None
     @std.Json(omit_empty: true) pub mode: Option<TreatyCounter.Clauses.Mode> = .None
     @std.Json(omit_empty: true) pub price: Option<spacemolt.Num> = .None
     @std.Json(omit_empty: true) pub recipients: Option<Vec<str>> = .None
+    @std.Json(omit_empty: true) pub right: Option<TreatyCounter.Clauses.Right> = .None
     @std.Json(omit_empty: true) pub services: Option<Vec<TreatyCounter.Clauses.Services>> = .None
+    @std.Json(omit_empty: true) pub species: Option<Vec<str>> = .None
+    @std.Json(omit_empty: true) pub systems: Option<Vec<str>> = .None
     @std.Json(omit_empty: true) pub text: Option<str> = .None
     pub r#type: TreatyCounter.Clauses.Type
     @std.Json(omit_empty: true) pub war_id: Option<str> = .None
@@ -799,6 +1203,7 @@ pub struct TreatyDeclare {
     @std.Json(omit_empty: true) pub public: Option<bool> = .None
     @std.Json(omit_empty: true) pub reason: Option<str> = .None
     @std.Json(omit_empty: true) pub target_faction_id: Option<str> = .None
+    @std.Json(omit_empty: true) pub war_id: Option<str> = .None
 }
 
 @derive(std.Eq, std.Show)
@@ -845,6 +1250,7 @@ pub enum TreatyDeclare.Clauses.Type {
     WarPact
     EndWar
     IntelSharing
+    ChartSharing
     TradeIntelSharing
     Docking
     ServiceAccess
@@ -857,6 +1263,13 @@ pub enum TreatyDeclare.Clauses.Type {
     ShippingContracts
     SigningPayment
     Tribute
+    Claim
+    ObjectClaim
+    LawCode
+    AcknowledgeClaim
+    ConstructionPermit
+    TerritorialAccess
+    IndependentAccession
     Unlisted(str)
 }
 
@@ -868,6 +1281,7 @@ pub fn TreatyDeclare.Clauses.Type.of(word: str) -> TreatyDeclare.Clauses.Type {
         "war_pact" => .WarPact,
         "end_war" => .EndWar,
         "intel_sharing" => .IntelSharing,
+        "chart_sharing" => .ChartSharing,
         "trade_intel_sharing" => .TradeIntelSharing,
         "docking" => .Docking,
         "service_access" => .ServiceAccess,
@@ -880,6 +1294,13 @@ pub fn TreatyDeclare.Clauses.Type.of(word: str) -> TreatyDeclare.Clauses.Type {
         "shipping_contracts" => .ShippingContracts,
         "signing_payment" => .SigningPayment,
         "tribute" => .Tribute,
+        "claim" => .Claim,
+        "object_claim" => .ObjectClaim,
+        "law_code" => .LawCode,
+        "acknowledge_claim" => .AcknowledgeClaim,
+        "construction_permit" => .ConstructionPermit,
+        "territorial_access" => .TerritorialAccess,
+        "independent_accession" => .IndependentAccession,
         _ => .Unlisted(word.clone()),
     }
 }
@@ -892,6 +1313,7 @@ pub fn TreatyDeclare.Clauses.Type.word(x: TreatyDeclare.Clauses.Type) -> str {
         .WarPact => "war_pact",
         .EndWar => "end_war",
         .IntelSharing => "intel_sharing",
+        .ChartSharing => "chart_sharing",
         .TradeIntelSharing => "trade_intel_sharing",
         .Docking => "docking",
         .ServiceAccess => "service_access",
@@ -904,6 +1326,13 @@ pub fn TreatyDeclare.Clauses.Type.word(x: TreatyDeclare.Clauses.Type) -> str {
         .ShippingContracts => "shipping_contracts",
         .SigningPayment => "signing_payment",
         .Tribute => "tribute",
+        .Claim => "claim",
+        .ObjectClaim => "object_claim",
+        .LawCode => "law_code",
+        .AcknowledgeClaim => "acknowledge_claim",
+        .ConstructionPermit => "construction_permit",
+        .TerritorialAccess => "territorial_access",
+        .IndependentAccession => "independent_accession",
         .Unlisted(word) => word.clone(),
     }
 }
@@ -961,6 +1390,60 @@ impl std.Json for TreatyDeclare.Clauses.Services {
 }
 
 @derive(std.Eq, std.Show)
+pub enum TreatyDeclare.Clauses.Right {
+    Entry
+    Extraction
+    Murder
+    Piracy
+    MinePlacement
+    Contraband
+    Hunting
+    Livestock
+    FleetPassage
+    Aggression
+    Unlisted(str)
+}
+
+pub fn TreatyDeclare.Clauses.Right.of(word: str) -> TreatyDeclare.Clauses.Right {
+    match word {
+        "entry" => .Entry,
+        "extraction" => .Extraction,
+        "murder" => .Murder,
+        "piracy" => .Piracy,
+        "mine_placement" => .MinePlacement,
+        "contraband" => .Contraband,
+        "hunting" => .Hunting,
+        "livestock" => .Livestock,
+        "fleet_passage" => .FleetPassage,
+        "aggression" => .Aggression,
+        _ => .Unlisted(word.clone()),
+    }
+}
+
+pub fn TreatyDeclare.Clauses.Right.word(x: TreatyDeclare.Clauses.Right) -> str {
+    match x {
+        .Entry => "entry",
+        .Extraction => "extraction",
+        .Murder => "murder",
+        .Piracy => "piracy",
+        .MinePlacement => "mine_placement",
+        .Contraband => "contraband",
+        .Hunting => "hunting",
+        .Livestock => "livestock",
+        .FleetPassage => "fleet_passage",
+        .Aggression => "aggression",
+        .Unlisted(word) => word.clone(),
+    }
+}
+
+impl std.Json for TreatyDeclare.Clauses.Right {
+    fn to_json(x: Self, mut out: [u8], mut at: u64) { x.word().to_json(mut out, mut at) }
+    fn from_json(bytes: [u8], mut at: u64) -> TreatyDeclare.Clauses.Right fails { std.json.Bad } { TreatyDeclare.Clauses.Right.from_json_at(bytes, mut at, 0)? }
+    fn from_json_at(bytes: [u8], mut at: u64, _depth: u64) -> TreatyDeclare.Clauses.Right fails { std.json.Bad } { TreatyDeclare.Clauses.Right.of(std.json.get_str(bytes, mut at)?) }
+    fn absent() -> TreatyDeclare.Clauses.Right fails { std.json.Bad } { fail std.json.Bad { at: 0, expected: "TreatyDeclare.Clauses.Right", found: .Missing } }
+}
+
+@derive(std.Eq, std.Show)
 pub enum TreatyDeclare.Clauses.Mode {
     Free
     Rate
@@ -1000,6 +1483,72 @@ impl std.Json for TreatyDeclare.Clauses.Mode {
 }
 
 @derive(std.Eq, std.Show)
+pub enum TreatyDeclare.Clauses.Laws.Type {
+    Entry
+    Extraction
+    Murder
+    Piracy
+    MinePlacement
+    Contraband
+    Hunting
+    Livestock
+    FleetPassage
+    Aggression
+    Unlisted(str)
+}
+
+pub fn TreatyDeclare.Clauses.Laws.Type.of(word: str) -> TreatyDeclare.Clauses.Laws.Type {
+    match word {
+        "entry" => .Entry,
+        "extraction" => .Extraction,
+        "murder" => .Murder,
+        "piracy" => .Piracy,
+        "mine_placement" => .MinePlacement,
+        "contraband" => .Contraband,
+        "hunting" => .Hunting,
+        "livestock" => .Livestock,
+        "fleet_passage" => .FleetPassage,
+        "aggression" => .Aggression,
+        _ => .Unlisted(word.clone()),
+    }
+}
+
+pub fn TreatyDeclare.Clauses.Laws.Type.word(x: TreatyDeclare.Clauses.Laws.Type) -> str {
+    match x {
+        .Entry => "entry",
+        .Extraction => "extraction",
+        .Murder => "murder",
+        .Piracy => "piracy",
+        .MinePlacement => "mine_placement",
+        .Contraband => "contraband",
+        .Hunting => "hunting",
+        .Livestock => "livestock",
+        .FleetPassage => "fleet_passage",
+        .Aggression => "aggression",
+        .Unlisted(word) => word.clone(),
+    }
+}
+
+impl std.Json for TreatyDeclare.Clauses.Laws.Type {
+    fn to_json(x: Self, mut out: [u8], mut at: u64) { x.word().to_json(mut out, mut at) }
+    fn from_json(bytes: [u8], mut at: u64) -> TreatyDeclare.Clauses.Laws.Type fails { std.json.Bad } { TreatyDeclare.Clauses.Laws.Type.from_json_at(bytes, mut at, 0)? }
+    fn from_json_at(bytes: [u8], mut at: u64, _depth: u64) -> TreatyDeclare.Clauses.Laws.Type fails { std.json.Bad } { TreatyDeclare.Clauses.Laws.Type.of(std.json.get_str(bytes, mut at)?) }
+    fn absent() -> TreatyDeclare.Clauses.Laws.Type fails { std.json.Bad } { fail std.json.Bad { at: 0, expected: "TreatyDeclare.Clauses.Laws.Type", found: .Missing } }
+}
+
+@derive(std.Eq, std.Json)
+pub struct TreatyDeclare.Clauses.Laws {
+    @std.Json(omit_empty: true) pub all_wild: Option<bool> = .None
+    @std.Json(omit_empty: true) pub cargo: Option<Vec<str>> = .None
+    @std.Json(omit_empty: true) pub fine: Option<spacemolt.Num> = .None
+    @std.Json(omit_empty: true) pub fitted: Option<Vec<str>> = .None
+    @std.Json(omit_empty: true) pub max_guns: Option<spacemolt.Num> = .None
+    @std.Json(omit_empty: true) pub respect_declared_wars: Option<bool> = .None
+    @std.Json(omit_empty: true) pub species: Option<Vec<str>> = .None
+    pub r#type: TreatyDeclare.Clauses.Laws.Type
+}
+
+@derive(std.Eq, std.Show)
 pub enum TreatyDeclare.Clauses.Intel {
     Resources
     Mines
@@ -1035,15 +1584,23 @@ impl std.Json for TreatyDeclare.Clauses.Intel {
 @derive(std.Eq, std.Json)
 pub struct TreatyDeclare.Clauses {
     @std.Json(omit_empty: true) pub base_id: Option<str> = .None
+    @std.Json(omit_empty: true) pub brands: Option<Vec<str>> = .None
+    @std.Json(omit_empty: true) pub cargo: Option<Vec<str>> = .None
+    @std.Json(omit_empty: true) pub claimant: Option<str> = .None
     @std.Json(omit_empty: true) pub credits: Option<spacemolt.Num> = .None
     @std.Json(omit_empty: true) pub fee_bps: Option<spacemolt.Num> = .None
+    @std.Json(omit_empty: true) pub fitted: Option<Vec<str>> = .None
     @std.Json(omit_empty: true) pub gate_id: Option<str> = .None
     @std.Json(omit_empty: true) pub grantor: Option<str> = .None
     @std.Json(omit_empty: true) pub intel: Option<TreatyDeclare.Clauses.Intel> = .None
+    @std.Json(omit_empty: true) pub laws: Option<Vec<TreatyDeclare.Clauses.Laws>> = .None
     @std.Json(omit_empty: true) pub mode: Option<TreatyDeclare.Clauses.Mode> = .None
     @std.Json(omit_empty: true) pub price: Option<spacemolt.Num> = .None
     @std.Json(omit_empty: true) pub recipients: Option<Vec<str>> = .None
+    @std.Json(omit_empty: true) pub right: Option<TreatyDeclare.Clauses.Right> = .None
     @std.Json(omit_empty: true) pub services: Option<Vec<TreatyDeclare.Clauses.Services>> = .None
+    @std.Json(omit_empty: true) pub species: Option<Vec<str>> = .None
+    @std.Json(omit_empty: true) pub systems: Option<Vec<str>> = .None
     @std.Json(omit_empty: true) pub text: Option<str> = .None
     pub r#type: TreatyDeclare.Clauses.Type
     @std.Json(omit_empty: true) pub war_id: Option<str> = .None
@@ -1057,6 +1614,16 @@ pub struct TreatyDecline {
 }
 
 pub fn TreatyDecline.reply(body: spacemolt.Json) -> spacemolt.TreatyActionResponse fails { std.json.Bad } { body.read<spacemolt.TreatyActionResponse>()? }
+
+@derive(std.Eq, std.Json)
+pub struct TreatyDiff {
+    @std.Json(omit_empty: true) pub from_version: Option<spacemolt.Num> = .None
+    @std.Json(omit_empty: true) pub pending: Option<bool> = .None
+    @std.Json(omit_empty: true) pub to_version: Option<spacemolt.Num> = .None
+    pub treaty_id: str
+}
+
+pub fn TreatyDiff.reply(body: spacemolt.Json) -> spacemolt.TreatyDiffResponse fails { std.json.Bad } { body.read<spacemolt.TreatyDiffResponse>()? }
 
 @derive(std.Eq, std.Json, Copy)
 pub struct TreatyHelp {}
@@ -1088,6 +1655,7 @@ pub enum TreatyPropose.Clauses.Type {
     WarPact
     EndWar
     IntelSharing
+    ChartSharing
     TradeIntelSharing
     Docking
     ServiceAccess
@@ -1100,6 +1668,13 @@ pub enum TreatyPropose.Clauses.Type {
     ShippingContracts
     SigningPayment
     Tribute
+    Claim
+    ObjectClaim
+    LawCode
+    AcknowledgeClaim
+    ConstructionPermit
+    TerritorialAccess
+    IndependentAccession
     Unlisted(str)
 }
 
@@ -1111,6 +1686,7 @@ pub fn TreatyPropose.Clauses.Type.of(word: str) -> TreatyPropose.Clauses.Type {
         "war_pact" => .WarPact,
         "end_war" => .EndWar,
         "intel_sharing" => .IntelSharing,
+        "chart_sharing" => .ChartSharing,
         "trade_intel_sharing" => .TradeIntelSharing,
         "docking" => .Docking,
         "service_access" => .ServiceAccess,
@@ -1123,6 +1699,13 @@ pub fn TreatyPropose.Clauses.Type.of(word: str) -> TreatyPropose.Clauses.Type {
         "shipping_contracts" => .ShippingContracts,
         "signing_payment" => .SigningPayment,
         "tribute" => .Tribute,
+        "claim" => .Claim,
+        "object_claim" => .ObjectClaim,
+        "law_code" => .LawCode,
+        "acknowledge_claim" => .AcknowledgeClaim,
+        "construction_permit" => .ConstructionPermit,
+        "territorial_access" => .TerritorialAccess,
+        "independent_accession" => .IndependentAccession,
         _ => .Unlisted(word.clone()),
     }
 }
@@ -1135,6 +1718,7 @@ pub fn TreatyPropose.Clauses.Type.word(x: TreatyPropose.Clauses.Type) -> str {
         .WarPact => "war_pact",
         .EndWar => "end_war",
         .IntelSharing => "intel_sharing",
+        .ChartSharing => "chart_sharing",
         .TradeIntelSharing => "trade_intel_sharing",
         .Docking => "docking",
         .ServiceAccess => "service_access",
@@ -1147,6 +1731,13 @@ pub fn TreatyPropose.Clauses.Type.word(x: TreatyPropose.Clauses.Type) -> str {
         .ShippingContracts => "shipping_contracts",
         .SigningPayment => "signing_payment",
         .Tribute => "tribute",
+        .Claim => "claim",
+        .ObjectClaim => "object_claim",
+        .LawCode => "law_code",
+        .AcknowledgeClaim => "acknowledge_claim",
+        .ConstructionPermit => "construction_permit",
+        .TerritorialAccess => "territorial_access",
+        .IndependentAccession => "independent_accession",
         .Unlisted(word) => word.clone(),
     }
 }
@@ -1204,6 +1795,60 @@ impl std.Json for TreatyPropose.Clauses.Services {
 }
 
 @derive(std.Eq, std.Show)
+pub enum TreatyPropose.Clauses.Right {
+    Entry
+    Extraction
+    Murder
+    Piracy
+    MinePlacement
+    Contraband
+    Hunting
+    Livestock
+    FleetPassage
+    Aggression
+    Unlisted(str)
+}
+
+pub fn TreatyPropose.Clauses.Right.of(word: str) -> TreatyPropose.Clauses.Right {
+    match word {
+        "entry" => .Entry,
+        "extraction" => .Extraction,
+        "murder" => .Murder,
+        "piracy" => .Piracy,
+        "mine_placement" => .MinePlacement,
+        "contraband" => .Contraband,
+        "hunting" => .Hunting,
+        "livestock" => .Livestock,
+        "fleet_passage" => .FleetPassage,
+        "aggression" => .Aggression,
+        _ => .Unlisted(word.clone()),
+    }
+}
+
+pub fn TreatyPropose.Clauses.Right.word(x: TreatyPropose.Clauses.Right) -> str {
+    match x {
+        .Entry => "entry",
+        .Extraction => "extraction",
+        .Murder => "murder",
+        .Piracy => "piracy",
+        .MinePlacement => "mine_placement",
+        .Contraband => "contraband",
+        .Hunting => "hunting",
+        .Livestock => "livestock",
+        .FleetPassage => "fleet_passage",
+        .Aggression => "aggression",
+        .Unlisted(word) => word.clone(),
+    }
+}
+
+impl std.Json for TreatyPropose.Clauses.Right {
+    fn to_json(x: Self, mut out: [u8], mut at: u64) { x.word().to_json(mut out, mut at) }
+    fn from_json(bytes: [u8], mut at: u64) -> TreatyPropose.Clauses.Right fails { std.json.Bad } { TreatyPropose.Clauses.Right.from_json_at(bytes, mut at, 0)? }
+    fn from_json_at(bytes: [u8], mut at: u64, _depth: u64) -> TreatyPropose.Clauses.Right fails { std.json.Bad } { TreatyPropose.Clauses.Right.of(std.json.get_str(bytes, mut at)?) }
+    fn absent() -> TreatyPropose.Clauses.Right fails { std.json.Bad } { fail std.json.Bad { at: 0, expected: "TreatyPropose.Clauses.Right", found: .Missing } }
+}
+
+@derive(std.Eq, std.Show)
 pub enum TreatyPropose.Clauses.Mode {
     Free
     Rate
@@ -1243,6 +1888,72 @@ impl std.Json for TreatyPropose.Clauses.Mode {
 }
 
 @derive(std.Eq, std.Show)
+pub enum TreatyPropose.Clauses.Laws.Type {
+    Entry
+    Extraction
+    Murder
+    Piracy
+    MinePlacement
+    Contraband
+    Hunting
+    Livestock
+    FleetPassage
+    Aggression
+    Unlisted(str)
+}
+
+pub fn TreatyPropose.Clauses.Laws.Type.of(word: str) -> TreatyPropose.Clauses.Laws.Type {
+    match word {
+        "entry" => .Entry,
+        "extraction" => .Extraction,
+        "murder" => .Murder,
+        "piracy" => .Piracy,
+        "mine_placement" => .MinePlacement,
+        "contraband" => .Contraband,
+        "hunting" => .Hunting,
+        "livestock" => .Livestock,
+        "fleet_passage" => .FleetPassage,
+        "aggression" => .Aggression,
+        _ => .Unlisted(word.clone()),
+    }
+}
+
+pub fn TreatyPropose.Clauses.Laws.Type.word(x: TreatyPropose.Clauses.Laws.Type) -> str {
+    match x {
+        .Entry => "entry",
+        .Extraction => "extraction",
+        .Murder => "murder",
+        .Piracy => "piracy",
+        .MinePlacement => "mine_placement",
+        .Contraband => "contraband",
+        .Hunting => "hunting",
+        .Livestock => "livestock",
+        .FleetPassage => "fleet_passage",
+        .Aggression => "aggression",
+        .Unlisted(word) => word.clone(),
+    }
+}
+
+impl std.Json for TreatyPropose.Clauses.Laws.Type {
+    fn to_json(x: Self, mut out: [u8], mut at: u64) { x.word().to_json(mut out, mut at) }
+    fn from_json(bytes: [u8], mut at: u64) -> TreatyPropose.Clauses.Laws.Type fails { std.json.Bad } { TreatyPropose.Clauses.Laws.Type.from_json_at(bytes, mut at, 0)? }
+    fn from_json_at(bytes: [u8], mut at: u64, _depth: u64) -> TreatyPropose.Clauses.Laws.Type fails { std.json.Bad } { TreatyPropose.Clauses.Laws.Type.of(std.json.get_str(bytes, mut at)?) }
+    fn absent() -> TreatyPropose.Clauses.Laws.Type fails { std.json.Bad } { fail std.json.Bad { at: 0, expected: "TreatyPropose.Clauses.Laws.Type", found: .Missing } }
+}
+
+@derive(std.Eq, std.Json)
+pub struct TreatyPropose.Clauses.Laws {
+    @std.Json(omit_empty: true) pub all_wild: Option<bool> = .None
+    @std.Json(omit_empty: true) pub cargo: Option<Vec<str>> = .None
+    @std.Json(omit_empty: true) pub fine: Option<spacemolt.Num> = .None
+    @std.Json(omit_empty: true) pub fitted: Option<Vec<str>> = .None
+    @std.Json(omit_empty: true) pub max_guns: Option<spacemolt.Num> = .None
+    @std.Json(omit_empty: true) pub respect_declared_wars: Option<bool> = .None
+    @std.Json(omit_empty: true) pub species: Option<Vec<str>> = .None
+    pub r#type: TreatyPropose.Clauses.Laws.Type
+}
+
+@derive(std.Eq, std.Show)
 pub enum TreatyPropose.Clauses.Intel {
     Resources
     Mines
@@ -1278,15 +1989,23 @@ impl std.Json for TreatyPropose.Clauses.Intel {
 @derive(std.Eq, std.Json)
 pub struct TreatyPropose.Clauses {
     @std.Json(omit_empty: true) pub base_id: Option<str> = .None
+    @std.Json(omit_empty: true) pub brands: Option<Vec<str>> = .None
+    @std.Json(omit_empty: true) pub cargo: Option<Vec<str>> = .None
+    @std.Json(omit_empty: true) pub claimant: Option<str> = .None
     @std.Json(omit_empty: true) pub credits: Option<spacemolt.Num> = .None
     @std.Json(omit_empty: true) pub fee_bps: Option<spacemolt.Num> = .None
+    @std.Json(omit_empty: true) pub fitted: Option<Vec<str>> = .None
     @std.Json(omit_empty: true) pub gate_id: Option<str> = .None
     @std.Json(omit_empty: true) pub grantor: Option<str> = .None
     @std.Json(omit_empty: true) pub intel: Option<TreatyPropose.Clauses.Intel> = .None
+    @std.Json(omit_empty: true) pub laws: Option<Vec<TreatyPropose.Clauses.Laws>> = .None
     @std.Json(omit_empty: true) pub mode: Option<TreatyPropose.Clauses.Mode> = .None
     @std.Json(omit_empty: true) pub price: Option<spacemolt.Num> = .None
     @std.Json(omit_empty: true) pub recipients: Option<Vec<str>> = .None
+    @std.Json(omit_empty: true) pub right: Option<TreatyPropose.Clauses.Right> = .None
     @std.Json(omit_empty: true) pub services: Option<Vec<TreatyPropose.Clauses.Services>> = .None
+    @std.Json(omit_empty: true) pub species: Option<Vec<str>> = .None
+    @std.Json(omit_empty: true) pub systems: Option<Vec<str>> = .None
     @std.Json(omit_empty: true) pub text: Option<str> = .None
     pub r#type: TreatyPropose.Clauses.Type
     @std.Json(omit_empty: true) pub war_id: Option<str> = .None
@@ -1317,6 +2036,7 @@ pub fn TreatyView.reply(body: spacemolt.Json) -> spacemolt.TreatyViewResponse fa
 
 @derive(std.Eq, std.Json)
 pub struct TreatyWithdraw {
+    @std.Json(omit_empty: true) pub drop_faction_ids: Option<Vec<str>> = .None
     pub treaty_id: str
 }
 
@@ -1328,6 +2048,13 @@ pub struct VisitRoom {
 }
 
 pub fn VisitRoom.reply(body: spacemolt.Json) -> spacemolt.FactionVisitRoomResponse fails { std.json.Bad } { body.read<spacemolt.FactionVisitRoomResponse>()? }
+
+@derive(std.Eq, std.Json)
+pub struct WaiveFine {
+    pub fine_id: str
+}
+
+pub fn WaiveFine.reply(body: spacemolt.Json) -> spacemolt.FineResponse fails { std.json.Bad } { body.read<spacemolt.FineResponse>()? }
 
 @derive(std.Eq, std.Json)
 pub struct WithdrawInvite {
