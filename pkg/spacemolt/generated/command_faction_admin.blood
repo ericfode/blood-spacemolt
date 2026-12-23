@@ -56,6 +56,7 @@ pub fn CreateRole.reply(body: spacemolt.Json) -> spacemolt.FactionCreateRoleResp
 @derive(std.Eq, std.Json)
 pub struct Edit {
     @std.Json(omit_empty: true) pub charter: Option<str> = .None
+    @std.Json(omit_empty: true) pub deny_docking_unpaid_fines: Option<bool> = .None
     @std.Json(omit_empty: true) pub description: Option<str> = .None
     @std.Json(omit_empty: true) pub primary_color: Option<str> = .None
     @std.Json(omit_empty: true) pub secondary_color: Option<str> = .None

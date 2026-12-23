@@ -2,6 +2,7 @@ import { mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from "nod
 import { dirname, join } from "node:path"
 import { fileURLToPath } from "node:url"
 import { ACTIONS } from "@spacemolt/lib"
+import { corrected } from "./corrections.ts"
 import { declText, quoted, typeText } from "./emit.ts"
 import { type Exchange, exchanges } from "./exchanges.ts"
 import { type Published, refusals } from "./published.ts"
@@ -43,7 +44,7 @@ const check = (files: ReadonlyMap<string, string>): void => {
 
 const generate = (): { readonly files: ReadonlyMap<string, string>; readonly published: readonly Published[] } => {
   const schema = new Schema()
-  const wire = new Set(schema.addSource(read("generated/openapi/types.gen.d.ts")))
+  const wire = new Set(schema.addSource(corrected(read("generated/openapi/types.gen.d.ts"))))
   const frames = new Set(schema.addSource(read("push-frames.d.ts")))
   const typed = (name: string): string | undefined => wire.has(name) ? `wire.${name}` : frames.has(name) ? `lib.${name}` : undefined
   const notifications = notificationTypes()

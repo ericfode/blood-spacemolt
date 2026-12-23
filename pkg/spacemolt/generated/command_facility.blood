@@ -10,12 +10,14 @@ pub enum Command {
     BuyListing(BuyListing)
     BuyShipLicense(BuyShipLicense)
     CancelListing(CancelListing)
+    DeployClaimBeacon(DeployClaimBeacon)
     DeployOutpost(DeployOutpost)
     Dismantle(Dismantle)
     DismantleOutpost(DismantleOutpost)
     FacilitySetDescription(FacilitySetDescription)
     FactionBuild(FactionBuild)
     FactionDismantle(FactionDismantle)
+    FactionFire(FactionFire)
     FactionList(FactionList)
     FactionOwned(FactionOwned)
     FactionUpgrade(FactionUpgrade)
@@ -42,11 +44,13 @@ pub enum Command {
     SetContraband(SetContraband)
     SetDescription(SetDescription)
     SetGateAccess(SetGateAccess)
+    SetGatePower(SetGatePower)
     SetMarketFee(SetMarketFee)
     SetName(SetName)
     SetOutputPrice(SetOutputPrice)
     SetPublic(SetPublic)
     SetRefuelPrice(SetRefuelPrice)
+    SetRent(SetRent)
     SetRepairPrice(SetRepairPrice)
     SetServiceAccess(SetServiceAccess)
     SetToll(SetToll)
@@ -70,12 +74,14 @@ pub fn Command.action(c: Command) -> str {
         .BuyListing(_) => "buy_listing",
         .BuyShipLicense(_) => "buy_ship_license",
         .CancelListing(_) => "cancel_listing",
+        .DeployClaimBeacon(_) => "deploy_claim_beacon",
         .DeployOutpost(_) => "deploy_outpost",
         .Dismantle(_) => "dismantle",
         .DismantleOutpost(_) => "dismantle_outpost",
         .FacilitySetDescription(_) => "facility_set_description",
         .FactionBuild(_) => "faction_build",
         .FactionDismantle(_) => "faction_dismantle",
+        .FactionFire(_) => "faction_fire",
         .FactionList(_) => "faction_list",
         .FactionOwned(_) => "faction_owned",
         .FactionUpgrade(_) => "faction_upgrade",
@@ -102,11 +108,13 @@ pub fn Command.action(c: Command) -> str {
         .SetContraband(_) => "set_contraband",
         .SetDescription(_) => "set_description",
         .SetGateAccess(_) => "set_gate_access",
+        .SetGatePower(_) => "set_gate_power",
         .SetMarketFee(_) => "set_market_fee",
         .SetName(_) => "set_name",
         .SetOutputPrice(_) => "set_output_price",
         .SetPublic(_) => "set_public",
         .SetRefuelPrice(_) => "set_refuel_price",
+        .SetRent(_) => "set_rent",
         .SetRepairPrice(_) => "set_repair_price",
         .SetServiceAccess(_) => "set_service_access",
         .SetToll(_) => "set_toll",
@@ -131,12 +139,14 @@ pub fn Command.payload(c: Command) -> spacemolt.Json {
         .BuyListing(x) => spacemolt.Json.of(x),
         .BuyShipLicense(x) => spacemolt.Json.of(x),
         .CancelListing(x) => spacemolt.Json.of(x),
+        .DeployClaimBeacon(x) => spacemolt.Json.of(x),
         .DeployOutpost(x) => spacemolt.Json.of(x),
         .Dismantle(x) => spacemolt.Json.of(x),
         .DismantleOutpost(x) => spacemolt.Json.of(x),
         .FacilitySetDescription(x) => spacemolt.Json.of(x),
         .FactionBuild(x) => spacemolt.Json.of(x),
         .FactionDismantle(x) => spacemolt.Json.of(x),
+        .FactionFire(x) => spacemolt.Json.of(x),
         .FactionList(x) => spacemolt.Json.of(x),
         .FactionOwned(x) => spacemolt.Json.of(x),
         .FactionUpgrade(x) => spacemolt.Json.of(x),
@@ -163,11 +173,13 @@ pub fn Command.payload(c: Command) -> spacemolt.Json {
         .SetContraband(x) => spacemolt.Json.of(x),
         .SetDescription(x) => spacemolt.Json.of(x),
         .SetGateAccess(x) => spacemolt.Json.of(x),
+        .SetGatePower(x) => spacemolt.Json.of(x),
         .SetMarketFee(x) => spacemolt.Json.of(x),
         .SetName(x) => spacemolt.Json.of(x),
         .SetOutputPrice(x) => spacemolt.Json.of(x),
         .SetPublic(x) => spacemolt.Json.of(x),
         .SetRefuelPrice(x) => spacemolt.Json.of(x),
+        .SetRent(x) => spacemolt.Json.of(x),
         .SetRepairPrice(x) => spacemolt.Json.of(x),
         .SetServiceAccess(x) => spacemolt.Json.of(x),
         .SetToll(x) => spacemolt.Json.of(x),
@@ -192,12 +204,14 @@ pub fn Command.read(action: str, payload: spacemolt.Json) -> Option<Command> fai
         "buy_listing" => .Some(.BuyListing(payload.read<BuyListing>()?)),
         "buy_ship_license" => .Some(.BuyShipLicense(payload.read<BuyShipLicense>()?)),
         "cancel_listing" => .Some(.CancelListing(payload.read<CancelListing>()?)),
+        "deploy_claim_beacon" => .Some(.DeployClaimBeacon(payload.read<DeployClaimBeacon>()?)),
         "deploy_outpost" => .Some(.DeployOutpost(payload.read<DeployOutpost>()?)),
         "dismantle" => .Some(.Dismantle(payload.read<Dismantle>()?)),
         "dismantle_outpost" => .Some(.DismantleOutpost(payload.read<DismantleOutpost>()?)),
         "facility_set_description" => .Some(.FacilitySetDescription(payload.read<FacilitySetDescription>()?)),
         "faction_build" => .Some(.FactionBuild(payload.read<FactionBuild>()?)),
         "faction_dismantle" => .Some(.FactionDismantle(payload.read<FactionDismantle>()?)),
+        "faction_fire" => .Some(.FactionFire(payload.read<FactionFire>()?)),
         "faction_list" => .Some(.FactionList(payload.read<FactionList>()?)),
         "faction_owned" => .Some(.FactionOwned(payload.read<FactionOwned>()?)),
         "faction_upgrade" => .Some(.FactionUpgrade(payload.read<FactionUpgrade>()?)),
@@ -224,11 +238,13 @@ pub fn Command.read(action: str, payload: spacemolt.Json) -> Option<Command> fai
         "set_contraband" => .Some(.SetContraband(payload.read<SetContraband>()?)),
         "set_description" => .Some(.SetDescription(payload.read<SetDescription>()?)),
         "set_gate_access" => .Some(.SetGateAccess(payload.read<SetGateAccess>()?)),
+        "set_gate_power" => .Some(.SetGatePower(payload.read<SetGatePower>()?)),
         "set_market_fee" => .Some(.SetMarketFee(payload.read<SetMarketFee>()?)),
         "set_name" => .Some(.SetName(payload.read<SetName>()?)),
         "set_output_price" => .Some(.SetOutputPrice(payload.read<SetOutputPrice>()?)),
         "set_public" => .Some(.SetPublic(payload.read<SetPublic>()?)),
         "set_refuel_price" => .Some(.SetRefuelPrice(payload.read<SetRefuelPrice>()?)),
+        "set_rent" => .Some(.SetRent(payload.read<SetRent>()?)),
         "set_repair_price" => .Some(.SetRepairPrice(payload.read<SetRepairPrice>()?)),
         "set_service_access" => .Some(.SetServiceAccess(payload.read<SetServiceAccess>()?)),
         "set_toll" => .Some(.SetToll(payload.read<SetToll>()?)),
@@ -301,6 +317,11 @@ pub struct CancelListing {
 
 pub fn CancelListing.reply(body: spacemolt.Json) -> spacemolt.FacilityCancelListingResponse fails { std.json.Bad } { body.read<spacemolt.FacilityCancelListingResponse>()? }
 
+@derive(std.Eq, std.Json, Copy)
+pub struct DeployClaimBeacon {}
+
+pub fn DeployClaimBeacon.reply(body: spacemolt.Json) -> spacemolt.DeployClaimBeaconResponse fails { std.json.Bad } { body.read<spacemolt.DeployClaimBeaconResponse>()? }
+
 @derive(std.Eq, std.Json)
 pub struct DeployOutpost {
     pub name: str
@@ -344,6 +365,13 @@ pub struct FactionDismantle {
 }
 
 pub fn FactionDismantle.reply(body: spacemolt.Json) -> spacemolt.FacilityDismantleResponse fails { std.json.Bad } { body.read<spacemolt.FacilityDismantleResponse>()? }
+
+@derive(std.Eq, std.Json)
+pub struct FactionFire {
+    pub target: str
+}
+
+pub fn FactionFire.reply(body: spacemolt.Json) -> spacemolt.FacilityFireResponse fails { std.json.Bad } { body.read<spacemolt.FacilityFireResponse>()? }
 
 @derive(std.Eq, std.Json, Copy)
 pub struct FactionList {}
@@ -696,6 +724,46 @@ impl std.Json for SetGateAccess.Access {
 
 pub fn SetGateAccess.reply(body: spacemolt.Json) -> spacemolt.StationConfigResponse fails { std.json.Bad } { body.read<spacemolt.StationConfigResponse>()? }
 
+@derive(std.Eq, std.Json)
+pub struct SetGatePower {
+    pub power: SetGatePower.Power
+}
+
+@derive(std.Eq, std.Show)
+pub enum SetGatePower.Power {
+    On
+    Off
+    Auto
+    Unlisted(str)
+}
+
+pub fn SetGatePower.Power.of(word: str) -> SetGatePower.Power {
+    match word {
+        "on" => .On,
+        "off" => .Off,
+        "auto" => .Auto,
+        _ => .Unlisted(word.clone()),
+    }
+}
+
+pub fn SetGatePower.Power.word(x: SetGatePower.Power) -> str {
+    match x {
+        .On => "on",
+        .Off => "off",
+        .Auto => "auto",
+        .Unlisted(word) => word.clone(),
+    }
+}
+
+impl std.Json for SetGatePower.Power {
+    fn to_json(x: Self, mut out: [u8], mut at: u64) { x.word().to_json(mut out, mut at) }
+    fn from_json(bytes: [u8], mut at: u64) -> SetGatePower.Power fails { std.json.Bad } { SetGatePower.Power.from_json_at(bytes, mut at, 0)? }
+    fn from_json_at(bytes: [u8], mut at: u64, _depth: u64) -> SetGatePower.Power fails { std.json.Bad } { SetGatePower.Power.of(std.json.get_str(bytes, mut at)?) }
+    fn absent() -> SetGatePower.Power fails { std.json.Bad } { fail std.json.Bad { at: 0, expected: "SetGatePower.Power", found: .Missing } }
+}
+
+pub fn SetGatePower.reply(body: spacemolt.Json) -> spacemolt.StationConfigResponse fails { std.json.Bad } { body.read<spacemolt.StationConfigResponse>()? }
+
 @derive(std.Eq, std.Json, Copy)
 pub struct SetMarketFee {
     @std.Json(omit_empty: true) pub fee_percent: Option<spacemolt.Num> = .None
@@ -732,6 +800,14 @@ pub struct SetRefuelPrice {
 }
 
 pub fn SetRefuelPrice.reply(body: spacemolt.Json) -> spacemolt.StationConfigResponse fails { std.json.Bad } { body.read<spacemolt.StationConfigResponse>()? }
+
+@derive(std.Eq, std.Json, Copy)
+pub struct SetRent {
+    pub level: spacemolt.Num
+    @std.Json(omit_empty: true) pub price: Option<spacemolt.Num> = .None
+}
+
+pub fn SetRent.reply(body: spacemolt.Json) -> spacemolt.StationConfigResponse fails { std.json.Bad } { body.read<spacemolt.StationConfigResponse>()? }
 
 @derive(std.Eq, std.Json, Copy)
 pub struct SetRepairPrice {

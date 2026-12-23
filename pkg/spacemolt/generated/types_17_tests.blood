@@ -1,6 +1,29 @@
 namespace spacemolt
 
 test "generated types 961 to 980 read and write back" {
+    let _ = kept<MissionInfo>("{\"description\":\"back\\\\slash\",\"difficulty\":1700000000000,\"expires_in_ticks\":0.125,\"mission_id\":\"plain\",\"rewards\":{\"credits\":-3},\"title\":\"two\\nlines\",\"type\":\"back\\\\slash\"}")?
+    let _ = kept<MissionNoteReceived>("{\"note_id\":\"with \\\"quotes\\\"\",\"title\":\"two\\nlines\"}")?
+    let _ = kept<MissionNoteReceived>("{\"note_id\":\"back\\\\slash\",\"title\":\"café\"}")?
+    let _ = kept<MissionPointer>("{\"base_id\":\"with \\\"quotes\\\"\",\"base_name\":\"two\\nlines\",\"mission_id\":\"back\\\\slash\",\"system_id\":\"café\",\"system_name\":\"\",\"title\":\"plain\"}")?
+    let _ = kept<MissionPointer>("{\"mission_id\":\"with \\\"quotes\\\"\",\"title\":\"two\\nlines\"}")?
+    let _ = kept<MissionPrerequisite>("{\"mission\":{\"base_id\":\"with \\\"quotes\\\"\",\"base_name\":\"two\\nlines\",\"mission_id\":\"back\\\\slash\",\"system_id\":\"café\",\"system_name\":\"\",\"title\":\"plain\"},\"next_step\":{\"base_id\":\"with \\\"quotes\\\"\",\"base_name\":\"two\\nlines\",\"mission_id\":\"back\\\\slash\",\"system_id\":\"café\",\"system_name\":\"\",\"title\":\"plain\"}}")?
+    let _ = kept<MissionPrerequisite>("{\"mission\":{\"mission_id\":\"with \\\"quotes\\\"\",\"title\":\"two\\nlines\"},\"next_step\":{\"mission_id\":\"back\\\\slash\",\"title\":\"café\"}}")?
+    let _ = kept<MissionRewardsInfo>("{\"credits\":-3,\"items\":{\"key\":2.5},\"piloting_xp\":0,\"pirate_faction\":\"café\",\"pirate_rep\":0.125,\"reputation\":7,\"skill_xp\":{\"key\":-3},\"unlock_recipes\":[\"two\\nlines\"]}")?
+    let _ = kept<MissionRewardsInfo>("{\"credits\":0}")?
+    let _ = kept<MissionUnlock>("{\"available\":false,\"mission\":{\"base_id\":\"two\\nlines\",\"base_name\":\"back\\\\slash\",\"mission_id\":\"café\",\"system_id\":\"\",\"system_name\":\"plain\",\"title\":\"with \\\"quotes\\\"\"},\"still_requires\":[{\"mission\":{\"mission_id\":\"two\\nlines\",\"title\":\"back\\\\slash\"},\"next_step\":{\"mission_id\":\"café\",\"title\":\"\"}}]}")?
+    let _ = kept<MissionUnlock>("{\"available\":true,\"mission\":{\"mission_id\":\"with \\\"quotes\\\"\",\"title\":\"two\\nlines\"}}")?
+    let _ = kept<MobileBaseCatalogFacility>("{\"id\":\"with \\\"quotes\\\"\",\"name\":\"two\\nlines\"}")?
+    let _ = kept<MobileBaseCatalogFacility>("{\"id\":\"back\\\\slash\",\"name\":\"café\"}")?
+    let _ = kept<MobileBaseCommissionInfo>("{\"archetype_id\":\"with \\\"quotes\\\"\",\"commission_id\":\"two\\nlines\"}")?
+    let _ = kept<MobileBaseCommissionInfo>("{\"archetype_id\":\"back\\\\slash\",\"commission_id\":\"café\"}")?
+    let _ = kept<MobileBaseEndpoint>("{\"position\":{\"x\":-3,\"y\":2.5},\"system_id\":\"back\\\\slash\"}")?
+    let _ = kept<MobileBaseEndpoint>("{\"position\":{\"x\":1700000000000,\"y\":0.125},\"system_id\":\"plain\"}")?
+    let _ = kept<MobileBaseInfo>("{\"archetype_id\":\"with \\\"quotes\\\"\",\"base_id\":\"two\\nlines\",\"current_position\":{\"x\":0,\"y\":1700000000000},\"current_system_id\":\"\",\"destination\":{\"position\":{\"x\":7,\"y\":-3},\"system_id\":\"two\\nlines\"},\"lifecycle\":\"in_system_transit\",\"name\":\"café\",\"origin\":{\"position\":{\"x\":0.125,\"y\":7},\"system_id\":\"with \\\"quotes\\\"\"},\"poi_id\":\"two\\nlines\",\"state_complete_tick\":0,\"state_started_tick\":1700000000000,\"wrecked\":false}")?
+    let _ = kept<MobileBaseInfo>("{\"archetype_id\":\"plain\",\"base_id\":\"with \\\"quotes\\\"\",\"current_position\":{\"x\":2.5,\"y\":0},\"current_system_id\":\"café\",\"destination\":{\"position\":{\"x\":0.125,\"y\":7},\"system_id\":\"with \\\"quotes\\\"\"},\"lifecycle\":\"jump_preparing\",\"name\":\"back\\\\slash\",\"origin\":{\"position\":{\"x\":1700000000000,\"y\":0.125},\"system_id\":\"plain\"},\"poi_id\":\"with \\\"quotes\\\"\",\"state_complete_tick\":2.5,\"state_started_tick\":0,\"wrecked\":true}")?
+    let _ = kept<MobileBaseShipClass>("{\"base_armor\":-3,\"base_hull\":2.5,\"base_shield\":0,\"base_shield_recharge\":1700000000000,\"based_on\":\"\",\"build_materials\":[{\"item_id\":\"plain\",\"quantity\":-3}],\"build_time\":2.5,\"category\":\"back\\\\slash\",\"class\":\"café\",\"description\":\"\",\"faction\":\"plain\",\"flavor_tags\":[\"with \\\"quotes\\\"\"],\"hidden\":true,\"id\":\"back\\\\slash\",\"legacy\":true,\"lore\":\"\",\"mobile_base\":{\"built_in_facilities\":[{\"id\":\"plain\",\"name\":\"with \\\"quotes\\\"\"}],\"combat_model\":\"two\\nlines\",\"default_weapon_facilities\":[{\"id\":\"back\\\\slash\",\"name\":\"café\"}],\"fuel_capacity\":0.125,\"production_slots\":7,\"services\":[\"with \\\"quotes\\\"\"],\"ship_modules\":true,\"storage_capacity_per_item\":0,\"weapon_mounts\":1700000000000},\"mobile_base_archetype\":\"\",\"name\":\"plain\",\"prestige_lock\":\"with \\\"quotes\\\"\",\"required_achievement\":\"two\\nlines\",\"required_faction_achievement\":\"back\\\\slash\",\"required_faction_leader\":true,\"required_items\":[{\"any\":[1,\"two\",null]}],\"required_reputation\":0.125,\"scale\":7,\"shipyard_tier\":-3,\"special\":\"two\\nlines\",\"starter_ship\":false,\"tier\":1700000000000}")?
+}
+
+test "generated types 981 to 1000 read and write back" {
     let _ = kept<MobileBaseShipClass>("{\"class\":\"\",\"id\":\"plain\",\"mobile_base\":{\"built_in_facilities\":[],\"combat_model\":\"with \\\"quotes\\\"\",\"default_weapon_facilities\":[],\"fuel_capacity\":2.5,\"production_slots\":0,\"services\":[],\"ship_modules\":true,\"storage_capacity_per_item\":0.125,\"weapon_mounts\":7},\"mobile_base_archetype\":\"with \\\"quotes\\\"\",\"name\":\"two\\nlines\"}")?
     let _ = kept<MobileBaseShipClass.BuildMaterials>("{\"item_id\":\"with \\\"quotes\\\"\",\"quantity\":2.5}")?
     let _ = kept<MobileBaseShipClass.BuildMaterials>("{}")?
@@ -23,7 +46,7 @@ test "generated types 961 to 980 read and write back" {
     let _ = kept<NoteInfo>("{\"content_length\":-3,\"created_at\":\"two\\nlines\",\"created_by\":\"back\\\\slash\",\"note_id\":\"café\",\"title\":\"\"}")?
 }
 
-test "generated types 981 to 1000 read and write back" {
+test "generated types 1001 to 1020 read and write back" {
     let _ = kept<NoteInfo>("{\"content_length\":7,\"created_at\":\"with \\\"quotes\\\"\",\"created_by\":\"two\\nlines\",\"note_id\":\"back\\\\slash\",\"title\":\"café\"}")?
     let _ = kept<NotificationAchievementUnlocked>("{\"achievements\":[{\"category\":\"with \\\"quotes\\\"\",\"description\":\"two\\nlines\",\"id\":\"back\\\\slash\",\"name\":\"café\",\"points\":0.125,\"share_url\":\"plain\"}],\"faction\":false}")?
     let _ = kept<NotificationAchievementUnlocked>("{\"achievements\":[]}")?
@@ -44,27 +67,4 @@ test "generated types 981 to 1000 read and write back" {
     let _ = kept<NotificationBattleDamage>("{\"attacker_id\":\"with \\\"quotes\\\"\",\"attacker_name\":\"two\\nlines\",\"damage_type\":\"back\\\\slash\",\"effect_kind\":\"café\",\"hit_success\":false,\"hull_hit\":7,\"shield_hit\":-3,\"target_id\":\"two\\nlines\",\"target_name\":\"back\\\\slash\",\"tick\":1700000000000,\"total_damage\":0.125,\"weapons_fired\":[\"plain\"],\"xp_gained\":{\"key\":{\"key\":-3}}}")?
     let _ = kept<NotificationBattleDamage>("{\"attacker_id\":\"two\\nlines\",\"damage_type\":\"back\\\\slash\",\"hit_success\":true,\"hull_hit\":0.125,\"shield_hit\":7,\"target_id\":\"with \\\"quotes\\\"\",\"tick\":2.5,\"total_damage\":0,\"weapons_fired\":[]}")?
     let _ = kept<NotificationBattleEnded>("{\"battle_id\":\"with \\\"quotes\\\"\",\"captures\":[{\"boarding_operation_id\":\"two\\nlines\",\"captor_id\":\"back\\\\slash\",\"captor_kind\":\"pirate\",\"captor_username\":\"\",\"former_owner_id\":\"plain\",\"former_owner_username\":\"with \\\"quotes\\\"\",\"prize_id\":\"two\\nlines\",\"prize_poi_id\":\"back\\\\slash\",\"prize_poi_name\":\"café\",\"prize_system_id\":\"\",\"prize_system_name\":\"plain\",\"ship_class\":\"with \\\"quotes\\\"\",\"ship_id\":\"two\\nlines\"}],\"duration\":0,\"participants\":[{\"damage_dealt\":1700000000000,\"damage_taken\":0.125,\"is_npc\":true,\"kill_count\":-3,\"kind\":\"two\\nlines\",\"player_id\":\"back\\\\slash\",\"side_id\":1700000000000,\"survived\":false,\"username\":\"plain\"}],\"reason\":\"stalemate\",\"ships_captured\":2.5,\"ships_destroyed\":0,\"total_damage\":1700000000000,\"winning_side\":0.125}")?
-}
-
-test "generated types 1001 to 1020 read and write back" {
-    let _ = kept<NotificationBattleEnded>("{\"battle_id\":\"plain\",\"duration\":-3,\"reason\":\"victory\",\"ships_destroyed\":0,\"total_damage\":1700000000000,\"winning_side\":0.125}")?
-    let _ = kept<NotificationBattleJoined>("{\"player_id\":\"with \\\"quotes\\\"\",\"side_id\":2.5,\"username\":\"back\\\\slash\"}")?
-    let _ = kept<NotificationBattleJoined>("{\"player_id\":\"café\",\"side_id\":0.125,\"username\":\"plain\"}")?
-    let _ = kept<NotificationBattleLeft>("{\"player_id\":\"with \\\"quotes\\\"\",\"reason\":\"two\\nlines\",\"username\":\"back\\\\slash\"}")?
-    let _ = kept<NotificationBattleLeft>("{\"player_id\":\"café\",\"reason\":\"\",\"username\":\"plain\"}")?
-    let _ = kept<NotificationBattleStarted>("{\"battle_id\":\"with \\\"quotes\\\"\",\"participants\":[{\"hull_pct\":2.5,\"is_npc\":false,\"kind\":\"café\",\"player_id\":\"\",\"shield_pct\":7,\"ship_class\":\"with \\\"quotes\\\"\",\"ship_name\":\"two\\nlines\",\"side_id\":0,\"stance\":\"café\",\"username\":\"\",\"zone\":\"plain\"}],\"poi_id\":\"with \\\"quotes\\\"\",\"sides\":[{\"faction_id\":\"two\\nlines\",\"player_count\":0,\"side_id\":1700000000000}],\"system_id\":\"\"}")?
-    let _ = kept<NotificationBattleStarted>("{\"battle_id\":\"plain\",\"participants\":[],\"sides\":[],\"system_id\":\"with \\\"quotes\\\"\"}")?
-    let _ = kept<NotificationBattleUpdate>("{\"auto_pilot\":false,\"battle_id\":\"two\\nlines\",\"boarding\":[{\"attacker_id\":\"back\\\\slash\",\"operation_id\":\"café\",\"phase\":\"assault\",\"progress\":\"withdrawing\",\"self_destruct_countdown\":-3,\"target_id\":\"two\\nlines\"}],\"participants\":[{\"hull_pct\":0,\"is_npc\":true,\"kind\":\"\",\"player_id\":\"plain\",\"shield_pct\":-3,\"ship_class\":\"two\\nlines\",\"ship_name\":\"back\\\\slash\",\"side_id\":1700000000000,\"stance\":\"\",\"username\":\"plain\",\"zone\":\"with \\\"quotes\\\"\"}],\"sides\":[{\"faction_id\":\"two\\nlines\",\"player_count\":0,\"side_id\":1700000000000}],\"tick\":0.125,\"your_side_id\":7,\"your_stance\":\"with \\\"quotes\\\"\",\"your_target_id\":\"two\\nlines\",\"your_zone\":\"back\\\\slash\"}")?
-    let _ = kept<NotificationBattleUpdate>("{\"auto_pilot\":true,\"battle_id\":\"\",\"participants\":[],\"sides\":[],\"tick\":7,\"your_side_id\":-3,\"your_stance\":\"two\\nlines\",\"your_zone\":\"back\\\\slash\"}")?
-    let _ = kept<NotificationChannelInfo>("{\"channel\":\"with \\\"quotes\\\"\",\"description\":\"two\\nlines\",\"message_types\":[\"back\\\\slash\"],\"muted\":true}")?
-    let _ = kept<NotificationChannelInfo>("{\"channel\":\"\",\"description\":\"plain\",\"message_types\":[],\"muted\":false}")?
-    let _ = kept<NotificationChatMessage>("{\"channel\":\"with \\\"quotes\\\"\",\"content\":\"two\\nlines\",\"distress_type\":\"back\\\\slash\",\"empire_official\":true,\"faction_id\":\"\",\"id\":\"plain\",\"mission_id\":\"with \\\"quotes\\\"\",\"poi_id\":\"two\\nlines\",\"sender\":\"back\\\\slash\",\"sender_id\":\"café\",\"system\":\"\",\"system_id\":\"plain\",\"target_id\":\"with \\\"quotes\\\"\",\"target_name\":\"two\\nlines\",\"timestamp\":\"back\\\\slash\"}")?
-    let _ = kept<NotificationChatMessage>("{}")?
-    let _ = kept<NotificationCloak>("{\"auto_docked\":false,\"auto_undocked\":true,\"cloak_strength\":0,\"enabled\":true,\"message\":\"\"}")?
-    let _ = kept<NotificationCloak>("{\"cloak_strength\":7,\"enabled\":false,\"message\":\"two\\nlines\"}")?
-    let _ = kept<NotificationCompleteMission>("{\"mission_id\":\"with \\\"quotes\\\"\",\"mission_title\":\"two\\nlines\",\"rewards\":{\"credits\":0,\"skill_xp\":{\"key\":1700000000000}}}")?
-    let _ = kept<NotificationCompleteMission>("{\"mission_id\":\"\",\"mission_title\":\"plain\",\"rewards\":{\"credits\":-3,\"skill_xp\":{\"key\":2.5}}}")?
-    let _ = kept<NotificationCraftingUpdate>("{\"jobs\":[{\"completed\":false,\"deposited\":[{\"item_id\":\"two\\nlines\",\"item_name\":\"back\\\\slash\",\"quantity\":1700000000000}],\"escrowed_credits\":0.125,\"external\":true,\"job_id\":\"with \\\"quotes\\\"\",\"mode\":\"craft\",\"output_package_id\":\"back\\\\slash\",\"output_package_label\":\"café\",\"recipe\":\"\",\"runs_done\":7,\"runs_remaining\":-3,\"storage\":\"two\\nlines\",\"venue\":\"back\\\\slash\"}],\"tick\":1700000000000}")?
-    let _ = kept<NotificationCraftingUpdate>("{\"jobs\":[],\"tick\":0.125}")?
-    let _ = kept<NotificationDroneAdrift>("{\"drone_id\":\"with \\\"quotes\\\"\",\"drone_type\":\"two\\nlines\",\"owner_id\":\"back\\\\slash\",\"poi_id\":\"café\",\"system_id\":\"\"}")?
 }

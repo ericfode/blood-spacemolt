@@ -1,5 +1,7 @@
+import { readFileSync } from "node:fs"
 import { join } from "node:path"
 import ts from "typescript"
+import { corrected } from "./corrections.ts"
 import { ANYTHING, type Sample } from "./samples.ts"
 
 export type Published = { readonly type: string; readonly variant?: string | undefined; readonly is: string | undefined; readonly value: Sample; readonly text: string }
@@ -18,7 +20,11 @@ export const refusals = (lib: string, samples: readonly Published[]): readonly s
   }
   const host = ts.createCompilerHost(options)
   const { getSourceFile, fileExists } = host
-  host.getSourceFile = (file, version, ...rest) => file === name ? ts.createSourceFile(file, text, version, true) : getSourceFile.call(host, file, version, ...rest)
+  host.getSourceFile = (file, version, ...rest) => {
+    if (file === name) return ts.createSourceFile(file, text, version, true)
+    if (file.endsWith("/generated/openapi/types.gen.d.ts")) return ts.createSourceFile(file, corrected(readFileSync(file, "utf8")), version, true)
+    return getSourceFile.call(host, file, version, ...rest)
+  }
   host.fileExists = file => file === name || fileExists.call(host, file)
   const program = ts.createProgram([name], options, host)
   return ts.getPreEmitDiagnostics(program).map(found => {

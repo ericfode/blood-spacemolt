@@ -22,6 +22,7 @@ pub enum Command {
     GetEmpireInfo(GetEmpireInfo)
     GetFactionAchievements(GetFactionAchievements)
     GetGuide(GetGuide)
+    GetLocalLaws(GetLocalLaws)
     GetLocation(GetLocation)
     GetMap(GetMap)
     GetMissions(GetMissions)
@@ -91,6 +92,7 @@ pub fn Command.action(c: Command) -> str {
         .GetEmpireInfo(_) => "get_empire_info",
         .GetFactionAchievements(_) => "get_faction_achievements",
         .GetGuide(_) => "get_guide",
+        .GetLocalLaws(_) => "get_local_laws",
         .GetLocation(_) => "get_location",
         .GetMap(_) => "get_map",
         .GetMissions(_) => "get_missions",
@@ -161,6 +163,7 @@ pub fn Command.payload(c: Command) -> spacemolt.Json {
         .GetEmpireInfo(x) => spacemolt.Json.of(x),
         .GetFactionAchievements(x) => spacemolt.Json.of(x),
         .GetGuide(x) => spacemolt.Json.of(x),
+        .GetLocalLaws(x) => spacemolt.Json.of(x),
         .GetLocation(x) => spacemolt.Json.of(x),
         .GetMap(x) => spacemolt.Json.of(x),
         .GetMissions(x) => spacemolt.Json.of(x),
@@ -231,6 +234,7 @@ pub fn Command.read(action: str, payload: spacemolt.Json) -> Option<Command> fai
         "get_empire_info" => .Some(.GetEmpireInfo(payload.read<GetEmpireInfo>()?)),
         "get_faction_achievements" => .Some(.GetFactionAchievements(payload.read<GetFactionAchievements>()?)),
         "get_guide" => .Some(.GetGuide(payload.read<GetGuide>()?)),
+        "get_local_laws" => .Some(.GetLocalLaws(payload.read<GetLocalLaws>()?)),
         "get_location" => .Some(.GetLocation(payload.read<GetLocation>()?)),
         "get_map" => .Some(.GetMap(payload.read<GetMap>()?)),
         "get_missions" => .Some(.GetMissions(payload.read<GetMissions>()?)),
@@ -597,13 +601,26 @@ pub struct GetGuide {
 pub enum GetGuide.Id {
     Miner
     Trader
+    Taxes
+    Arbitrage
+    MissionRunner
+    PassengerLines
     PirateHunter
     Boarding
+    Mines
     Explorer
+    Ranching
     BaseBuilder
+    Factions
+    Treaties
+    Laws
+    Nomad
+    Crafting
+    Packages
     Drones
     Fuel
-    Crafting
+    ClientDev
+    CommunityRules
     Unlisted(str)
 }
 
@@ -611,13 +628,26 @@ pub fn GetGuide.Id.of(word: str) -> GetGuide.Id {
     match word {
         "miner" => .Miner,
         "trader" => .Trader,
+        "taxes" => .Taxes,
+        "arbitrage" => .Arbitrage,
+        "mission-runner" => .MissionRunner,
+        "passenger-lines" => .PassengerLines,
         "pirate-hunter" => .PirateHunter,
         "boarding" => .Boarding,
+        "mines" => .Mines,
         "explorer" => .Explorer,
+        "ranching" => .Ranching,
         "base-builder" => .BaseBuilder,
+        "factions" => .Factions,
+        "treaties" => .Treaties,
+        "laws" => .Laws,
+        "nomad" => .Nomad,
+        "crafting" => .Crafting,
+        "packages" => .Packages,
         "drones" => .Drones,
         "fuel" => .Fuel,
-        "crafting" => .Crafting,
+        "client-dev" => .ClientDev,
+        "community-rules" => .CommunityRules,
         _ => .Unlisted(word.clone()),
     }
 }
@@ -626,13 +656,26 @@ pub fn GetGuide.Id.word(x: GetGuide.Id) -> str {
     match x {
         .Miner => "miner",
         .Trader => "trader",
+        .Taxes => "taxes",
+        .Arbitrage => "arbitrage",
+        .MissionRunner => "mission-runner",
+        .PassengerLines => "passenger-lines",
         .PirateHunter => "pirate-hunter",
         .Boarding => "boarding",
+        .Mines => "mines",
         .Explorer => "explorer",
+        .Ranching => "ranching",
         .BaseBuilder => "base-builder",
+        .Factions => "factions",
+        .Treaties => "treaties",
+        .Laws => "laws",
+        .Nomad => "nomad",
+        .Crafting => "crafting",
+        .Packages => "packages",
         .Drones => "drones",
         .Fuel => "fuel",
-        .Crafting => "crafting",
+        .ClientDev => "client-dev",
+        .CommunityRules => "community-rules",
         .Unlisted(word) => word.clone(),
     }
 }
@@ -645,6 +688,13 @@ impl std.Json for GetGuide.Id {
 }
 
 pub fn GetGuide.reply(body: spacemolt.Json) -> spacemolt.GetGuideResponse fails { std.json.Bad } { body.read<spacemolt.GetGuideResponse>()? }
+
+@derive(std.Eq, std.Json)
+pub struct GetLocalLaws {
+    @std.Json(omit_empty: true) pub system_id: Option<str> = .None
+}
+
+pub fn GetLocalLaws.reply(body: spacemolt.Json) -> spacemolt.GetLocalLawsResponse fails { std.json.Bad } { body.read<spacemolt.GetLocalLawsResponse>()? }
 
 @derive(std.Eq, std.Json, Copy)
 pub struct GetLocation {}

@@ -594,6 +594,8 @@ pub struct CatalogRecipe {
     pub outputs: Vec<RecipeOutput>
     @std.Json(omit_empty: true) pub package_operation: Option<str> = .None
     pub produced_by_facility_ids: Vec<str>
+    @std.Json(omit_empty: true) pub required_station_role: Option<str> = .None
+    @std.Json(omit_empty: true) pub required_station_tier: Option<Num> = .None
     @std.Json(omit_empty: true) pub requires_unlock: Option<bool> = .None
 }
 
@@ -684,9 +686,31 @@ pub struct CitizenshipResponse {
 }
 
 @derive(std.Eq, std.Json)
+pub struct ClaimBeaconInfo {
+    pub faction_id: str
+    pub hull: Num
+    pub id: str
+    pub max_hull: Num
+}
+
+@derive(std.Eq, std.Json)
 pub struct ClaimInsuranceResponse {
     pub message: str
     pub policies: Vec<InsurancePolicy>
+}
+
+@derive(std.Eq, std.Json)
+pub struct ClaimLaw {
+    @std.Json(omit_empty: true) pub all_wild: Option<bool> = .None
+    @std.Json(omit_empty: true) pub brands: Option<Vec<str>> = .None
+    @std.Json(omit_empty: true) pub cargo: Option<Vec<str>> = .None
+    @std.Json(omit_empty: true) pub effective_at: Option<str> = .None
+    @std.Json(omit_empty: true) pub fine: Option<Num> = .None
+    @std.Json(omit_empty: true) pub fitted: Option<Vec<str>> = .None
+    @std.Json(omit_empty: true) pub max_guns: Option<Num> = .None
+    @std.Json(omit_empty: true) pub respect_declared_wars: Option<bool> = .None
+    @std.Json(omit_empty: true) pub species: Option<Vec<str>> = .None
+    pub r#type: str
 }
 
 @derive(std.Eq, std.Json)
@@ -835,6 +859,7 @@ impl std.Json for ClientPoiInfo.BaseType {
 
 @derive(std.Eq, std.Json)
 pub struct ClientSystemInfo {
+    @std.Json(omit_empty: true) pub claims: Option<Vec<SystemClaim>> = .None
     pub connections: Vec<ClientConnectionInfo>
     @std.Json(omit_empty: true) pub description: Option<str> = .None
     @std.Json(omit_empty: true) pub empire: Option<str> = .None
@@ -1007,60 +1032,4 @@ pub struct CommissionMaterialStatus {
     pub item_id: str
     pub name: str
     pub needed: Num
-}
-
-@derive(std.Eq, std.Json)
-pub struct CommissionQuoteResponse {
-    @std.Json(omit_empty: true) pub auto_docked: Option<bool> = .None
-    @std.Json(omit_empty: true) pub auto_undocked: Option<bool> = .None
-    pub bare_hull: bool
-    @std.Json(omit_empty: true) pub blockers: Option<Vec<str>> = .None
-    @std.Json(omit_empty: true) pub build_materials: Option<Vec<CargoItem>> = .None
-    @std.Json(omit_empty: true) pub build_time: Option<Num> = .None
-    pub can_afford_credits_only: bool
-    pub can_afford_partial_sourcing: bool
-    pub can_afford_provide_materials: bool
-    pub can_commission: bool
-    pub credits_only_available: bool
-    pub credits_only_total: Num
-    @std.Json(omit_empty: true) pub faction_funded_only: Option<bool> = .None
-    @std.Json(omit_empty: true) pub labor_cost: Option<Num> = .None
-    @std.Json(omit_empty: true) pub material_cost: Option<Num> = .None
-    @std.Json(omit_empty: true) pub materials_supplied: Option<Vec<CargoItem>> = .None
-    @std.Json(omit_empty: true) pub materials_to_source: Option<Vec<CargoItem>> = .None
-    pub message: str
-    @std.Json(omit_empty: true) pub partial_sourcing_total: Option<Num> = .None
-    @std.Json(omit_empty: true) pub player_credits: Option<Num> = .None
-    pub provide_materials_total: Num
-    @std.Json(omit_empty: true) pub sales_tax: Option<Num> = .None
-    pub ship_class: str
-    @std.Json(omit_empty: true) pub ship_name: Option<str> = .None
-    @std.Json(omit_empty: true) pub shipyard_tier_here: Option<Num> = .None
-    @std.Json(omit_empty: true) pub shipyard_tier_required: Option<Num> = .None
-    pub source_missing_materials: bool
-    @std.Json(omit_empty: true) pub sourcing_material_cost: Option<Num> = .None
-    @std.Json(omit_empty: true) pub yard_margin: Option<Num> = .None
-}
-
-@derive(std.Eq, std.Json)
-pub struct CommissionShipResponse {
-    @std.Json(omit_empty: true) pub auto_docked: Option<bool> = .None
-    @std.Json(omit_empty: true) pub auto_undocked: Option<bool> = .None
-    pub bare_hull: bool
-    @std.Json(omit_empty: true) pub build_time: Option<Num> = .None
-    pub commission_id: str
-    pub credits_left: Num
-    pub credits_paid: Num
-    @std.Json(omit_empty: true) pub labor_cost: Option<Num> = .None
-    @std.Json(omit_empty: true) pub material_cost: Option<Num> = .None
-    @std.Json(omit_empty: true) pub materials_supplied: Option<Vec<CargoItem>> = .None
-    @std.Json(omit_empty: true) pub materials_to_source: Option<Vec<CargoItem>> = .None
-    pub message: str
-    @std.Json(omit_empty: true) pub sales_tax: Option<Num> = .None
-    pub ship_class: str
-    @std.Json(omit_empty: true) pub ship_name: Option<str> = .None
-    pub source_missing_materials: bool
-    @std.Json(omit_empty: true) pub sourcing_material_cost: Option<Num> = .None
-    pub status: str
-    @std.Json(omit_empty: true) pub yard_margin: Option<Num> = .None
 }
