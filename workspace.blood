@@ -1,5 +1,5 @@
 Workspace {
-    toolchain: "0.0.19"
+    toolchain: "0.0.20"
     members: ["pkg/*"]
     grants: [Grant { via: ["http", "schedule"], caps: [.Clock] }]
 }

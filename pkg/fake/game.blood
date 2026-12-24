@@ -11,6 +11,7 @@ pub struct Rules {
     pub join_messages: bool = true
     pub sign_in_within_ms: u64 = 10000
     pub connections_a_minute: u64 = 100
+    pub connections_a_pilot: u64 = 4
     pub retry_after_s: u64 = 30
 }
 
@@ -64,7 +65,7 @@ pub struct Game {
     priv dice: u64
     priv order: u64
     priv seats: Map<u64, Seat>
-    priv pilots: Map<str, u64>
+    priv pilots: Map<str, Vec<u64>>
     priv answers: Map<Asked, Answer>
     priv due: Vec<Due>
     priv acts: Vec<Act>
@@ -122,8 +123,8 @@ pub fn Game.join(mut g: Game, conn: u64, now_ms: u64) {
 pub fn Game.leave(mut g: Game, conn: u64) {
     let seat: Option<Seat> = g.seats.remove(conn)
     if seat is .Some(s) {
-        let holder: Option<u64> = try g.pilots.get(s.pilot)
-        if holder == .Some(conn) { let _ = g.pilots.remove(s.pilot) }
+        let left = g.lines_of(s.pilot).filter { other => other != conn }
+        if left.is_empty() { let _ = g.pilots.remove(s.pilot) } else { g.pilots.insert(s.pilot.clone(), left) }
     }
 }
 
@@ -140,9 +141,9 @@ pub fn Game.hear(mut g: Game, conn: u64, message: str, now_ms: u64) {
 }
 
 pub fn Game.push(mut g: Game, pilot: str, frame: spacemolt.Frame, now_ms: u64) -> bool {
-    let conn: Option<u64> = try g.pilots.get(pilot)
-    if conn is .Some(c) { g.say(c, now_ms, frame) }
-    conn is .Some(_)
+    let lines = g.lines_of(pilot)
+    for conn in lines { g.say(conn, now_ms, frame) }
+    !lines.is_empty()
 }
 
 pub fn Game.next_ms(g: Game) -> Option<u64> {
@@ -213,12 +214,14 @@ priv fn Game.answer_for(g: Game, pilot: str, tool: str, action: str) -> Option<A
 
 priv fn Game.sign_in(mut g: Game, conn: u64, pilot: str, id: Option<str>, now_ms: u64) {
     g.sign_ins.push(now_ms)
-    let before: Option<u64> = try g.pilots.get(pilot)
-    if before is .Some(old) && old != conn {
-        g.acts.push(.Hang { conn: old, code: 4001, reason: "session_replaced" })
-        g.leave(old)
+    let lines = g.lines_of(pilot).filter { other => other != conn }
+    if lines.len() >= g.rules.connections_a_pilot {
+        g.acts.push(.Hang { conn: lines[0], code: 4001, reason: "session_replaced" })
+        g.leave(lines[0])
+        lines.drop_front(1)
     }
-    let _ = g.pilots.insert(pilot.clone(), conn)
+    lines.push(conn)
+    g.pilots.insert(pilot.clone(), lines)
     let _ = g.seats.insert(conn, Seat { pilot: pilot.clone(), joined_ms: now_ms, open: [] })
     g.say_sure(conn, now_ms, spacemolt.Frame { r#type: "logged_in", request_id: id.clone(), payload: .Some(spacemolt.Json.of(signed_in(pilot))) })
 }
@@ -249,6 +252,8 @@ priv fn Game.carry_out(mut g: Game, conn: u64, request: spacemolt.Request, battl
     let frame = spacemolt.Frame { r#type: kind, request_id: request.request_id.clone(), payload: .Some(payload) }
     g.schedule(conn, at_ms, .Close(id))
     g.say(conn, at_ms, frame)
+    if frame.r#type != "action_result" { return }
+    for other in g.lines_of(g.pilot_of(conn)) { if other != conn { g.say(other, at_ms, spacemolt.Frame { request_id: .None, ..frame.clone() }) } }
 }
 
 priv fn result(id: Option<str>, structured: spacemolt.Json) -> spacemolt.Frame {
@@ -281,9 +286,11 @@ priv fn Game.pilot_of(g: Game, conn: u64) -> str {
     if seat is .Some(s) { s.pilot.clone() } else { "" }
 }
 
+priv fn Game.lines_of(g: Game, pilot: str) -> Vec<u64> { g.pilots.lookup(pilot) ?? [] }
+
 priv fn Game.is_busy(g: Game, conn: u64) -> bool {
-    let seat: Option<Seat> = try g.seats.get(conn)
-    if seat is .Some(s) { !s.open.is_empty() } else { false }
+    for line in g.lines_of(g.pilot_of(conn)) { if g.seats.lookup(line) is .Some(seat) && !seat.open.is_empty() { return true } }
+    false
 }
 
 priv fn Game.occupy(mut g: Game, conn: u64, request_id: str) {

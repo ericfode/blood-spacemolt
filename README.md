@@ -94,7 +94,7 @@ Then run `blood pkg lock`. It names any grant that is still missing. In a worksp
 
 ## Status
 
-Early, like Blood itself. It is tested with Blood 0.0.19 and may need changes for later versions. The interface can change between tags, so pin one. The generated types come from `@spacemolt/lib` (MIT, `LICENSE-spacemolt-lib`). This is an unofficial client. You are responsible for following the game's rules and limits.
+Early, like Blood itself. It is tested with Blood 0.0.20 and may need changes for later versions. The interface can change between tags, so pin one. The generated types come from `@spacemolt/lib` (MIT, `LICENSE-spacemolt-lib`). This is an unofficial client. You are responsible for following the game's rules and limits.
 
 Bug reports are welcome as issues. Include the Blood version and a small example. For a security problem, use "Report a vulnerability" on the Security tab instead.
 
