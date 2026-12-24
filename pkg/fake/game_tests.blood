@@ -67,12 +67,33 @@ test "what the test tells the game for one pilot goes to that pilot, and everyon
     assert said(game.act(6)) == ["1 result c", "2 error d"]
 }
 
-test "a second sign-in replaces the first connection" {
-    let game = seated(Rules {}, 1)
+test "a pilot may hold several connections, and one too many replaces the oldest" {
+    let game = seated(Rules { connections_a_pilot: 2 }, 1)
     game.join(2, 5)
     game.hear(2, sign_in("again", "ada"), 5)
-    assert said(game.act(5)) == ["1 hung up 4001", "2 welcome -", "2 logged_in again"]
-    assert game.signed_in() == 1 && game.connected() == 1
+    assert said(game.act(5)) == ["2 welcome -", "2 logged_in again"]
+    assert game.signed_in() == 1 && game.connected() == 2
+    game.join(3, 6)
+    game.hear(3, sign_in("more", "ada"), 6)
+    assert said(game.act(6)) == ["1 hung up 4001", "3 welcome -", "3 logged_in more"]
+    game.leave(2)
+    assert game.signed_in() == 1
+    game.leave(3)
+    assert game.signed_in() == 0
+}
+
+test "every connection of a pilot hears a push and an outcome, and only the one that asked hears the answer and its own request id" {
+    let game = seated(Rules { tick_ms: 10, join_messages: false }, 1)
+    game.join(2, 0)
+    game.hear(2, sign_in("in", "ada"), 0)
+    let _ = game.act(0)
+    assert game.push("ada", spacemolt.Frame { r#type: "chat_message" }, 1)
+    assert said(game.act(1)) == ["1 chat_message -", "2 chat_message -"]
+    game.hear(1, status("q"), 2)
+    assert said(game.act(2)) == ["1 result q"]
+    game.hear(1, "{\"tool\":\"spacemolt\",\"action\":\"mine\",\"request_id\":\"m\"}", 3)
+    game.hear(2, "{\"tool\":\"spacemolt\",\"action\":\"mine\",\"request_id\":\"n\"}", 3)
+    assert said(game.act(20)) == ["1 result m", "2 error n", "1 action_result m", "2 action_result -"]
 }
 
 test "a connection that never signs in, or comes too often, is hung up" {

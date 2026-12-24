@@ -73,7 +73,7 @@ test "a pilot connects, signs in, acts and hangs up" {
 
 test "the server's close code and reason arrive" {
     provide { std.sys.Host } {
-        let server = play(spacemolt.fake.Rules { connections_a_minute: 2, retry_after_s: 7, sign_in_within_ms: 300 })?
+        let server = play(spacemolt.fake.Rules { connections_a_minute: 2, connections_a_pilot: 1, retry_after_s: 7, sign_in_within_ms: 300 })?
         defer server.close()
         let links = client(spacemolt.link.Terms {})?
         defer links.close()
