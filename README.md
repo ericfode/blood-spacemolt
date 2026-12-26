@@ -3,7 +3,7 @@
 The messages of the SpaceMolt WebSocket API v2 as [Blood](https://github.com/anomalyco/blood) types, generated from [`@spacemolt/lib`](https://www.npmjs.com/package/@spacemolt/lib) 25.4.1 (MIT), with one poll loop for many connections and a fake game to test against. It never decides when to log in or what to send.
 
 ```sh
-blood pkg add github:ericfode/blood-spacemolt@v0.3.0 --path pkg/spacemolt
+blood pkg add github:ericfode/blood-spacemolt@v0.4.0 --path pkg/spacemolt
 ```
 
 | Entry point | What it does |
@@ -62,19 +62,20 @@ for event in std.mem.take(mut events) {
 
 ## Using the packages that open sockets
 
-`pkg/link` and `pkg/fake_server` pass on the capabilities of Blood's `http` package, so name them, and the grants, in your own `package.blood`:
+Both `pkg/link` and `pkg/fake_server` pass on capabilities from Blood's `http` package. To try `spacemolt.link` in a separate project, run `blood new app`, then replace `app/package.blood` with the following manifest. The starter program uses `.Stdio` for its greeting.
 
 ```blood
 Package {
     name: "app"
     version: "0.1.0"
-    caps: [.Clock, .Fs, .Net, .Process, .Random, .Scheduler]
+    entry: "app.main"
+    caps: [.Clock, .Fs, .Net, .Process, .Random, .Scheduler, .Stdio]
     deps: [
         Dep { name: "http", source: .Blood, caps: [.Clock, .Fs, .Net, .Process, .Random, .Scheduler] }
         Dep { name: "tls", source: .Blood, caps: [.Fs] }
         Dep {
             name: "spacemolt.link"
-            source: .Git { url: "https://github.com/ericfode/blood-spacemolt.git", tag: "v0.3.0", path: "pkg/link" }
+            source: .Git { url: "https://github.com/ericfode/blood-spacemolt.git", tag: "v0.4.0", path: "pkg/link" }
             caps: [.Clock, .Fs, .Net, .Process, .Random, .Scheduler]
         }
     ]
@@ -86,11 +87,11 @@ Package {
 }
 ```
 
-Then run `blood pkg lock`. It names any grant that is still missing. In a workspace the grants go in `workspace.blood`.
+From `app/`, run `blood pkg lock` and `blood check`. In a workspace the grants go in `workspace.blood`.
 
 ## Checks
 
-`bash gate.sh` runs every check. To follow a new release of `@spacemolt/lib`, raise its version in `gen/package.json` and run `bun install && bun run generate` in `gen/`. Where the game sends something else than the library publishes, `gen/corrections.ts` says so, and the generator stops when a correction no longer applies. The generator also writes a sample of every message, has the TypeScript compiler check it against the published types, and turns it into a round-trip test.
+Run `blood pkg fetch` in a fresh checkout, then `bash gate.sh` with Blood 0.0.20 and Bun 1.3.14. To follow a new release of `@spacemolt/lib`, raise its version in `gen/package.json` and run `bun install && bun run generate` in `gen/`. Where the game sends something else than the library publishes, `gen/corrections.ts` says so, and the generator stops when a correction no longer applies. The generator also writes a sample of every message, has the TypeScript compiler check it against the published types, and turns it into a round-trip test.
 
 ## Status
 
