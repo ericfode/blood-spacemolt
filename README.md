@@ -62,13 +62,14 @@ for event in std.mem.take(mut events) {
 
 ## Using the packages that open sockets
 
-`pkg/link` and `pkg/fake_server` pass on the capabilities of Blood's `http` package, so name them, and the grants, in your own `package.blood`:
+Both `pkg/link` and `pkg/fake_server` pass on capabilities from Blood's `http` package. To try `spacemolt.link` in a separate project, run `blood new app`, then replace `app/package.blood` with the following manifest. The starter program uses `.Stdio` for its greeting.
 
 ```blood
 Package {
     name: "app"
     version: "0.1.0"
-    caps: [.Clock, .Fs, .Net, .Process, .Random, .Scheduler]
+    entry: "app.main"
+    caps: [.Clock, .Fs, .Net, .Process, .Random, .Scheduler, .Stdio]
     deps: [
         Dep { name: "http", source: .Blood, caps: [.Clock, .Fs, .Net, .Process, .Random, .Scheduler] }
         Dep { name: "tls", source: .Blood, caps: [.Fs] }
@@ -86,7 +87,7 @@ Package {
 }
 ```
 
-Then run `blood pkg lock`. It names any grant that is still missing. In a workspace the grants go in `workspace.blood`.
+From `app/`, run `blood pkg lock` and `blood check`. In a workspace the grants go in `workspace.blood`.
 
 ## Checks
 
