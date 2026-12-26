@@ -9,11 +9,12 @@ if git grep --untracked -nE '(^|[^:"])//' -- '*.blood' 'gen/*.ts'; then
   exit 1
 fi
 
-if command -v bun >/dev/null 2>&1; then
-  (cd gen && bun install --frozen-lockfile >/dev/null && bun run check)
-else
-  echo "gate: bun is missing, so the generated files were not compared with the published library" >&2
+if ! command -v bun >/dev/null 2>&1; then
+  echo "gate: Bun is required to check the generated files against the published library" >&2
+  exit 1
 fi
+
+(cd gen && bun install --frozen-lockfile >/dev/null && bun run check)
 
 blood test
 blood check

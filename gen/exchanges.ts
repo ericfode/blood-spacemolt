@@ -1,5 +1,6 @@
-import { mkdirSync, readFileSync, writeFileSync } from "node:fs"
-import { dirname, join } from "node:path"
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs"
+import { tmpdir } from "node:os"
+import { dirname, join, resolve, sep } from "node:path"
 
 type Correlator = {
   awaitQuery(id: string): Promise<unknown>
@@ -16,23 +17,30 @@ const STEPS = 40
 const IDS = ["a", "b", "c", "d"]
 
 export const exchanges = async (lib: string): Promise<readonly Exchange[]> => {
-  const make = await published(lib)
-  const told: Exchange[] = []
-  for (let seed = 1; seed <= SCRIPTS; seed += 1) told.push(await play(make(), script(random(seed))))
-  return told
+  const home = mkdtempSync(resolve(tmpdir(), "spacemolt-sources-"))
+  try {
+    const make = await published(lib, home)
+    const told: Exchange[] = []
+    for (let seed = 1; seed <= SCRIPTS; seed += 1) told.push(await play(make(), script(random(seed))))
+    return told
+  } finally {
+    rmSync(home, { recursive: true, force: true })
+  }
 }
 
-const published = async (lib: string): Promise<() => Correlator> => {
+const published = async (lib: string, home: string): Promise<() => Correlator> => {
   const map = JSON.parse(readFileSync(join(lib, "dist/index.js.map"), "utf8")) as { sources: string[]; sourcesContent: string[] }
-  const home = join(lib, "../../.published")
   map.sources.forEach((source, at) => {
     const path = /(?:^|\/)src\/(.*)$/.exec(source)?.[1]
     if (path === undefined) return
-    const file = join(home, path)
+    const file = resolve(home, path)
+    if (!file.startsWith(home + sep)) throw new Error("published source lies outside the source directory")
     mkdirSync(dirname(file), { recursive: true })
     writeFileSync(file, map.sourcesContent[at]!)
   })
-  const { Correlator } = await import(join(home, "transport/correlator.ts")) as { Correlator: new () => Correlator }
+  const module = join(home, "transport/correlator.ts")
+  if (!existsSync(module)) throw new Error("published source map is missing transport/correlator.ts")
+  const { Correlator } = await import(module) as { Correlator: new () => Correlator }
   return () => new Correlator()
 }
 
