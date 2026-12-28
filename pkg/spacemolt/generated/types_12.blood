@@ -1,6 +1,17 @@
 namespace spacemolt
 
 @derive(std.Eq, std.Json)
+pub struct NotificationFacilityRentWarning {
+    pub base_id: str
+    pub base_name: str
+    @std.Json(omit_empty: true) pub credits_owed: Option<Num> = .None
+    @std.Json(omit_empty: true) pub facilities_behind: Option<Num> = .None
+    @std.Json(omit_empty: true) pub faction_id: Option<str> = .None
+    pub message: str
+    @std.Json(omit_empty: true) pub missed_cycles: Option<Num> = .None
+}
+
+@derive(std.Eq, std.Json)
 pub struct NotificationFactionInvite {
     pub faction_id: str
     pub faction_name: str
@@ -1047,11 +1058,4 @@ impl std.Json for OkEmergencyWarpStabilizer.Type {
     fn from_json(bytes: [u8], mut at: u64) -> OkEmergencyWarpStabilizer.Type fails { std.json.Bad } { OkEmergencyWarpStabilizer.Type.from_json_at(bytes, mut at, 0)? }
     fn from_json_at(bytes: [u8], mut at: u64, _depth: u64) -> OkEmergencyWarpStabilizer.Type fails { std.json.Bad } { OkEmergencyWarpStabilizer.Type.of(std.json.get_str(bytes, mut at)?) }
     fn absent() -> OkEmergencyWarpStabilizer.Type fails { std.json.Bad } { fail std.json.Bad { at: 0, expected: "OkEmergencyWarpStabilizer.Type", found: .Missing } }
-}
-
-@derive(std.Eq, std.Json)
-pub struct OkEspionageBody {
-    @std.Json(omit_empty: true) pub message: Option<str> = .None
-    pub action: OkEspionageBody.Action
-    pub arrival_tick: Num
 }

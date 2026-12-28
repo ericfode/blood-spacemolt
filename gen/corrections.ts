@@ -1,7 +1,6 @@
 type Correction = { readonly type: string; readonly published: string; readonly sent: string }
 
 const CORRECTIONS: readonly Correction[] = [
-  { type: "Poi", published: "richness?: string;", sent: "richness?: number;" },
   { type: "FacilityJobListResponse", published: "jobs: Array<JobView>;", sent: "jobs: Array<JobView> | null;" },
 ]
 

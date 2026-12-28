@@ -645,8 +645,15 @@ pub struct GaragedShipEntry {
 }
 
 @derive(std.Eq, std.Json)
+pub struct GatePartnerUpkeep {
+    pub upkeep_cycles_covered: Num
+    @std.Json(omit_empty: true) pub upkeep_short: Option<Map<str, Num>> = .None
+}
+
+@derive(std.Eq, std.Json)
 pub struct GateStatus {
     pub built: bool
+    @std.Json(omit_empty: true) pub closed_reason: Option<str> = .None
     @std.Json(omit_empty: true) pub entangler_due_in_cycles: Option<Num> = .None
     pub faction_only: bool
     pub far_system_id: str
@@ -654,6 +661,7 @@ pub struct GateStatus {
     pub online: bool
     @std.Json(omit_empty: true) pub partner_base_id: Option<str> = .None
     pub partner_built: bool
+    @std.Json(omit_empty: true) pub partner_upkeep: Option<GatePartnerUpkeep> = .None
     @std.Json(omit_empty: true) pub phase: Option<Num> = .None
     @std.Json(omit_empty: true) pub phase_cycles: Option<Num> = .None
     @std.Json(omit_empty: true) pub phase_cycles_done: Option<Num> = .None
@@ -744,12 +752,14 @@ pub struct GetBaseResponse {
     @std.Json(omit_empty: true) pub category_modifiers: Option<Vec<StationCategoryModifier>> = .None
     pub condition: StationHealth
     @std.Json(omit_empty: true) pub construction: Option<StationConstructionResponse> = .None
+    @std.Json(omit_empty: true) pub degraded_services: Option<Map<str, str>> = .None
     @std.Json(omit_empty: true) pub dining_points: Option<Num> = .None
     @std.Json(omit_empty: true) pub faction_fuel_capacity: Option<Num> = .None
     @std.Json(omit_empty: true) pub faction_fuel_reserve: Option<Num> = .None
     @std.Json(omit_empty: true) pub fuel_price: Option<Num> = .None
     @std.Json(omit_empty: true) pub fuel_price_all_in: Option<Num> = .None
     @std.Json(omit_empty: true) pub fuel_tax_per_unit: Option<Num> = .None
+    @std.Json(omit_empty: true) pub gate: Option<GateStatus> = .None
     @std.Json(omit_empty: true) pub leisure_points: Option<Num> = .None
     @std.Json(omit_empty: true) pub life_support: Option<StationLifeSupportStatus> = .None
     @std.Json(omit_empty: true) pub pirate_recovery: Option<PirateRecoveryNeeds> = .None
@@ -800,6 +810,7 @@ pub struct GetDroneResponse {
     pub hull: Num
     pub id: str
     pub item_id: str
+    @std.Json(omit_empty: true) pub last_result: Option<str> = .None
     pub loaded_at: str
     pub max_hull: Num
     pub memory: Map<str, str>
@@ -858,11 +869,4 @@ pub struct GetInsuranceQuoteResponse {
     pub message: str
     @std.Json(omit_empty: true) pub notice: Option<str> = .None
     pub r#quote: InsuranceQuoteData
-}
-
-@derive(std.Eq, std.Json)
-pub struct GetLocalLawsResponse {
-    pub claims: Vec<LocalLawView>
-    @std.Json(omit_empty: true) pub local_laws_etag: Option<str> = .None
-    pub system_id: str
 }

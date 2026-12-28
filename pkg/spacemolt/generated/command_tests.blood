@@ -641,7 +641,7 @@ test "generated commands 541 to 560 read and write back" {
     command_kept("{\"tool\":\"spacemolt_social\",\"action\":\"report_post\",\"payload\":{\"target\":\"back\\\\slash\"},\"request_id\":\"r1\"}")?
     command_kept("{\"tool\":\"spacemolt_social\",\"action\":\"set_colors\",\"payload\":{\"content\":\"with \\\"quotes\\\"\",\"primary_color\":\"two\\nlines\",\"secondary_color\":\"back\\\\slash\"},\"request_id\":\"r1\"}")?
     command_kept("{\"tool\":\"spacemolt_social\",\"action\":\"set_colors\",\"request_id\":\"r1\"}")?
-    command_kept("{\"tool\":\"spacemolt_social\",\"action\":\"set_status\",\"payload\":{\"clan_tag\":\"with \\\"quotes\\\"\",\"content\":\"two\\nlines\",\"username\":\"back\\\\slash\"},\"request_id\":\"r1\"}")?
+    command_kept("{\"tool\":\"spacemolt_social\",\"action\":\"set_status\",\"payload\":{\"clan_tag\":\"with \\\"quotes\\\"\",\"content\":\"two\\nlines\",\"idle_tow_off\":false,\"username\":\"café\"},\"request_id\":\"r1\"}")?
 }
 
 test "generated commands 561 to 580 read and write back" {

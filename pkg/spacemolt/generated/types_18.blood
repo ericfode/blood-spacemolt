@@ -1,6 +1,12 @@
 namespace spacemolt
 
 @derive(std.Eq, std.Json)
+pub struct TreatyPartyInfo {
+    pub faction_id: str
+    pub label: str
+}
+
+@derive(std.Eq, std.Json)
 pub struct TreatyPaymentInfo {
     pub credits: Num
     pub from_faction_id: str
@@ -71,6 +77,7 @@ pub struct TrimmedBase {
     @std.Json(omit_empty: true) pub adrift: Option<bool> = .None
     @std.Json(omit_empty: true) pub allow_outsider_facilities: Option<bool> = .None
     @std.Json(omit_empty: true) pub anchor_poi_id: Option<str> = .None
+    @std.Json(omit_empty: true) pub anti_missile_pct: Option<Num> = .None
     pub armor: Num
     pub contraband_items: Option<Vec<str>>
     pub contraband_mode: str

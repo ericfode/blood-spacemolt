@@ -1,6 +1,19 @@
 namespace spacemolt
 
 @derive(std.Eq, std.Json)
+pub struct PirateRecoveryMaterial {
+    pub bid_price: Num
+    pub bid_quantity: Num
+    pub item_id: str
+    pub name: str
+    pub quantity_in_storage: Num
+    pub quantity_incoming: Num
+    pub quantity_missing: Num
+    pub quantity_required: Num
+    pub quantity_to_supply: Num
+}
+
+@derive(std.Eq, std.Json)
 pub struct PirateRecoveryNeeds {
     @std.Json(omit_empty: true) pub materials: Option<Vec<PirateRecoveryMaterial>> = .None
     pub ship_class_id: str
@@ -276,6 +289,7 @@ pub struct PlayerStats {
     pub pirate_prizes_delivered: Option<Num> = .None
     pub pirates_destroyed: Option<Num> = .None
     pub prayer_distance_traveled: Option<Num> = .None
+    pub presents_delivered: Option<Num> = .None
     pub prize_value_recovered: Option<Num> = .None
     pub prizes_claimed: Option<Num> = .None
     pub prizes_delivered: Option<Num> = .None
@@ -392,6 +406,7 @@ impl std.Json for PlayerStats {
         put_field("pirate_prizes_delivered", x.pirate_prizes_delivered, mut open, mut out, mut at)
         put_field("pirates_destroyed", x.pirates_destroyed, mut open, mut out, mut at)
         put_field("prayer_distance_traveled", x.prayer_distance_traveled, mut open, mut out, mut at)
+        put_field("presents_delivered", x.presents_delivered, mut open, mut out, mut at)
         put_field("prize_value_recovered", x.prize_value_recovered, mut open, mut out, mut at)
         put_field("prizes_claimed", x.prizes_claimed, mut open, mut out, mut at)
         put_field("prizes_delivered", x.prizes_delivered, mut open, mut out, mut at)
@@ -509,6 +524,7 @@ impl std.Json for PlayerStats {
             pirate_prizes_delivered: take_field<Num>(fields, "pirate_prizes_delivered")?,
             pirates_destroyed: take_field<Num>(fields, "pirates_destroyed")?,
             prayer_distance_traveled: take_field<Num>(fields, "prayer_distance_traveled")?,
+            presents_delivered: take_field<Num>(fields, "presents_delivered")?,
             prize_value_recovered: take_field<Num>(fields, "prize_value_recovered")?,
             prizes_claimed: take_field<Num>(fields, "prizes_claimed")?,
             prizes_delivered: take_field<Num>(fields, "prizes_delivered")?,
@@ -1411,11 +1427,4 @@ pub struct RegisterResponse {
 pub struct RegisteredPayload {
     pub password: str
     pub player_id: str
-}
-
-@derive(std.Eq, std.Json)
-pub struct ReleaseEntry {
-    pub notes: Vec<str>
-    pub release_date: str
-    pub version: str
 }

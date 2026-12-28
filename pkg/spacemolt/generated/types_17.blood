@@ -1,6 +1,17 @@
 namespace spacemolt
 
 @derive(std.Eq, std.Json)
+pub struct StationServicePoolStatus {
+    pub capacity: Num
+    @std.Json(omit_empty: true) pub crew_treatment_price: Option<Num> = .None
+    @std.Json(omit_empty: true) pub marine_treatment_price: Option<Num> = .None
+    @std.Json(omit_empty: true) pub next_cycle_supply_required: Option<Num> = .None
+    pub refill_per_cycle: Num
+    pub remaining: Num
+    @std.Json(omit_empty: true) pub supply_item: Option<str> = .None
+}
+
+@derive(std.Eq, std.Json)
 pub struct StationServicePools {
     @std.Json(omit_empty: true) pub marine_training: Option<StationServicePoolStatus> = .None
     @std.Json(omit_empty: true) pub medical: Option<StationServicePoolStatus> = .None
@@ -956,10 +967,4 @@ impl std.Json for TreatyListResponse.Action {
     fn from_json(bytes: [u8], mut at: u64) -> TreatyListResponse.Action fails { std.json.Bad } { TreatyListResponse.Action.from_json_at(bytes, mut at, 0)? }
     fn from_json_at(bytes: [u8], mut at: u64, _depth: u64) -> TreatyListResponse.Action fails { std.json.Bad } { TreatyListResponse.Action.of(std.json.get_str(bytes, mut at)?) }
     fn absent() -> TreatyListResponse.Action fails { std.json.Bad } { fail std.json.Bad { at: 0, expected: "TreatyListResponse.Action", found: .Missing } }
-}
-
-@derive(std.Eq, std.Json)
-pub struct TreatyPartyInfo {
-    pub faction_id: str
-    pub label: str
 }

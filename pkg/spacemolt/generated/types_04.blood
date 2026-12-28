@@ -1208,6 +1208,7 @@ pub struct EnrichedWreck {
     @std.Json(omit_empty: true) pub killer_name: Option<str> = .None
     pub modules: Vec<LootedModule>
     pub poi_id: str
+    @std.Json(omit_empty: true) pub salvage_taken: Option<Num> = .None
     pub salvage_value: Num
     pub ship_class: str
     @std.Json(omit_empty: true) pub ship_name: Option<str> = .None

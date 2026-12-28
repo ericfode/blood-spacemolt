@@ -1,6 +1,14 @@
 namespace spacemolt
 
 @derive(std.Eq, std.Json)
+pub struct ShipmentCustoms {
+    pub faction_id: str
+    pub faction_tag: str
+    pub rules: Vec<ClaimLaw>
+    pub system_id: str
+}
+
+@derive(std.Eq, std.Json)
 pub struct ShipmentTrackingEvent {
     @std.Json(omit_empty: true) pub base_id: Option<str> = .None
     pub class: ShipmentTrackingEvent.Class
@@ -1114,15 +1122,4 @@ pub struct StationRoleEffects {
     @std.Json(omit_empty: true) pub hire_price_pct: Option<Num> = .None
     @std.Json(omit_empty: true) pub hull_shield_pct: Option<Num> = .None
     @std.Json(omit_empty: true) pub tourism_appeal_pct: Option<Num> = .None
-}
-
-@derive(std.Eq, std.Json)
-pub struct StationServicePoolStatus {
-    pub capacity: Num
-    @std.Json(omit_empty: true) pub crew_treatment_price: Option<Num> = .None
-    @std.Json(omit_empty: true) pub marine_treatment_price: Option<Num> = .None
-    @std.Json(omit_empty: true) pub next_cycle_supply_required: Option<Num> = .None
-    pub refill_per_cycle: Num
-    pub remaining: Num
-    @std.Json(omit_empty: true) pub supply_item: Option<str> = .None
 }

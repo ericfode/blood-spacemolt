@@ -1,5 +1,18 @@
 namespace spacemolt
 
+@derive(std.Eq, std.Json)
+pub struct JettisonResponse {
+    pub action: JettisonResponse.Action
+    @std.Json(omit_empty: true) pub auto_docked: Option<bool> = .None
+    @std.Json(omit_empty: true) pub auto_undocked: Option<bool> = .None
+    @std.Json(omit_empty: true) pub container_id: Option<str> = .None
+    @std.Json(omit_empty: true) pub conversion: Option<JettisonConversion> = .None
+    pub item_id: str
+    pub item_name: str
+    pub message: str
+    pub quantity: Num
+}
+
 @derive(std.Eq, std.Show)
 pub enum JettisonResponse.Action {
     Jettison
@@ -1015,31 +1028,4 @@ pub struct MiningYieldPayload {
     pub resource_id: str
     @std.Json(omit_empty: true) pub resource_name: Option<str> = .None
     @std.Json(omit_empty: true) pub xp_gained: Option<Map<str, Num>> = .None
-}
-
-@derive(std.Eq, std.Show)
-pub enum MiningYieldPayload.Kind {
-    Yield
-    Unlisted(str)
-}
-
-pub fn MiningYieldPayload.Kind.of(word: str) -> MiningYieldPayload.Kind {
-    match word {
-        "yield" => .Yield,
-        _ => .Unlisted(word.clone()),
-    }
-}
-
-pub fn MiningYieldPayload.Kind.word(x: MiningYieldPayload.Kind) -> str {
-    match x {
-        .Yield => "yield",
-        .Unlisted(word) => word.clone(),
-    }
-}
-
-impl std.Json for MiningYieldPayload.Kind {
-    fn to_json(x: Self, mut out: [u8], mut at: u64) { x.word().to_json(mut out, mut at) }
-    fn from_json(bytes: [u8], mut at: u64) -> MiningYieldPayload.Kind fails { std.json.Bad } { MiningYieldPayload.Kind.from_json_at(bytes, mut at, 0)? }
-    fn from_json_at(bytes: [u8], mut at: u64, _depth: u64) -> MiningYieldPayload.Kind fails { std.json.Bad } { MiningYieldPayload.Kind.of(std.json.get_str(bytes, mut at)?) }
-    fn absent() -> MiningYieldPayload.Kind fails { std.json.Bad } { fail std.json.Bad { at: 0, expected: "MiningYieldPayload.Kind", found: .Missing } }
 }

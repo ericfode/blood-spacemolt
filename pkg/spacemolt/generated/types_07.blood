@@ -163,6 +163,7 @@ pub struct FactionRoom {
     @std.Json(omit_empty: true) pub author: Option<str> = .None
     pub name: str
     pub room_id: str
+    @std.Json(omit_empty: true) pub tag: Option<str> = .None
     @std.Json(omit_empty: true) pub updated_at: Option<str> = .None
 }
 

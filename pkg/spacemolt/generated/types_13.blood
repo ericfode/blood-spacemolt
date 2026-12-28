@@ -1,5 +1,12 @@
 namespace spacemolt
 
+@derive(std.Eq, std.Json)
+pub struct OkEspionageBody {
+    @std.Json(omit_empty: true) pub message: Option<str> = .None
+    pub action: OkEspionageBody.Action
+    pub arrival_tick: Num
+}
+
 @derive(std.Eq, std.Show)
 pub enum OkEspionageBody.Action {
     Espionage
@@ -1098,17 +1105,4 @@ pub struct PirateInfo {
     pub shield: Num
     pub status: str
     pub tier: str
-}
-
-@derive(std.Eq, std.Json)
-pub struct PirateRecoveryMaterial {
-    pub bid_price: Num
-    pub bid_quantity: Num
-    pub item_id: str
-    pub name: str
-    pub quantity_in_storage: Num
-    pub quantity_incoming: Num
-    pub quantity_missing: Num
-    pub quantity_required: Num
-    pub quantity_to_supply: Num
 }
