@@ -1,6 +1,8 @@
 namespace spacemolt
 
 test "generated types 1021 to 1040 read and write back" {
+    let _ = kept<NotificationBattleDamage>("{\"attacker_id\":\"two\\nlines\",\"damage_type\":\"back\\\\slash\",\"hit_success\":true,\"hull_hit\":0.125,\"shield_hit\":7,\"target_id\":\"with \\\"quotes\\\"\",\"tick\":2.5,\"total_damage\":0,\"weapons_fired\":[]}")?
+    let _ = kept<NotificationBattleEnded>("{\"battle_id\":\"with \\\"quotes\\\"\",\"captures\":[{\"boarding_operation_id\":\"two\\nlines\",\"captor_id\":\"back\\\\slash\",\"captor_kind\":\"pirate\",\"captor_username\":\"\",\"former_owner_id\":\"plain\",\"former_owner_username\":\"with \\\"quotes\\\"\",\"prize_id\":\"two\\nlines\",\"prize_poi_id\":\"back\\\\slash\",\"prize_poi_name\":\"café\",\"prize_system_id\":\"\",\"prize_system_name\":\"plain\",\"ship_class\":\"with \\\"quotes\\\"\",\"ship_id\":\"two\\nlines\"}],\"duration\":0,\"participants\":[{\"damage_dealt\":1700000000000,\"damage_taken\":0.125,\"is_npc\":true,\"kill_count\":-3,\"kind\":\"two\\nlines\",\"player_id\":\"back\\\\slash\",\"side_id\":1700000000000,\"survived\":false,\"username\":\"plain\"}],\"reason\":\"stalemate\",\"ships_captured\":2.5,\"ships_destroyed\":0,\"total_damage\":1700000000000,\"winning_side\":0.125}")?
     let _ = kept<NotificationBattleEnded>("{\"battle_id\":\"plain\",\"duration\":-3,\"reason\":\"victory\",\"ships_destroyed\":0,\"total_damage\":1700000000000,\"winning_side\":0.125}")?
     let _ = kept<NotificationBattleJoined>("{\"player_id\":\"with \\\"quotes\\\"\",\"side_id\":2.5,\"username\":\"back\\\\slash\"}")?
     let _ = kept<NotificationBattleJoined>("{\"player_id\":\"café\",\"side_id\":0.125,\"username\":\"plain\"}")?
@@ -19,11 +21,11 @@ test "generated types 1021 to 1040 read and write back" {
     let _ = kept<NotificationCompleteMission>("{\"mission_id\":\"with \\\"quotes\\\"\",\"mission_title\":\"two\\nlines\",\"rewards\":{\"credits\":0,\"skill_xp\":{\"key\":1700000000000}}}")?
     let _ = kept<NotificationCompleteMission>("{\"mission_id\":\"\",\"mission_title\":\"plain\",\"rewards\":{\"credits\":-3,\"skill_xp\":{\"key\":2.5}}}")?
     let _ = kept<NotificationCraftingUpdate>("{\"jobs\":[{\"completed\":false,\"deposited\":[{\"item_id\":\"two\\nlines\",\"item_name\":\"back\\\\slash\",\"quantity\":1700000000000}],\"escrowed_credits\":0.125,\"external\":true,\"job_id\":\"with \\\"quotes\\\"\",\"mode\":\"craft\",\"output_package_id\":\"back\\\\slash\",\"output_package_label\":\"café\",\"recipe\":\"\",\"runs_done\":7,\"runs_remaining\":-3,\"storage\":\"two\\nlines\",\"venue\":\"back\\\\slash\"}],\"tick\":1700000000000}")?
-    let _ = kept<NotificationCraftingUpdate>("{\"jobs\":[],\"tick\":0.125}")?
-    let _ = kept<NotificationDroneAdrift>("{\"drone_id\":\"with \\\"quotes\\\"\",\"drone_type\":\"two\\nlines\",\"owner_id\":\"back\\\\slash\",\"poi_id\":\"café\",\"system_id\":\"\"}")?
 }
 
 test "generated types 1041 to 1060 read and write back" {
+    let _ = kept<NotificationCraftingUpdate>("{\"jobs\":[],\"tick\":0.125}")?
+    let _ = kept<NotificationDroneAdrift>("{\"drone_id\":\"with \\\"quotes\\\"\",\"drone_type\":\"two\\nlines\",\"owner_id\":\"back\\\\slash\",\"poi_id\":\"café\",\"system_id\":\"\"}")?
     let _ = kept<NotificationDroneAdrift>("{\"drone_id\":\"plain\",\"drone_type\":\"with \\\"quotes\\\"\",\"owner_id\":\"two\\nlines\",\"poi_id\":\"back\\\\slash\",\"system_id\":\"café\"}")?
     let _ = kept<NotificationDroneDestroyed>("{\"drone_id\":\"with \\\"quotes\\\"\",\"drone_type\":\"two\\nlines\",\"killer_id\":\"back\\\\slash\",\"owner_id\":\"café\"}")?
     let _ = kept<NotificationDroneDestroyed>("{\"drone_id\":\"\",\"drone_type\":\"plain\",\"owner_id\":\"with \\\"quotes\\\"\"}")?
@@ -42,11 +44,11 @@ test "generated types 1041 to 1060 read and write back" {
     let _ = kept<NotificationExchangeFill>("{\"base_id\":\"\",\"item_id\":\"plain\",\"item_name\":\"with \\\"quotes\\\"\",\"order_id\":\"two\\nlines\",\"price_each\":0,\"quantity\":1700000000000,\"total\":0.125,\"type\":\"plain\"}")?
     let _ = kept<NotificationFacilityRentWarning>("{\"base_id\":\"with \\\"quotes\\\"\",\"base_name\":\"two\\nlines\",\"credits_owed\":0,\"facilities_behind\":1700000000000,\"faction_id\":\"\",\"message\":\"plain\",\"missed_cycles\":-3}")?
     let _ = kept<NotificationFacilityRentWarning>("{\"base_id\":\"two\\nlines\",\"base_name\":\"back\\\\slash\",\"message\":\"café\"}")?
-    let _ = kept<NotificationFactionInvite>("{\"faction_id\":\"with \\\"quotes\\\"\",\"faction_name\":\"two\\nlines\",\"invited_by\":\"back\\\\slash\"}")?
-    let _ = kept<NotificationFactionInvite>("{\"faction_id\":\"café\",\"faction_name\":\"\",\"invited_by\":\"plain\"}")?
 }
 
 test "generated types 1061 to 1080 read and write back" {
+    let _ = kept<NotificationFactionInvite>("{\"faction_id\":\"with \\\"quotes\\\"\",\"faction_name\":\"two\\nlines\",\"invited_by\":\"back\\\\slash\"}")?
+    let _ = kept<NotificationFactionInvite>("{\"faction_id\":\"café\",\"faction_name\":\"\",\"invited_by\":\"plain\"}")?
     let _ = kept<NotificationFactionKick>("{\"faction_name\":\"with \\\"quotes\\\"\",\"kicked_by\":\"two\\nlines\"}")?
     let _ = kept<NotificationFactionKick>("{\"faction_name\":\"back\\\\slash\",\"kicked_by\":\"café\"}")?
     let _ = kept<NotificationFactionMobileBaseUpdate>("{\"event\":\"jump_cancelled\",\"message\":\"two\\nlines\",\"mobile_base\":{\"base_id\":\"back\\\\slash\",\"mobile_base\":{\"archetype_id\":\"café\",\"lifecycle\":\"in_system_transit\"},\"name\":\"plain\",\"poi_id\":\"with \\\"quotes\\\"\",\"position\":{\"x\":2.5,\"y\":0},\"system_id\":\"café\",\"wrecked\":false}}")?
@@ -65,6 +67,4 @@ test "generated types 1061 to 1080 read and write back" {
     let _ = kept<NotificationGiftReceived>("{\"sender\":\"two\\nlines\",\"sender_id\":\"back\\\\slash\",\"timestamp\":\"café\"}")?
     let _ = kept<NotificationHazardWarning>("{\"dose_pct\":-3,\"hazard\":{\"severity\":2.5,\"type\":\"debris\"},\"hull\":1700000000000,\"max_hull\":0.125,\"message\":\"plain\",\"poi_id\":\"with \\\"quotes\\\"\",\"poi_name\":\"two\\nlines\"}")?
     let _ = kept<NotificationHazardWarning>("{\"dose_pct\":0,\"hazard\":{\"severity\":1700000000000,\"type\":\"ion_storm\"},\"hull\":7,\"max_hull\":-3,\"message\":\"two\\nlines\",\"poi_id\":\"back\\\\slash\",\"poi_name\":\"café\"}")?
-    let _ = kept<NotificationHoldUpdate>("{\"event\":\"ended\",\"holder_id\":\"two\\nlines\",\"holder_name\":\"back\\\\slash\",\"message\":\"café\",\"reason\":\"scan_over\",\"source\":\"toll\",\"start_tick\":-3,\"target_id\":\"two\\nlines\",\"target_name\":\"back\\\\slash\",\"trade_id\":\"café\"}")?
-    let _ = kept<NotificationHoldUpdate>("{\"event\":\"ended\",\"holder_id\":\"plain\",\"holder_name\":\"with \\\"quotes\\\"\",\"message\":\"two\\nlines\",\"source\":\"toll\",\"start_tick\":1700000000000,\"target_id\":\"\",\"target_name\":\"plain\"}")?
 }

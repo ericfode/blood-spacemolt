@@ -1,6 +1,8 @@
 namespace spacemolt
 
 test "generated types 1381 to 1400 read and write back" {
+    let _ = kept<ReleaseEntry>("{\"notes\":[\"with \\\"quotes\\\"\"],\"release_date\":\"two\\nlines\",\"version\":\"back\\\\slash\"}")?
+    let _ = kept<ReleaseEntry>("{\"notes\":[],\"release_date\":\"café\",\"version\":\"\"}")?
     let _ = kept<ReleaseTowResponse>("{\"action\":\"with \\\"quotes\\\"\",\"message\":\"two\\nlines\",\"wreck_id\":\"back\\\\slash\"}")?
     let _ = kept<ReleaseTowResponse>("{\"action\":\"café\",\"message\":\"\",\"wreck_id\":\"plain\"}")?
     let _ = kept<ReloadResponse>("{\"action\":\"with \\\"quotes\\\"\",\"ammo_id\":\"two\\nlines\",\"ammo_name\":\"back\\\\slash\",\"current_ammo\":1700000000000,\"magazine_size\":0.125,\"previous_ammo\":\"plain\",\"rounds_discarded\":-3,\"weapon_id\":\"two\\nlines\",\"weapon_name\":\"back\\\\slash\"}")?
@@ -19,11 +21,11 @@ test "generated types 1381 to 1400 read and write back" {
     let _ = kept<ReturnedItems>("{\"item_id\":\"back\\\\slash\",\"quantity\":1700000000000}")?
     let _ = kept<RiskFactor>("{\"detail\":\"with \\\"quotes\\\"\",\"multiplier\":2.5,\"name\":\"back\\\\slash\"}")?
     let _ = kept<RiskFactor>("{\"detail\":\"café\",\"multiplier\":0.125,\"name\":\"plain\"}")?
-    let _ = kept<RouteStep>("{\"entrance_poi\":\"with \\\"quotes\\\"\",\"gate_toll\":2.5,\"jumps\":0,\"local_laws\":[{\"enforcement\":{\"control\":1700000000000,\"helping\":[],\"hurting\":[]},\"exemptions\":[\"\"],\"faction_id\":\"plain\",\"faction_tag\":\"with \\\"quotes\\\"\",\"laws\":[{\"type\":\"two\\nlines\"}],\"licenses\":[{\"type\":\"back\\\\slash\"}],\"right\":\"café\",\"scheduled\":[{\"type\":\"\"}]}],\"name\":\"plain\",\"system_id\":\"with \\\"quotes\\\"\",\"via_gate\":true,\"via_wormhole\":false}")?
-    let _ = kept<RouteStep>("{\"jumps\":1700000000000,\"name\":\"\",\"system_id\":\"plain\"}")?
 }
 
 test "generated types 1401 to 1420 read and write back" {
+    let _ = kept<RouteStep>("{\"entrance_poi\":\"with \\\"quotes\\\"\",\"gate_toll\":2.5,\"jumps\":0,\"local_laws\":[{\"enforcement\":{\"control\":1700000000000,\"helping\":[],\"hurting\":[]},\"exemptions\":[\"\"],\"faction_id\":\"plain\",\"faction_tag\":\"with \\\"quotes\\\"\",\"laws\":[{\"type\":\"two\\nlines\"}],\"licenses\":[{\"type\":\"back\\\\slash\"}],\"right\":\"café\",\"scheduled\":[{\"type\":\"\"}]}],\"name\":\"plain\",\"system_id\":\"with \\\"quotes\\\"\",\"via_gate\":true,\"via_wormhole\":false}")?
+    let _ = kept<RouteStep>("{\"jumps\":1700000000000,\"name\":\"\",\"system_id\":\"plain\"}")?
     let _ = kept<SalvageMaterial>("{\"item\":\"with \\\"quotes\\\"\",\"name\":\"two\\nlines\",\"quantity\":0}")?
     let _ = kept<SalvageMaterial>("{\"item\":\"café\",\"name\":\"\",\"quantity\":7}")?
     let _ = kept<ScanContact>("{\"cloaked\":false,\"faction_id\":\"two\\nlines\",\"hull\":0,\"revealed_info\":[\"café\"],\"shield\":0.125,\"ship_class\":\"plain\",\"ship_name\":\"with \\\"quotes\\\"\",\"target_id\":\"two\\nlines\",\"username\":\"back\\\\slash\"}")?
@@ -42,11 +44,11 @@ test "generated types 1401 to 1420 read and write back" {
     let _ = kept<SelfDestructResponse>("{\"cause\":\"two\\nlines\",\"message\":\"back\\\\slash\"}")?
     let _ = kept<SellResponse>("{\"action\":\"with \\\"quotes\\\"\",\"auto_docked\":true,\"auto_listed\":{\"escrow\":0,\"listing_fee\":1700000000000,\"order_id\":\"\",\"price_each\":7,\"quantity\":-3},\"auto_undocked\":true,\"fills\":[{\"counterparty\":\"back\\\\slash\",\"price_each\":1700000000000,\"quantity\":0.125,\"reserve_bonus\":7,\"source\":\"with \\\"quotes\\\"\",\"subtotal\":2.5}],\"from_cargo\":0,\"from_storage\":1700000000000,\"item\":\"\",\"item_id\":\"plain\",\"level_up\":false,\"message\":\"two\\nlines\",\"quantity_sold\":0,\"skill_level\":1700000000000,\"smuggling_level_up\":false,\"smuggling_xp\":7,\"total_earned\":-3,\"unsold\":2.5,\"xp_gained\":0}")?
     let _ = kept<SellResponse>("{\"action\":\"café\",\"fills\":[],\"item\":\"\",\"item_id\":\"plain\",\"level_up\":false,\"quantity_sold\":2.5,\"total_earned\":0}")?
-    let _ = kept<SellShipToOrderResponse>("{\"auto_docked\":false,\"auto_undocked\":true,\"class_id\":\"back\\\\slash\",\"credits_left\":1700000000000,\"message\":\"\",\"price\":7,\"ship_id\":\"with \\\"quotes\\\"\"}")?
-    let _ = kept<SellShipToOrderResponse>("{\"class_id\":\"two\\nlines\",\"credits_left\":0,\"message\":\"café\",\"price\":0.125,\"ship_id\":\"plain\"}")?
 }
 
 test "generated types 1421 to 1440 read and write back" {
+    let _ = kept<SellShipToOrderResponse>("{\"auto_docked\":false,\"auto_undocked\":true,\"class_id\":\"back\\\\slash\",\"credits_left\":1700000000000,\"message\":\"\",\"price\":7,\"ship_id\":\"with \\\"quotes\\\"\"}")?
+    let _ = kept<SellShipToOrderResponse>("{\"class_id\":\"two\\nlines\",\"credits_left\":0,\"message\":\"café\",\"price\":0.125,\"ship_id\":\"plain\"}")?
     let _ = kept<SellWreckResponse>("{\"action\":\"with \\\"quotes\\\"\",\"auto_docked\":true,\"auto_undocked\":false,\"message\":\"café\",\"modules_stored\":[{\"module_type\":\"\",\"name\":\"plain\"}],\"new_balance\":-3,\"offer\":2.5,\"salvage_value\":0,\"ship_class\":\"café\",\"total_payout\":0.125,\"wreck_id\":\"plain\"}")?
     let _ = kept<SellWreckResponse>("{\"action\":\"with \\\"quotes\\\"\",\"message\":\"two\\nlines\",\"new_balance\":0,\"offer\":1700000000000,\"total_payout\":0.125,\"wreck_id\":\"plain\"}")?
     let _ = kept<SendGiftResponse>("{\"action\":\"send_gift\",\"auto_docked\":true,\"auto_undocked\":false,\"base_id\":\"café\",\"cargo_remaining\":0.125,\"credits_sent\":7,\"fixer\":{\"allowance\":-3,\"available\":2.5,\"debt\":0,\"exposure\":1700000000000},\"goodwill\":{\"bounty_paid\":0.125,\"bounty_remaining\":7,\"counterparty\":\"with \\\"quotes\\\"\",\"need_value\":2.5,\"reply\":\"back\\\\slash\",\"reply_from\":\"café\",\"reputation_after\":0.125,\"reputation_before\":7,\"reputation_change\":-3,\"situation\":\"devoted_items\"},\"item_id\":\"back\\\\slash\",\"message\":\"café\",\"quantity\":0.125,\"recipient\":\"plain\",\"source\":\"with \\\"quotes\\\"\",\"storage_remaining\":2.5,\"wallet_remaining\":0}")?
@@ -65,6 +67,4 @@ test "generated types 1421 to 1440 read and write back" {
     let _ = kept<SetHomeBaseResponse>("{\"home_base\":\"plain\",\"message\":\"with \\\"quotes\\\"\"}")?
     let _ = kept<SetOutputPriceResponse>("{\"action\":\"set_output_price\",\"facility_id\":\"two\\nlines\",\"message\":\"back\\\\slash\",\"price\":1700000000000}")?
     let _ = kept<SetOutputPriceResponse>("{\"action\":\"set_output_price\",\"facility_id\":\"plain\",\"message\":\"with \\\"quotes\\\"\",\"price\":2.5}")?
-    let _ = kept<SetStatusResponse>("{\"action\":\"with \\\"quotes\\\"\",\"next_rename_at\":\"two\\nlines\",\"username\":\"back\\\\slash\"}")?
-    let _ = kept<SetStatusResponse>("{\"action\":\"café\"}")?
 }

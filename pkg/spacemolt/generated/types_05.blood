@@ -244,6 +244,7 @@ pub struct FacilityDefinition {
     @std.Json(omit_empty: true) pub allows_contraband: Option<bool> = .None
     pub always_on: bool
     @std.Json(omit_empty: true) pub ammo_item: Option<str> = .None
+    @std.Json(omit_empty: true) pub anti_missile_pct: Option<Num> = .None
     @std.Json(omit_empty: true) pub artillery_hit_chance: Option<Num> = .None
     @std.Json(omit_empty: true) pub battery_capacity: Option<Num> = .None
     pub build_cost: Num

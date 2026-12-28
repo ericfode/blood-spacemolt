@@ -1,6 +1,13 @@
 namespace spacemolt
 
 @derive(std.Eq, std.Json)
+pub struct ReleaseEntry {
+    pub notes: Vec<str>
+    pub release_date: str
+    pub version: str
+}
+
+@derive(std.Eq, std.Json)
 pub struct ReleaseTowResponse {
     pub action: str
     pub message: str
@@ -534,6 +541,8 @@ impl std.Json for SetOutputPriceResponse.Action {
 @derive(std.Eq, std.Json)
 pub struct SetStatusResponse {
     pub action: str
+    pub idle_tow_off: bool
+    pub message: str
     @std.Json(omit_empty: true) pub next_rename_at: Option<str> = .None
     @std.Json(omit_empty: true) pub username: Option<str> = .None
 }
@@ -1124,12 +1133,4 @@ impl std.Json for ShipmentContract.Visibility {
     fn from_json(bytes: [u8], mut at: u64) -> ShipmentContract.Visibility fails { std.json.Bad } { ShipmentContract.Visibility.from_json_at(bytes, mut at, 0)? }
     fn from_json_at(bytes: [u8], mut at: u64, _depth: u64) -> ShipmentContract.Visibility fails { std.json.Bad } { ShipmentContract.Visibility.of(std.json.get_str(bytes, mut at)?) }
     fn absent() -> ShipmentContract.Visibility fails { std.json.Bad } { fail std.json.Bad { at: 0, expected: "ShipmentContract.Visibility", found: .Missing } }
-}
-
-@derive(std.Eq, std.Json)
-pub struct ShipmentCustoms {
-    pub faction_id: str
-    pub faction_tag: str
-    pub rules: Vec<ClaimLaw>
-    pub system_id: str
 }

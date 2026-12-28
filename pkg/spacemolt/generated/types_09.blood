@@ -1,5 +1,12 @@
 namespace spacemolt
 
+@derive(std.Eq, std.Json)
+pub struct GetLocalLawsResponse {
+    pub claims: Vec<LocalLawView>
+    @std.Json(omit_empty: true) pub local_laws_etag: Option<str> = .None
+    pub system_id: str
+}
+
 @derive(std.Eq)
 pub enum GetMapCommandResponse {
     GetMap(GetMapResponse)
@@ -1140,17 +1147,4 @@ pub struct JettisonItemResult {
     @std.Json(omit_empty: true) pub message: Option<str> = .None
     pub quantity: Num
     pub success: bool
-}
-
-@derive(std.Eq, std.Json)
-pub struct JettisonResponse {
-    pub action: JettisonResponse.Action
-    @std.Json(omit_empty: true) pub auto_docked: Option<bool> = .None
-    @std.Json(omit_empty: true) pub auto_undocked: Option<bool> = .None
-    @std.Json(omit_empty: true) pub container_id: Option<str> = .None
-    @std.Json(omit_empty: true) pub conversion: Option<JettisonConversion> = .None
-    pub item_id: str
-    pub item_name: str
-    pub message: str
-    pub quantity: Num
 }

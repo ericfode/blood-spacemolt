@@ -1,5 +1,32 @@
 namespace spacemolt
 
+@derive(std.Eq, std.Show)
+pub enum MiningYieldPayload.Kind {
+    Yield
+    Unlisted(str)
+}
+
+pub fn MiningYieldPayload.Kind.of(word: str) -> MiningYieldPayload.Kind {
+    match word {
+        "yield" => .Yield,
+        _ => .Unlisted(word.clone()),
+    }
+}
+
+pub fn MiningYieldPayload.Kind.word(x: MiningYieldPayload.Kind) -> str {
+    match x {
+        .Yield => "yield",
+        .Unlisted(word) => word.clone(),
+    }
+}
+
+impl std.Json for MiningYieldPayload.Kind {
+    fn to_json(x: Self, mut out: [u8], mut at: u64) { x.word().to_json(mut out, mut at) }
+    fn from_json(bytes: [u8], mut at: u64) -> MiningYieldPayload.Kind fails { std.json.Bad } { MiningYieldPayload.Kind.from_json_at(bytes, mut at, 0)? }
+    fn from_json_at(bytes: [u8], mut at: u64, _depth: u64) -> MiningYieldPayload.Kind fails { std.json.Bad } { MiningYieldPayload.Kind.of(std.json.get_str(bytes, mut at)?) }
+    fn absent() -> MiningYieldPayload.Kind fails { std.json.Bad } { fail std.json.Bad { at: 0, expected: "MiningYieldPayload.Kind", found: .Missing } }
+}
+
 @derive(std.Eq, std.Json)
 pub struct MissionAutoCompleteRewards {
     pub credits: Num
@@ -898,15 +925,4 @@ pub struct NotificationExchangeFill {
     @std.Json(omit_empty: true) pub reserve_bonus: Option<Num> = .None
     pub total: Num
     pub r#type: str
-}
-
-@derive(std.Eq, std.Json)
-pub struct NotificationFacilityRentWarning {
-    pub base_id: str
-    pub base_name: str
-    @std.Json(omit_empty: true) pub credits_owed: Option<Num> = .None
-    @std.Json(omit_empty: true) pub facilities_behind: Option<Num> = .None
-    @std.Json(omit_empty: true) pub faction_id: Option<str> = .None
-    pub message: str
-    @std.Json(omit_empty: true) pub missed_cycles: Option<Num> = .None
 }

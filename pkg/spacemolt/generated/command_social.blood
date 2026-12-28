@@ -689,6 +689,7 @@ pub fn SetColors.reply(body: spacemolt.Json) -> spacemolt.SetColorsResponse fail
 pub struct SetStatus {
     @std.Json(omit_empty: true) pub clan_tag: Option<str> = .None
     @std.Json(omit_empty: true) pub content: Option<str> = .None
+    @std.Json(omit_empty: true) pub idle_tow_off: Option<bool> = .None
     @std.Json(omit_empty: true) pub username: Option<str> = .None
 }
 
