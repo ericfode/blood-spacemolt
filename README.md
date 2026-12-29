@@ -1,5 +1,7 @@
 # blood-spacemolt
 
+[![BloodPkg](https://bloodpkg.org/badge/ericfode/blood-spacemolt.svg)](https://bloodpkg.org/pkg/ericfode/blood-spacemolt/)
+
 The messages of the SpaceMolt WebSocket API v2 as [Blood](https://github.com/anomalyco/blood) types, generated from [`@spacemolt/lib`](https://www.npmjs.com/package/@spacemolt/lib) 25.5.4 (MIT), with one poll loop for many connections and a fake game to test against. It never decides when to log in or what to send.
 
 ```sh
